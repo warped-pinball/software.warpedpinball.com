@@ -60,15 +60,57 @@ def parse_update_file(content):
 SITE_HTTP_URL = "http://software.warpedpinball.com"
 
 
-def update_file_matches(content, sha256):
-    """True when ``content`` is the update file its ``sha256`` line promises."""
+def own_checksum(content):
+    """The sha256 on the last line of an update file, or ``None`` if the file does not match it."""
 
     body, _, last_line = content.rstrip(b"\r\n").rpartition(b"\n")
     try:
         claimed = json.loads(last_line).get("sha256")
     except (ValueError, AttributeError):
-        return False
-    return bool(sha256) and claimed == sha256 == hashlib.sha256(body).hexdigest()
+        return None
+    return claimed if claimed == hashlib.sha256(body).hexdigest() else None
+
+
+def update_file_matches(content, sha256):
+    """True when ``content`` is the update file its ``sha256`` line promises."""
+
+    return bool(sha256) and own_checksum(content) == sha256
+
+
+# Newer Vector releases also carry the same update in a smaller compressed
+# format, and a bridge file that leads a board to it. The bridge file is signed
+# with the address of the compressed update on this site inside, so both are
+# mirrored beside update.json. Nothing points boards at them yet: latest.json
+# keeps naming update.json.
+SMALLER_UPDATE_FILES = {".bin": "update.bin", ".bridge.json": "update.bridge.json"}
+
+
+def mirror_smaller_update_files(release_dir, release_entry):
+    """Return ``{file name: content}`` for the smaller update files of a release.
+
+    Each is taken from ``release_dir`` when a good copy is already there, and
+    from the release otherwise. A release from before these files has none,
+    and a file that does not match its own checksum is left out.
+    """
+
+    found = {}
+    for suffix, name in SMALLER_UPDATE_FILES.items():
+        content = None
+        path = os.path.join(release_dir, name)
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                content = f.read()
+        if content is None or not own_checksum(content):
+            try:
+                url = release_entry["url"][: -len(".json")] + suffix
+                response = requests.get(url, timeout=60)
+                content = response.content if response.status_code == 200 else None
+            except requests.RequestException as error:
+                print(f"⚠️ Download failed: {error}", file=sys.stderr)
+                content = None
+        if content is not None and own_checksum(content):
+            found[name] = content
+    return found
 
 
 def mirror_update_file(out_dir, product, release_entry):
@@ -107,13 +149,16 @@ def mirror_update_file(out_dir, product, release_entry):
             )
             return None
 
+    smaller = mirror_smaller_update_files(os.path.dirname(path), release_entry)
+
     if os.path.exists(updates_dir):
         shutil.rmtree(updates_dir)
     os.makedirs(os.path.dirname(path))
     # bytes in, bytes out: the checksum covers the file exactly as released
-    with open(path, "wb") as f:
-        f.write(content)
-    print(f"✅ Mirrored {path}")
+    for name, data in {"update.json": content, **smaller}.items():
+        with open(os.path.join(os.path.dirname(path), name), "wb") as f:
+            f.write(data)
+    print(f"✅ Mirrored {path}" + "".join(f" and {name}" for name in smaller))
     return f"{SITE_HTTP_URL}/vector/{product}/updates/{tag}/update.json"
 
 

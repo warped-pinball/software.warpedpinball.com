@@ -622,7 +622,61 @@ def test_an_unchanged_mirror_is_not_downloaded_again(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
     _, fetched = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
+    # only the smaller update files, which this release does not have, are looked for again
+    assert [url.rsplit("/", 1)[1] for url in fetched] == ["update.bin", "update.bridge.json"]
+
+
+def with_smaller_update_files(monkeypatch, by_url, tag):
+    """Serve a compressed update and its bridge file beside ``tag``'s update file."""
+
+    base = FakeAsset(tag).browser_download_url[: -len(".json")]
+    extra = {
+        base + ".bin": make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0],
+        base + ".bridge.json": make_update_file({"version": tag, "next": {"url": "x"}})[0],
+    }
+    fetched = []
+
+    class Response:
+        def __init__(self, url, **kwargs):
+            fetched.append(url)
+            self.content = {**by_url, **extra}.get(url)
+            self.status_code = 200 if self.content is not None else 404
+
+    monkeypatch.setattr(generate.requests, "get", Response)
+    return extra, fetched
+
+
+def test_smaller_update_files_are_mirrored_but_not_pointed_at(monkeypatch, tmp_path):
+    monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
+    by_url, _ = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
+    extra, _ = with_smaller_update_files(monkeypatch, by_url, "1.0.0")
+    generate.main()
+
+    folder = tmp_path / "vector" / "sys11" / "updates" / "1.0.0"
+    base = FakeAsset("1.0.0").browser_download_url[: -len(".json")]
+    assert (folder / "update.bin").read_bytes() == extra[base + ".bin"]
+    assert (folder / "update.bridge.json").read_bytes() == extra[base + ".bridge.json"]
+    latest = read_outputs(tmp_path)["vector/sys11/latest.json"]
+    assert latest["url"].endswith("/updates/1.0.0/update.json")
+
+    # and a good copy is kept, not downloaded again
+    _, fetched = with_smaller_update_files(monkeypatch, by_url, "1.0.0")
+    generate.main()
     assert fetched == []
+    assert (folder / "update.bin").exists() and (folder / "update.bridge.json").exists()
+
+
+def test_a_damaged_smaller_update_file_is_not_mirrored(monkeypatch, tmp_path):
+    monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
+    by_url, _ = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
+    extra, _ = with_smaller_update_files(monkeypatch, by_url, "1.0.0")
+    base = FakeAsset("1.0.0").browser_download_url[: -len(".json")]
+    extra[base + ".bin"] = extra[base + ".bin"].replace(b"packed", b"broken")
+    generate.main()
+
+    folder = tmp_path / "vector" / "sys11" / "updates" / "1.0.0"
+    assert not (folder / "update.bin").exists()
+    assert (folder / "update.json").exists()
 
 
 def test_latest_json_keeps_the_github_url_when_the_mirror_fails(monkeypatch, tmp_path):
