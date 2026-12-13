@@ -78,39 +78,55 @@ def update_file_matches(content, sha256):
 
 
 # Newer Vector releases also carry the same update in a smaller compressed
-# format, and a bridge file that leads a board to it. The bridge file is signed
-# with the address of the compressed update on this site inside, so both are
-# mirrored beside update.json. Nothing points boards at them yet: latest.json
-# keeps naming update.json.
-SMALLER_UPDATE_FILES = {".bin": "update.bin", ".bridge.json": "update.bridge.json"}
+# format, ``update.bin`` (``update_wpc.bin`` and so on), which is mirrored
+# beside update.json. Only boards whose updater knows that format can take it,
+# and they do once latest.json names it. That is switched on here, product by
+# product; until then latest.json names update.json alone, which every board
+# can read.
+OFFER_COMPRESSED_UPDATE = set()
 
 
-def mirror_smaller_update_files(release_dir, release_entry):
-    """Return ``{file name: content}`` for the smaller update files of a release.
+def mirror_compressed_update(release_dir, release_entry):
+    """Return the compressed update of a release, or ``None``.
 
-    Each is taken from ``release_dir`` when a good copy is already there, and
-    from the release otherwise. A release from before these files has none,
-    and a file that does not match its own checksum is left out.
+    It is taken from ``release_dir`` when a good copy is already there, and
+    from the release otherwise. A release from before this format has none,
+    and a file that does not match its own checksum is not used.
     """
 
-    found = {}
-    for suffix, name in SMALLER_UPDATE_FILES.items():
-        content = None
-        path = os.path.join(release_dir, name)
-        if os.path.exists(path):
-            with open(path, "rb") as f:
-                content = f.read()
-        if content is None or not own_checksum(content):
-            try:
-                url = release_entry["url"][: -len(".json")] + suffix
-                response = requests.get(url, timeout=60)
-                content = response.content if response.status_code == 200 else None
-            except requests.RequestException as error:
-                print(f"⚠️ Download failed: {error}", file=sys.stderr)
-                content = None
-        if content is not None and own_checksum(content):
-            found[name] = content
-    return found
+    content = None
+    path = os.path.join(release_dir, "update.bin")
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            content = f.read()
+    if content is None or not own_checksum(content):
+        try:
+            url = release_entry["url"][: -len(".json")] + ".bin"
+            response = requests.get(url, timeout=60)
+            content = response.content if response.status_code == 200 else None
+        except requests.RequestException as error:
+            print(f"⚠️ Download failed: {error}", file=sys.stderr)
+            content = None
+    return content if content is not None and own_checksum(content) else None
+
+
+def compressed_update_entry(out_dir, product, tag):
+    """Return latest.json's ``bin`` entry for a mirrored release, or ``None``.
+
+    A board that knows the compressed format downloads this in place of
+    ``url`` and checks it against this sha256. Only offered for products in
+    ``OFFER_COMPRESSED_UPDATE``, and only when the file was mirrored.
+    """
+
+    path = os.path.join(out_dir, "vector", product, "updates", tag, "update.bin")
+    if product not in OFFER_COMPRESSED_UPDATE or not os.path.exists(path):
+        return None
+    with open(path, "rb") as f:
+        sha256 = own_checksum(f.read())
+    return {
+        "url": f"{SITE_HTTP_URL}/vector/{product}/updates/{tag}/update.bin",
+        "sha256": sha256,
+    }
 
 
 def mirror_update_file(out_dir, product, release_entry):
@@ -149,16 +165,19 @@ def mirror_update_file(out_dir, product, release_entry):
             )
             return None
 
-    smaller = mirror_smaller_update_files(os.path.dirname(path), release_entry)
+    files = {"update.json": content}
+    compressed = mirror_compressed_update(os.path.dirname(path), release_entry)
+    if compressed is not None:
+        files["update.bin"] = compressed
 
     if os.path.exists(updates_dir):
         shutil.rmtree(updates_dir)
     os.makedirs(os.path.dirname(path))
     # bytes in, bytes out: the checksum covers the file exactly as released
-    for name, data in {"update.json": content, **smaller}.items():
+    for name, data in files.items():
         with open(os.path.join(os.path.dirname(path), name), "wb") as f:
             f.write(data)
-    print(f"✅ Mirrored {path}" + "".join(f" and {name}" for name in smaller))
+    print(f"✅ Mirrored {' and '.join(files)} to {os.path.dirname(path)}")
     return f"{SITE_HTTP_URL}/vector/{product}/updates/{tag}/update.json"
 
 
@@ -587,6 +606,11 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
             mirrored_url = mirror_update_file(out_dir, product, latest_release)
             if mirrored_url:
                 latest_release_data["url"] = mirrored_url
+                offered = compressed_update_entry(
+                    out_dir, product, latest_release["tag"]
+                )
+                if offered:
+                    latest_release_data["bin"] = offered
             # The plain fields stay for boards from before signed releases;
             # newer boards only trust what is inside ``signed``
             if signing_key is not None:

@@ -622,18 +622,15 @@ def test_an_unchanged_mirror_is_not_downloaded_again(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
     _, fetched = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
-    # only the smaller update files, which this release does not have, are looked for again
-    assert [url.rsplit("/", 1)[1] for url in fetched] == ["update.bin", "update.bridge.json"]
+    # only the compressed update, which this release does not have, is looked for again
+    assert [url.rsplit("/", 1)[1] for url in fetched] == ["update.bin"]
 
 
-def with_smaller_update_files(monkeypatch, by_url, tag):
-    """Serve a compressed update and its bridge file beside ``tag``'s update file."""
+def with_compressed_update(monkeypatch, by_url, tag):
+    """Serve a compressed update beside ``tag``'s update file."""
 
-    base = FakeAsset(tag).browser_download_url[: -len(".json")]
-    extra = {
-        base + ".bin": make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0],
-        base + ".bridge.json": make_update_file({"version": tag, "next": {"url": "x"}})[0],
-    }
+    url = FakeAsset(tag).browser_download_url[: -len(".json")] + ".bin"
+    extra = {url: make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0]}
     fetched = []
 
     class Response:
@@ -643,35 +640,65 @@ def with_smaller_update_files(monkeypatch, by_url, tag):
             self.status_code = 200 if self.content is not None else 404
 
     monkeypatch.setattr(generate.requests, "get", Response)
-    return extra, fetched
+    return extra, url, fetched
 
 
-def test_smaller_update_files_are_mirrored_but_not_pointed_at(monkeypatch, tmp_path):
+def test_compressed_update_is_mirrored_but_not_offered(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     by_url, _ = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
-    extra, _ = with_smaller_update_files(monkeypatch, by_url, "1.0.0")
+    extra, url, _ = with_compressed_update(monkeypatch, by_url, "1.0.0")
     generate.main()
 
     folder = tmp_path / "vector" / "sys11" / "updates" / "1.0.0"
-    base = FakeAsset("1.0.0").browser_download_url[: -len(".json")]
-    assert (folder / "update.bin").read_bytes() == extra[base + ".bin"]
-    assert (folder / "update.bridge.json").read_bytes() == extra[base + ".bridge.json"]
+    assert (folder / "update.bin").read_bytes() == extra[url]
     latest = read_outputs(tmp_path)["vector/sys11/latest.json"]
     assert latest["url"].endswith("/updates/1.0.0/update.json")
+    assert "bin" not in latest
 
     # and a good copy is kept, not downloaded again
-    _, fetched = with_smaller_update_files(monkeypatch, by_url, "1.0.0")
+    _, _, fetched = with_compressed_update(monkeypatch, by_url, "1.0.0")
     generate.main()
     assert fetched == []
-    assert (folder / "update.bin").exists() and (folder / "update.bridge.json").exists()
+    assert (folder / "update.bin").exists()
 
 
-def test_a_damaged_smaller_update_file_is_not_mirrored(monkeypatch, tmp_path):
+def test_compressed_update_is_offered_once_switched_on(monkeypatch, tmp_path):
+    """Boards that know the format take ``bin``; ``url`` stays the usual file for the rest."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    monkeypatch.setenv(generate.SIGNING_KEY_ENV, pem)
+    monkeypatch.setattr(generate, "OFFER_COMPRESSED_UPDATE", {"sys11"})
+    by_url, _ = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
+    extra, url, _ = with_compressed_update(monkeypatch, by_url, "1.0.0")
+    generate.main()
+
+    latest = read_outputs(tmp_path)["vector/sys11/latest.json"]
+    offered = {
+        "url": "http://software.warpedpinball.com/vector/sys11/updates/1.0.0/update.bin",
+        "sha256": generate.own_checksum(extra[url]),
+    }
+    assert latest["url"].endswith("/updates/1.0.0/update.json")
+    assert latest["bin"] == offered
+    # inside the signed record, which is all a board trusts
+    assert json.loads(latest["signed"]["payload"])["bin"] == offered
+
+
+def test_compressed_update_is_not_offered_by_a_release_without_one(monkeypatch, tmp_path):
+    monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
+    monkeypatch.setattr(generate, "OFFER_COMPRESSED_UPDATE", {"sys11"})
+    mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
+
+    assert "bin" not in read_outputs(tmp_path)["vector/sys11/latest.json"]
+
+
+def test_a_damaged_compressed_update_is_not_mirrored(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     by_url, _ = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
-    extra, _ = with_smaller_update_files(monkeypatch, by_url, "1.0.0")
-    base = FakeAsset("1.0.0").browser_download_url[: -len(".json")]
-    extra[base + ".bin"] = extra[base + ".bin"].replace(b"packed", b"broken")
+    extra, url, _ = with_compressed_update(monkeypatch, by_url, "1.0.0")
+    extra[url] = extra[url].replace(b"packed", b"broken")
     generate.main()
 
     folder = tmp_path / "vector" / "sys11" / "updates" / "1.0.0"
