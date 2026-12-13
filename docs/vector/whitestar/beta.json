@@ -1458,5 +1458,155 @@
     "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.4-beta2150</code><br>\n<strong>WhiteStar</strong>: <code>2.0.0-beta2150</code></p>\n",
     "published_at": "2026-10-31T23:03:00+00:00",
     "type": "beta"
+  },
+  {
+    "version": "2.0.2-beta2207",
+    "tag": "2.0.6-beta2207",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.6-beta2207/update_whitestar.json",
+    "sha256": "55db0a5037d725b1013b545179d18246a70ed821e8e5f4219ba52264fe034982",
+    "signature": "YlfVwY1GA2tvi68+gyah07PfW1Jt1Rq1nGaf2lPhLcoAA0kPtzRW3lp/xVaneP4cMiE3u9IU6RHlcK290O/4F19rQhnL5FTvdGXmqcxAh6TdpLV3cBHmHk6Gc8LyDqmt/SHnKJT4HI8ln8uoSHsxIHtrXtFf9BbqMzBuNt476+yTEaTn570EZd5E6D9o+FKu3VkSTWDhAYM39AxvowBM5RTU+RQS179Q0uRo05riR07NPuJR+OhwoIO2tHU94ayfVDJZ/6Mlqwh0iGUGVMvsaX9KEw6s5Acz/z97/BUwzGRpbqHOI6iQdjOeTD9uIPiowQz6RRVLMIsUWlnB0U38Eg==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.6-beta2207</code><br>\n<strong>WhiteStar</strong>: <code>2.0.2-beta2207</code></p>\n",
+    "published_at": "2026-12-02T03:27:34+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.3-beta2211",
+    "tag": "2.0.7-beta2211",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.7-beta2211/update_whitestar.json",
+    "sha256": "f5465cd7a4b9892c1121656c6b7981d82db1aaeba0c9e66bbf1b4885351c9eba",
+    "signature": "kWRKA4S2DALNKZ1aCsjgV5xDyRT/xJu1LmHdUUPvIGYxvY0YuSnktz4LKrfvOLB7XKS+8OgQyJ5uJzq+9TEKS6yWvPuzVxz5S9jtDi8H5zJX7YMYoNoyeW232d4pEBXUNCmwDf9qITgVTT+AtCMz6Wg5Q64oxxfWl423wgj1GjtQvGkwcg3jFpEXArvO+f/IGoeUhUOFWMfPVqlXkkcy5HtOw/5ksDyCsXaHbrR3ydOCEkbU09kSIxjKdRsZDBDhJjyuq/AURN344sKbxJxpkXODVCzSu9g3j59MhDxko4nCCLpZGeHJdCBZq0EBlahqzhLAZ4ckMU038U+mC5jweA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.7-beta2211</code><br>\n<strong>WhiteStar</strong>: <code>2.0.3-beta2211</code></p>\n",
+    "published_at": "2026-12-02T11:54:22+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.3-beta2210",
+    "tag": "2.0.7-beta2210",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.7-beta2210/update_whitestar.json",
+    "sha256": "3a834284c15ab7defacb2e75f8bff8a9d1877be5fdfc8fc83a56c3c890add5e4",
+    "signature": "skO54oP5V5FnSde1MevbBTilB9dXnhhJF2LY9fpLMNAyvxdEu353O0kD2qJm+eF1oUg7gulE/cAzapyG7NzKmAoApSa9qPSJ3d2BmV2ANmp/kfTo2dDrXI/VaBTUhLqMPkH1lH6WKyPqrdi3aWdQQn1etWF9E1oCUZARrsHKuQmfWK5wnb0LtWtzUky5+laV5+pnkEmAJOm5gAf9m5QRqq9VMtMG9RUtQTlvKf+ajyyuUpK4HffaHeuJ1DAwke0h/eHlEWsDEaMbq/SJpDa3bxedWI7R300qt2MYz7o2FJ/sQn9rXjAKWhPHR9MdMx1aZ3uehnkYuS9JwF/EiVmAjw==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.7-beta2210</code><br>\n<strong>WhiteStar</strong>: <code>2.0.3-beta2210</code></p>\n",
+    "published_at": "2026-12-02T11:53:44+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.3-beta2228",
+    "tag": "2.0.7-beta2228",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.7-beta2228/update_whitestar.json",
+    "sha256": "fd1b2f13c19ce297b7d41a72541a379c5650064587a1d77761372d560965563a",
+    "signature": "Zt34uuqQIiy4H5aL+3mUsLx1DUTrpjgVwhTEhWrnMD4HcQl0dh9cee/23uhnNSlkrSKa6f1tWYzynPjwDJdwlQCF1rn5eGfCkFllfklGqnVgApqYJ83w8jnrA7dGmSeUxScxdsQrE8TWxmDBzAMy/cR7MvDXyrHSBO3jSJ6SafTgXkeqqvlTCb9Uqqq2uflWPM9dbeX2few/f2f9Ur1wrS4iX0Q9mnayUKMqheptdZLFpV9t+MlovJOJKGZZCVeIZ97gIu8mvrBqwG0LGWV8MsQFzE6d4goDMnpAfY0VHCguEDaKzgJGn5dMgJ+mXh0REXSdWlxeIEB3OH9UX+TQJQ==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.7-beta2228</code><br>\n<strong>WhiteStar</strong>: <code>2.0.3-beta2228</code></p>\n",
+    "published_at": "2026-12-04T12:49:03+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2252",
+    "tag": "2.0.8-beta2252",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2252/update_whitestar.json",
+    "sha256": "d92c85f91d01fa9677c73b2ff048f4bb2f20fa6c8ddd42f7fd94e1e50e718c63",
+    "signature": "A7LlRClE9inA1QoZhqijAgnA6MXPFeJ8++1sxEebNx0QRHZWx7wBjhYLeWEflW0u8PuS/81cuNUwIJYiHU77lKt7nUyQIZT21pjgLtR/FDWcO1g8l6ckwqEO3RFP160GY7t3AXYiHi/xpLmYyOj9kp+beg5VFrYdC4XmfiE3vE+bR2fqEnt3aFWB1s/IAF0AlNHmFV7dwyJl2T++4BqYZmiN51mxXtSuybClyYbUwyF83H94FZbbn9kqHB77Tv1wg+1VDgnTdtiI9trfFTLP/bzZKebX2W7dBUwlqdrlG29fOKncI3sbmpYX5n0slsiusT6I/9+p2fpYj4XycqG2Xw==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2252</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2252</code></p>\n",
+    "published_at": "2026-12-07T00:17:18+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2254",
+    "tag": "2.0.8-beta2254",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2254/update_whitestar.json",
+    "sha256": "ef5be6788da5bbd9587e2eff04638d59456fd6a8e695f4fbb50c891fedde6cab",
+    "signature": "hGTrQ3tj+yF2sqyBENMrf0ecWHNUSJuhosuQ9qXcsE5tq/i0rSd1nCnTsh3Yl4lCKZlWDJAp+sIOvJ137nTUCWe4k+6Bgw1vb1sLwLRQfKVbgcA8rAfYBAmeNm24PoJhJ8OxD4vjyj9XoCE8hMbT3Lyqm2l5EVcAdrATf9OpV2Av1Xl0+qGFomXDALS0NG0XvM7p6W4eriTzDeQOOZAv/6rurrM1pIMLjEpvTuj8Z1u8RhSNFiPcTmNm2vJuSVlwLT/40zsdJSHiMr2UlyTz2y7LeTjpKF8iYs1GWCyRH088yQkFZ7mX9iKvp+Fq6/4yZGiUfxUAdrxEuoSBL04Hjg==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2254</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2254</code></p>\n",
+    "published_at": "2026-12-07T00:21:07+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2259",
+    "tag": "2.0.8-beta2259",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2259/update_whitestar.json",
+    "sha256": "896b10f2af00e682b68cd0dc0e9f88468f135de7f63ee23b8534428afd575a5c",
+    "signature": "MCW7ddSpDQWrcpVO48AR0iYLFf73UOwiOYAr7qKysnYbutEX4UOj2JGkrpAooZBHSMO7WTMz2tjFjtcV9GEHdmNP/6rRB5SVaAW+InPL7RN0BFbDNsHgdF+smS9o8nGz1X4aOriKkX8z10GwqHP2rZa43HUKuCeHfgGKLs9Vrtj78ANb9sDQ9TUCLZfRgO8b7yQELuvC7btigttLBTmhiFsCvItzSQAzaowDL+h0b+4Al5w+/vuRoPO4RryFuMDFvWn3Qn9PJUYgCc415CQ1BhWBo2V63tyD4V0wv/i3tgckZ5OTV7Gx2gsJTidFNPFVukCnOX3K+KnERb6dt/3CFg==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2259</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2259</code></p>\n",
+    "published_at": "2026-12-07T23:56:26+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2264",
+    "tag": "2.0.8-beta2264",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2264/update_whitestar.json",
+    "sha256": "3c6375c5fe0708e274588c818d5929da2007552559a800aa72a1f96d2729dff0",
+    "signature": "hog0+H8X+95ILRuuG5fzafo5hVYxTj1/FKU8fcePx9LA0RQRIVwlEL2g7WMxOO06WLAV+agkmYv/keg0VBkUeicA3gzGh3sJ4d2ELewvlABvkKeA6gVOSj8VX32D0ZEHHsyv3GPMBl3myme/5ewHbiLBVPUAWKUoRe5s2DwoWOmK45W3m7Qv8wtJHDh1YGo63hRc/jD7ySZA9rsEfZdsB1O0la0om6a/wzLenJ0HGC+0SZK3AG9xinFqsLOEv0TteiZGUYWa4BLeFOK1WUkz0kakCNXbB1yUARlH4CUxAHMvtxjzXfMKvct0qO/QuoDPW7plC27z+JcyPrTv6vq3Zg==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2264</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2264</code></p>\n",
+    "published_at": "2026-12-08T20:54:11+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2267",
+    "tag": "2.0.8-beta2267",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2267/update_whitestar.json",
+    "sha256": "b60d0087a01628d3ce50a15f7b039a681ddfdcf68e03519b40205f8aa28cbcd9",
+    "signature": "ekZuyV0iqrmEo3cRaE8FddK4CX0NOU7fbxGmxe9OoVlUqIVs8st0/6JoocWLEQt70wWxeRM6x2UR7/AG3KKQ0Wb8fQBoWY7hYVg5hNoHcATpJ4nDj+vbmx911zE0tC/Ls/WLBxdi+GOKOctXJMZuvNcL+IumntN5PTl/772t/Pn0gvJ3zBSon418uwzrEwo05J6U9WsyxnTrvSCHZjO1cxWTHjPubSYxTJvME0ovM0/8kkeChBMPXacsVBlIzHxqTgxL4FNXHSraJS/Rz9P8mg0e05bJKUZCIfEMZdXsWuMd73e0MYqS9yx7FGrKFbZ0caxWmKuknGO3iA0lZD1wqA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2267</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2267</code></p>\n",
+    "published_at": "2026-12-08T22:26:14+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2285",
+    "tag": "2.0.8-beta2285",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2285/update_whitestar.json",
+    "sha256": "b9d6f69504dae812483b1f403622b6da2c5081c9065e90d827cd911273bcec5d",
+    "signature": "Uy9SR1BvwuAgdnRs/NuTVLDL5YWPaX6rpHReXACwJNMUFAoWhVUtsdC28+BqZTRMO7uQ7iv2tHprxmzsVX1zATgnGEN24MmNOPw2ENmPSQ74AlfZpJqdHifLcJLeY8dpfgQzgrsz9SgdIlft+XVdtP6fQQDT7xCR2rzGjLWp42C9ZZFg+UjKZo0n40GBbSirIeT6q26z0rT8NH/a2t0hRT2L1ObxqQ5PzS9Y7r4yk37a1kiJfQi6+L71c9nueOyW32/iabZuBYFZ4MfRNFNUniD4Nmtpkckr00IGrnd9OQsTUliQgYZdQb6TdHr3xW6MCiDAt/5lN794Vq9XtFfoZw==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2285</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2285</code></p>\n",
+    "published_at": "2026-12-11T02:46:44+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2304",
+    "tag": "2.0.8-beta2304",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2304/update_whitestar.json",
+    "sha256": "1d025c624ba76bade94c8e6395fcf1c34375fc88ea669dadfe16f0b30e059381",
+    "signature": "x1lB/hXtVE8nI/iQI9kP2gPoeA/Gi+MihZGR6dmBS+VaE1TlNsHU5FMYiQUgIHjV+xkQtI7w2ESZS6v7Aj3d8ifhHM30Wjj9cb5JogxFxASb0G4HublPMqFAfxI0x3Iva1Cvu/7hUFvNagEkaQWer/zjAJuygxWteOFXq/DOXGAfV4OgYRhLj8Ys7WIZXHWS8CXwwa2Yk6Ct/w8Z5rk1AA4sG6IRtDYJk6Gt1x22/+g9rP87Rfte9eLz6gRqjn8qCXzkLBSjj8AAXc6h4Kp+ok3Q3Cqf2b51T0a6FbYZTSbpTdUXdjT0fd16aaPgflV0ZTFQuTToDDjbuIJjf5zzWw==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2304</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2304</code></p>\n",
+    "published_at": "2026-12-11T16:34:57+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2306",
+    "tag": "2.0.8-beta2306",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2306/update_whitestar.json",
+    "sha256": "47fbeb966a793e51a8a17b35bd76d148188b010d2b095d79bb59a60b86ef50d3",
+    "signature": "Or9dHHWPC3rbtGvIGCU2Qf0i2UDqoWOil1e4iKj2IOY299jUSEAr5WU44mDyky4+fIt5MnN1ipVEvNg4Do/dN+77maS8lkBhoPp88eR32Hu98Oi7ZaIyaYkge8yWhZZlutJyu3R/PXDUAxNZE98Y3bhqrVMvDstAxeyA5F5mnDlS3YGOcsJ18W1AyRrFwX1PSyN2pnsiuYuSwaYsQqUHlhiruqcP6c7BVD59Q/wLKHMkY3IyBAc5dIP6rh0Q1qvrou2bWjp1E8yEJTZLx0Mv8oylokvHJuYIFiX8wdim4ZDJx+y1yQQsY7HPS2TZ6Rc8hHQPfiCwGO3XZWz5/OuHWA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2306</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2306</code></p>\n",
+    "published_at": "2026-12-11T16:36:40+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2308",
+    "tag": "2.0.8-beta2308",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2308/update_whitestar.json",
+    "sha256": "c5aeea447605f728193b41f85c70479948d7cd2829c3ea8548bec9e1fa4f9d09",
+    "signature": "g4HM5AIWQT8Se6NfTqcfyMiX7xslifnSe0yTF4s0Py9JQoHu7SOTtToQpAAfG+B1zYT8tXAXNGnHPRhZw+aaqtDEWboSOBip5zLS00uNZ0buSX7fOt/5j+Amu1l/7/81rnWbmlq5pHEIJUx5qdKPVE3Som3kxHgXKu4/1Va7VBVcUfHNJ2sN7SUrtAcrvERv92cLMXelQ1Vl3YyZHTSc32PL7pIXv+gcLAyxYZK3L9HTT/V+RebSgV/mTwG1X3McHyBby6EgOcaQOaYVslOTcx7uNZUVxQkrjuAVbNa4BHPGfRc9oISs9949xR0n27E03ChLdp5sYXrPkW4fysd7/Q==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2308</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2308</code></p>\n",
+    "published_at": "2026-12-11T16:40:16+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2329",
+    "tag": "2.0.9-beta2329",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.9-beta2329/update_whitestar.json",
+    "sha256": "5a08dfe3cfbc5e3db0f29f1a689f477b0fdba2da6ca1f86e15d2a5d12850c774",
+    "signature": "YkCI8bW2bre0TSY2qa9XPSCMNCl90YlqU4CerDCe+52cruT7QuykbCu0aHUuBUSYt6TSlj1cQU/Trm/NrD+sZ55kDRnSGyhv4wORwValVGWeUWTHlky2aPkCW79VL2iELk9hyoxWq6lKVJi+s0KNTu0VCt6D+g1Xd06dVQjlEOX+WsvqOJ22Mda/GD14z4AuHqJQ8qAZQAQQZEc6nV0KMIBNzIakSvp11SyBX/8vjD7n7scZPqslkjEsRU6638q9obCy8A1USPTtHp+UiC1Apv3XSVfuuQaukdzID/ZuqaiPBUNhxKVzSpAD1T5V1eIcmn1Eg5c8nENSxTQPw+JtEw==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.9-beta2329</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2329</code></p>\n",
+    "published_at": "2026-12-12T16:33:10+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2337",
+    "tag": "2.0.9-beta2337",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.9-beta2337/update_whitestar.json",
+    "sha256": "88e69c4d082b5c19d30fa14a27161dffab937aa0db3a6596daaec95d264d6ac8",
+    "signature": "WEGUvvMho0FyIE+fFVB7yMvmGaClKwPOORzSbPTcLAKA5oJ58HsF8vwa+RmhyckA2W5u2WYGp7b9pDuDbq7mHpucqC+fTeX/OSg9CGW0jy0qBIZsF2SuMjRx02XWwHhPzfhB7bwpZDdsKZ8cAVdjCziiQIUv7YVef2PDFhyedafo4CYrA5j0PE9iKx25RznGhD7s13SkuMXyPulgRJIMpYg8jqop2HeRIqmWz/h7dRdafOf1tuhhKF7oIyJ2zCkHiuB/PHNJRYSCvTYWv9TX+hoXFsj5kyewLhhzR3P11BYn4MrY9VyxlhQbcjef0o6ynBvcZ2KuZH2JrKyu7gWTlA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.9-beta2337</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2337</code></p>\n",
+    "published_at": "2026-12-12T18:23:36+00:00",
+    "type": "beta"
   }
 ]
