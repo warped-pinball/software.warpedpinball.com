@@ -643,8 +643,14 @@ def with_compressed_update(monkeypatch, by_url, tag):
     return extra, url, fetched
 
 
-def test_compressed_update_is_mirrored_but_not_offered(monkeypatch, tmp_path):
-    monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
+def test_compressed_update_is_mirrored_and_listed_beside_the_usual_one(monkeypatch, tmp_path):
+    """``url`` stays the usual file, which is what boards read; ``bin`` names the compressed one."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    monkeypatch.setenv(generate.SIGNING_KEY_ENV, pem)
     by_url, _ = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
     extra, url, _ = with_compressed_update(monkeypatch, by_url, "1.0.0")
     generate.main()
@@ -652,8 +658,14 @@ def test_compressed_update_is_mirrored_but_not_offered(monkeypatch, tmp_path):
     folder = tmp_path / "vector" / "sys11" / "updates" / "1.0.0"
     assert (folder / "update.bin").read_bytes() == extra[url]
     latest = read_outputs(tmp_path)["vector/sys11/latest.json"]
+    listed = {
+        "url": "http://software.warpedpinball.com/vector/sys11/updates/1.0.0/update.bin",
+        "sha256": generate.own_checksum(extra[url]),
+    }
     assert latest["url"].endswith("/updates/1.0.0/update.json")
-    assert "bin" not in latest
+    assert latest["bin"] == listed
+    # inside the signed record, which is all a board trusts
+    assert json.loads(latest["signed"]["payload"])["bin"] == listed
 
     # and a good copy is kept, not downloaded again
     _, _, fetched = with_compressed_update(monkeypatch, by_url, "1.0.0")
@@ -662,33 +674,8 @@ def test_compressed_update_is_mirrored_but_not_offered(monkeypatch, tmp_path):
     assert (folder / "update.bin").exists()
 
 
-def test_compressed_update_is_offered_once_switched_on(monkeypatch, tmp_path):
-    """Boards that know the format take ``bin``; ``url`` stays the usual file for the rest."""
-    from cryptography.hazmat.primitives import serialization
-    from cryptography.hazmat.primitives.asymmetric import rsa
-
-    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-    pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
-    monkeypatch.setenv(generate.SIGNING_KEY_ENV, pem)
-    monkeypatch.setattr(generate, "OFFER_COMPRESSED_UPDATE", {"sys11"})
-    by_url, _ = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
-    extra, url, _ = with_compressed_update(monkeypatch, by_url, "1.0.0")
-    generate.main()
-
-    latest = read_outputs(tmp_path)["vector/sys11/latest.json"]
-    offered = {
-        "url": "http://software.warpedpinball.com/vector/sys11/updates/1.0.0/update.bin",
-        "sha256": generate.own_checksum(extra[url]),
-    }
-    assert latest["url"].endswith("/updates/1.0.0/update.json")
-    assert latest["bin"] == offered
-    # inside the signed record, which is all a board trusts
-    assert json.loads(latest["signed"]["payload"])["bin"] == offered
-
-
-def test_compressed_update_is_not_offered_by_a_release_without_one(monkeypatch, tmp_path):
+def test_a_release_without_a_compressed_update_lists_none(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
-    monkeypatch.setattr(generate, "OFFER_COMPRESSED_UPDATE", {"sys11"})
     mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
 
     assert "bin" not in read_outputs(tmp_path)["vector/sys11/latest.json"]

@@ -79,11 +79,9 @@ def update_file_matches(content, sha256):
 
 # Newer Vector releases also carry the same update in a smaller compressed
 # format, ``update.bin`` (``update_wpc.bin`` and so on), which is mirrored
-# beside update.json. Only boards whose updater knows that format can take it,
-# and they do once latest.json names it. That is switched on here, product by
-# product; until then latest.json names update.json alone, which every board
-# can read.
-OFFER_COMPRESSED_UPDATE = set()
+# beside update.json. latest.json lists both: ``url`` and ``sha256`` stay the
+# usual update.json, which every board can read, and ``bin`` names the
+# compressed one. Which of the two a board downloads is up to its firmware.
 
 
 def mirror_compressed_update(release_dir, release_entry):
@@ -113,13 +111,12 @@ def mirror_compressed_update(release_dir, release_entry):
 def compressed_update_entry(out_dir, product, tag):
     """Return latest.json's ``bin`` entry for a mirrored release, or ``None``.
 
-    A board that knows the compressed format downloads this in place of
-    ``url`` and checks it against this sha256. Only offered for products in
-    ``OFFER_COMPRESSED_UPDATE``, and only when the file was mirrored.
+    It names the compressed update and its sha256, as ``url`` and ``sha256``
+    do for the usual one. A release from before that format has none.
     """
 
     path = os.path.join(out_dir, "vector", product, "updates", tag, "update.bin")
-    if product not in OFFER_COMPRESSED_UPDATE or not os.path.exists(path):
+    if not os.path.exists(path):
         return None
     with open(path, "rb") as f:
         sha256 = own_checksum(f.read())
@@ -606,11 +603,11 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
             mirrored_url = mirror_update_file(out_dir, product, latest_release)
             if mirrored_url:
                 latest_release_data["url"] = mirrored_url
-                offered = compressed_update_entry(
+                compressed = compressed_update_entry(
                     out_dir, product, latest_release["tag"]
                 )
-                if offered:
-                    latest_release_data["bin"] = offered
+                if compressed:
+                    latest_release_data["bin"] = compressed
             # The plain fields stay for boards from before signed releases;
             # newer boards only trust what is inside ``signed``
             if signing_key is not None:
