@@ -1698,5 +1698,19 @@
     "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.9-beta2337</code><br>\n<strong>WhiteStar</strong>: <code>2.0.4-beta2337</code></p>\n",
     "published_at": "2026-12-12T18:23:36+00:00",
     "type": "beta"
+  },
+  {
+    "version": "2.1.1-beta2374",
+    "tag": "2.1.1-beta2374",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update_whitestar.json",
+    "sha256": "e06f096380763d065ea8b53254839b67082ee44dd4c14ee11306df1ae59dab9e",
+    "signature": "UrSm627T2hvF2ulf4nfCIp0wqduzz7H1UwVzssh7hslGYSD/aO4RuCQcdtv0E3WCyVMgP5rB2+eNl//wbp8s0PB27FsDr1BXdG8HkCyNCQC+DWeCjAcO3NW/PG6Lp/HU4zr333B9mZrp0k/ZNCnVMUlxmRth7GrkIPlk2RXMgd1x/6Hxrbl4jCXg/iXkXYH5CeZFcWVLH9fk8q4xy7fc0hvNgsIqAm4P8ZeSidZfvcvZ2DalhnewoE7iIXkpgMpLhvFIZLtFEkh2Tn+mOJ/T9xoNYaNc2kX0flJxGrC3rvBI+W5/fJRxxT9BgBrgP2OQIy717UxnNojOwn3Ye6ab1Q==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.1.1-beta2374</code><br>\n<strong>WhiteStar</strong>: <code>2.1.1-beta2374</code></p>\n",
+    "published_at": "2026-12-14T14:57:23+00:00",
+    "type": "beta",
+    "bin": {
+      "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update_whitestar.bin",
+      "sha256": "02b97766f1087b2b3463129404f3183771b14b4321293d21025e324cf9eedf6e"
+    }
   }
 ]
