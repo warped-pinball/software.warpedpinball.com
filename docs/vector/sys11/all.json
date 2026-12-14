@@ -4118,15 +4118,5 @@
     "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.9-beta2337</code><br>\n<strong>Sys11</strong>: <code>2.0.5-beta2337</code></p>\n",
     "published_at": "2026-12-12T18:23:36+00:00",
     "type": "beta"
-  },
-  {
-    "version": "2.1.1-beta2374",
-    "tag": "2.1.1-beta2374",
-    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update.json",
-    "sha256": "ba7f810f2fc94257937c3ff2c38f66fcc1a3747d5f39dc36dae787e576ce1342",
-    "signature": "Ws4gHwVhG92ouOWatswx8QQ9SOBu8m1zK/wZbaONW7afXEkvByqrwiZnBTzwTpVwS0CEU/sM1HYUnZmcNmxP/xk5O9Bmt/XaUn/S9nOXOJ+dKSil0kgGsOq3vdhVss7RLGfVCoEGj5PNL9tnPCc/wFHGveWX89WoDejjQVFVouSv3MtO6uoGbxg8bYGJJPYkUkL6O89emBuRU7dcNL9K9Cheb8YbDX7f8BintFeEvp42D3aFJBgYWnG1tuk1kQJUsg5LTLtZF6NCmcybmTpLISpuLCMRTHiYTBIQN7eGRUo9/YPFZXia/RY4pFBm6o2gkjKQ+hEeQRW0CPGt+/vClA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.1.1-beta2374</code><br>\n<strong>Sys11</strong>: <code>2.1.1-beta2374</code></p>\n",
-    "published_at": "2026-12-14T14:57:23+00:00",
-    "type": "beta"
   }
 ]
