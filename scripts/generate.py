@@ -78,15 +78,32 @@ def update_file_matches(content, sha256):
 
 
 # Newer Vector releases also carry the same update in a smaller compressed
-# format, ``update.bin`` (``update_wpc.bin`` and so on), which is mirrored
-# beside update.json. latest.json lists both: ``url`` and ``sha256`` stay the
-# usual update.json, which every board can read, and ``bin`` names the
-# compressed one. Which of the two a board downloads is up to its firmware.
-# Every release in all.json and its siblings lists both the same way.
+# format, ``update.bin`` (``update_wpc.bin`` and so on). It is update file
+# format 2 (its first line says ``update_file_format: 2.0``), so it is listed
+# as ``v2``:
+#
+# * every release in all.json and its siblings gains ``v2`` (url, sha256 and
+#   signature of its .bin) beside the fields for the usual update.json;
+# * the latest release's .bin is mirrored beside update.json;
+# * ``latest-v2.json`` is latest.json for boards that read format 2: the same
+#   fields, with url, sha256 and signature naming the .bin.
+#
+# latest.json itself does not change, so boards that read it are not touched.
+# A later format gets its own key and its own file the same way.
+
+
+def update_file_entry(url, content):
+    """Return ``{url, sha256, signature}`` for an update file, or ``None`` if it does not match its own checksum."""
+
+    sha256 = own_checksum(content) if content is not None else None
+    if not sha256:
+        return None
+    signature = json.loads(content.rstrip(b"\r\n").rpartition(b"\n")[2]).get("signature")
+    return {"url": url, "sha256": sha256, "signature": signature}
 
 
 def fetch_compressed_update(url):
-    """Return the ``bin`` entry for a release's compressed update at ``url``, or ``None``."""
+    """Return the ``v2`` entry for a release's compressed update at ``url``, or ``None``."""
 
     try:
         response = requests.get(url, timeout=60)
@@ -94,8 +111,7 @@ def fetch_compressed_update(url):
     except requests.RequestException as error:
         print(f"⚠️ Download failed: {error}", file=sys.stderr)
         content = None
-    sha256 = own_checksum(content) if content is not None else None
-    return {"url": url, "sha256": sha256} if sha256 else None
+    return update_file_entry(url, content)
 
 
 def mirror_compressed_update(release_dir, release_entry):
@@ -122,22 +138,17 @@ def mirror_compressed_update(release_dir, release_entry):
     return content if content is not None and own_checksum(content) else None
 
 
-def compressed_update_entry(out_dir, product, tag):
-    """Return latest.json's ``bin`` entry for a mirrored release, or ``None``.
-
-    It names the compressed update and its sha256, as ``url`` and ``sha256``
-    do for the usual one. A release from before that format has none.
-    """
+def mirrored_compressed_update(out_dir, product, tag):
+    """Return ``{url, sha256, signature}`` for a release's mirrored compressed update, or ``None``."""
 
     path = os.path.join(out_dir, "vector", product, "updates", tag, "update.bin")
     if not os.path.exists(path):
         return None
     with open(path, "rb") as f:
-        sha256 = own_checksum(f.read())
-    return {
-        "url": f"{SITE_HTTP_URL}/vector/{product}/updates/{tag}/update.bin",
-        "sha256": sha256,
-    }
+        content = f.read()
+    return update_file_entry(
+        f"{SITE_HTTP_URL}/vector/{product}/updates/{tag}/update.bin", content
+    )
 
 
 def mirror_update_file(out_dir, product, release_entry):
@@ -382,7 +393,7 @@ def sign_release(release_data, product, signing_key):
 def build_latest_release_data(owner, repo, release_entry):
     """Return a standardized latest.json payload for a single release."""
 
-    latest = {
+    return {
         "version": release_entry["version"],
         "url": release_entry["url"],
         "sha256": release_entry.get("sha256"),
@@ -391,9 +402,6 @@ def build_latest_release_data(owner, repo, release_entry):
         "notes": release_entry["notes"],
         "published_at": release_entry["published_at"],
     }
-    if release_entry.get("bin"):
-        latest["bin"] = release_entry["bin"]
-    return latest
 
 
 def build_file_entry(
@@ -581,7 +589,7 @@ def process_release(release, state):
             compressed.browser_download_url
         )
         if compressed:
-            release_entry["bin"] = compressed
+            release_entry["v2"] = compressed
         groups = state["releases_by_product"][product]
         groups["all"].append(release_entry)
         groups[release_group(release_type)].append(release_entry)
@@ -626,11 +634,6 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
             mirrored_url = mirror_update_file(out_dir, product, latest_release)
             if mirrored_url:
                 latest_release_data["url"] = mirrored_url
-                compressed = compressed_update_entry(
-                    out_dir, product, latest_release["tag"]
-                )
-                if compressed:
-                    latest_release_data["bin"] = compressed
             # The plain fields stay for boards from before signed releases;
             # newer boards only trust what is inside ``signed``
             if signing_key is not None:
@@ -644,6 +647,30 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
             with open(latest_path, "w") as f:
                 json.dump(latest_release_data, f, indent=2)
             print(f"✅ Wrote {latest_path} for {product}")
+
+            # The same record for boards that read update file format 2:
+            # https://software.warpedpinball.com/vector/<product>/latest-v2.json
+            v2_path = os.path.join(out_folder, "latest-v2.json")
+            v2 = latest_release.get("v2")
+            if mirrored_url:
+                v2 = (
+                    mirrored_compressed_update(
+                        out_dir, product, latest_release["tag"]
+                    )
+                    or v2
+                )
+            if v2:
+                v2_data = {
+                    **build_latest_release_data(owner, repo, latest_release),
+                    **v2,
+                }
+                if signing_key is not None:
+                    v2_data["signed"] = sign_release(v2_data, product, signing_key)
+                with open(v2_path, "w") as f:
+                    json.dump(v2_data, f, indent=2)
+                print(f"✅ Wrote {v2_path} for {product}")
+            elif os.path.exists(v2_path):
+                os.remove(v2_path)
 
     # write mini database of all update files
     if state["file_db"]:

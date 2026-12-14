@@ -644,39 +644,41 @@ def with_compressed_update(monkeypatch, by_url, tag):
     return extra, url, fetched
 
 
-def test_compressed_update_is_mirrored_and_listed_beside_the_usual_one(monkeypatch, tmp_path):
-    """``url`` stays the usual file, which is what boards read; ``bin`` names the compressed one."""
+def test_latest_v2_json_names_the_mirrored_compressed_update(monkeypatch, tmp_path):
+    """latest.json is untouched; latest-v2.json is the same record with the .bin in ``url``."""
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
 
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
     monkeypatch.setenv(generate.SIGNING_KEY_ENV, pem)
-    by_url, _ = mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
-    extra, url, _ = with_compressed_update(monkeypatch, by_url, "1.0.0")
-    generate.main()
+    content = make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0]
+    url = FakeAsset("1.0.0", "update.bin").browser_download_url
+    monkeypatch.setattr(FakeRelease, "get_assets", lambda self: [FakeAsset(self.tag_name), FakeAsset(self.tag_name, "update.bin")])
+    _, fetched = mirror_sync(monkeypatch, tmp_path, ["1.0.0"], extra={url: content})
 
     folder = tmp_path / "vector" / "sys11" / "updates" / "1.0.0"
-    assert (folder / "update.bin").read_bytes() == extra[url]
-    latest = read_outputs(tmp_path)["vector/sys11/latest.json"]
-    listed = {
-        "url": "http://software.warpedpinball.com/vector/sys11/updates/1.0.0/update.bin",
-        "sha256": generate.own_checksum(extra[url]),
-    }
+    assert (folder / "update.bin").read_bytes() == content
+    outputs = read_outputs(tmp_path)
+    latest, v2 = outputs["vector/sys11/latest.json"], outputs["vector/sys11/latest-v2.json"]
     assert latest["url"].endswith("/updates/1.0.0/update.json")
-    assert latest["bin"] == listed
-    # inside the signed record, which is all a board trusts
-    assert json.loads(latest["signed"]["payload"])["bin"] == listed
+    assert "v2" not in latest and "bin" not in latest
+    assert v2["url"] == "http://software.warpedpinball.com/vector/sys11/updates/1.0.0/update.bin"
+    assert (v2["sha256"], v2["signature"]) == (generate.own_checksum(content), "sig")
+    # the rest is latest.json's, and the signed record is all a board trusts
+    assert {k: v2[k] for k in ("version", "release_page", "notes", "published_at")} == {k: latest[k] for k in ("version", "release_page", "notes", "published_at")}
+    signed = json.loads(v2["signed"]["payload"])
+    assert (signed["product"], signed["url"], signed["sha256"]) == ("sys11", v2["url"], v2["sha256"])
 
     # and a good copy is kept, not downloaded again
-    _, _, fetched = with_compressed_update(monkeypatch, by_url, "1.0.0")
+    fetched.clear()
     generate.main()
     assert fetched == []
     assert (folder / "update.bin").exists()
 
 
 def test_every_release_lists_its_compressed_update(monkeypatch, tmp_path):
-    """all.json and its siblings name the release's own ``.bin`` and its checksum."""
+    """all.json and its siblings name the release's own ``.bin`` under ``v2``."""
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     content = make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0]
     url = FakeAsset("1.0.0", "update.bin").browser_download_url
@@ -685,14 +687,16 @@ def test_every_release_lists_its_compressed_update(monkeypatch, tmp_path):
 
     entry = read_outputs(tmp_path)["vector/sys11/all.json"][0]
     assert entry["url"].endswith("/1.0.0/update.json")
-    assert entry["bin"] == {"url": url, "sha256": generate.own_checksum(content)}
+    assert entry["v2"] == {"url": url, "sha256": generate.own_checksum(content), "signature": "sig"}
 
 
-def test_a_release_without_a_compressed_update_lists_none(monkeypatch, tmp_path):
+def test_a_release_without_a_compressed_update_has_no_v2(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
 
-    assert "bin" not in read_outputs(tmp_path)["vector/sys11/latest.json"]
+    outputs = read_outputs(tmp_path)
+    assert "v2" not in outputs["vector/sys11/all.json"][0]
+    assert "vector/sys11/latest-v2.json" not in outputs
 
 
 def test_a_damaged_compressed_update_is_not_mirrored(monkeypatch, tmp_path):
