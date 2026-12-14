@@ -2988,5 +2988,15 @@
     "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.9-beta2337</code><br>\n<strong>WPC</strong>: <code>2.0.7-beta2337</code></p>\n",
     "published_at": "2026-12-12T18:23:36+00:00",
     "type": "beta"
+  },
+  {
+    "version": "2.1.1-beta2374",
+    "tag": "2.1.1-beta2374",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update_wpc.json",
+    "sha256": "c4733414c06a6b8451c8b1e2629a92069912b9c9e95bc0f4fffb3df9b1b2678f",
+    "signature": "EjHlnf54dNUrF5UxQBovF7MAuLpUF92QOaxH27Z4+BmnzOeQcmu1lw6cqwtRYPfVduNaT641f5nJbSkI5mz7pOBDotKjwfGhh5gXdFTcHhaP74gnHG3yGPAlfknhEvLA+4djcHRzfYa/gSy98bOQ3dbSNW2R6k2m1tL0Yut4xFrLYqBLM0//AAfOon4MCUMh1vMMfBIe6ewVNhN2fDVfPxIrdHDQZL8QHUsekVpuT414+2g6GEjeO1Nl9BjkXCtAxVrjQqUkb+UFARBPQKZUZA9zLlfsCdq0OJoayvYwxKm1CWXYaN/A/heKISNVk/th5AwpbG3RhVuRmcTX54DR1w==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.1.1-beta2374</code><br>\n<strong>WPC</strong>: <code>2.1.1-beta2374</code></p>\n",
+    "published_at": "2026-12-14T14:57:23+00:00",
+    "type": "beta"
   }
 ]
