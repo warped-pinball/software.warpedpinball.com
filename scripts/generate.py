@@ -82,6 +82,20 @@ def update_file_matches(content, sha256):
 # beside update.json. latest.json lists both: ``url`` and ``sha256`` stay the
 # usual update.json, which every board can read, and ``bin`` names the
 # compressed one. Which of the two a board downloads is up to its firmware.
+# Every release in all.json and its siblings lists both the same way.
+
+
+def fetch_compressed_update(url):
+    """Return the ``bin`` entry for a release's compressed update at ``url``, or ``None``."""
+
+    try:
+        response = requests.get(url, timeout=60)
+        content = response.content if response.status_code == 200 else None
+    except requests.RequestException as error:
+        print(f"⚠️ Download failed: {error}", file=sys.stderr)
+        content = None
+    sha256 = own_checksum(content) if content is not None else None
+    return {"url": url, "sha256": sha256} if sha256 else None
 
 
 def mirror_compressed_update(release_dir, release_entry):
@@ -368,7 +382,7 @@ def sign_release(release_data, product, signing_key):
 def build_latest_release_data(owner, repo, release_entry):
     """Return a standardized latest.json payload for a single release."""
 
-    return {
+    latest = {
         "version": release_entry["version"],
         "url": release_entry["url"],
         "sha256": release_entry.get("sha256"),
@@ -377,6 +391,9 @@ def build_latest_release_data(owner, repo, release_entry):
         "notes": release_entry["notes"],
         "published_at": release_entry["published_at"],
     }
+    if release_entry.get("bin"):
+        latest["bin"] = release_entry["bin"]
+    return latest
 
 
 def build_file_entry(
@@ -559,6 +576,12 @@ def process_release(release, state):
             "published_at": release.published_at.isoformat(),
             "type": release_type,
         }
+        compressed = assets.get(asset_name[: -len(".json")] + ".bin")
+        compressed = compressed and fetch_compressed_update(
+            compressed.browser_download_url
+        )
+        if compressed:
+            release_entry["bin"] = compressed
         groups = state["releases_by_product"][product]
         groups["all"].append(release_entry)
         groups[release_group(release_type)].append(release_entry)

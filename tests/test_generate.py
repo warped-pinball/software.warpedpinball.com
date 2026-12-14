@@ -554,14 +554,15 @@ def read_outputs(out_dir):
     }
 
 
-def mirror_sync(monkeypatch, out_dir, tags):
-    """Sync ``tags`` with update files whose checksums are real."""
+def mirror_sync(monkeypatch, out_dir, tags, extra=None):
+    """Sync ``tags`` with update files whose checksums are real, and ``extra`` files served by URL."""
 
     releases = [FakeRelease(tag, day) for day, tag in enumerate(tags, start=1)]
     by_url = {
         FakeAsset(tag).browser_download_url: make_update_file({"version": tag})[0]
         for tag in tags
     }
+    by_url.update(extra or {})
     fetched = []
 
     class Response:
@@ -672,6 +673,19 @@ def test_compressed_update_is_mirrored_and_listed_beside_the_usual_one(monkeypat
     generate.main()
     assert fetched == []
     assert (folder / "update.bin").exists()
+
+
+def test_every_release_lists_its_compressed_update(monkeypatch, tmp_path):
+    """all.json and its siblings name the release's own ``.bin`` and its checksum."""
+    monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
+    content = make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0]
+    url = FakeAsset("1.0.0", "update.bin").browser_download_url
+    monkeypatch.setattr(FakeRelease, "get_assets", lambda self: [FakeAsset(self.tag_name), FakeAsset(self.tag_name, "update.bin")])
+    mirror_sync(monkeypatch, tmp_path, ["1.0.0"], extra={url: content})
+
+    entry = read_outputs(tmp_path)["vector/sys11/all.json"][0]
+    assert entry["url"].endswith("/1.0.0/update.json")
+    assert entry["bin"] == {"url": url, "sha256": generate.own_checksum(content)}
 
 
 def test_a_release_without_a_compressed_update_lists_none(monkeypatch, tmp_path):
