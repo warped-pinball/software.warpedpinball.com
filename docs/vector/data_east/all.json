@@ -1728,19 +1728,5 @@
     "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.9-beta2337</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2337</code></p>\n",
     "published_at": "2026-12-12T18:23:36+00:00",
     "type": "beta"
-  },
-  {
-    "version": "2.1.1-beta2374",
-    "tag": "2.1.1-beta2374",
-    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update_data_east.json",
-    "sha256": "a7430131c6487c2c679782898c3a8bf73c494e503023950189f223c90de01228",
-    "signature": "yMzM3/Jw6Oq66gl7xel8b/hg3SzLBDnyEk+o7ucHXI1pK42CY0oH6g8ybk7V0CnpFyH03jXPgjK07aNdBKxTKNEtl/YQtW+EWez/KDZrS6D7liaRhRogxEo9LWajs93p4/aTLHuyaPTbW/GJTWq2Jzs53JgMA5wXDUS0Mek5xBZ7f2z5THljeX9n0akvGgb5nHIYheXKQUm1Iqr0qleTGEh4iy2n4hAq5PWGZ4ekICSxEXXO8CO7S9jsQ51id/0DE9zc+rsI2W3Z71GlMmlWJ26mN9TjjJs8hwTYaS1xba+WQrKfYb3UoK1QF3vTBZv2/fQ4lOiyPMeapeNtejtw1w==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.1.1-beta2374</code><br>\n<strong>DataEast</strong>: <code>2.1.1-beta2374</code></p>\n",
-    "published_at": "2026-12-14T14:57:23+00:00",
-    "type": "beta",
-    "bin": {
-      "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update_data_east.bin",
-      "sha256": "0dae94d46a2a5276e2ee83de01dfd86b25bbc9bdaef7dfbe96e11c3404ef9491"
-    }
   }
 ]
