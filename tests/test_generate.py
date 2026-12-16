@@ -677,25 +677,44 @@ def test_latest_v2_json_names_the_mirrored_compressed_update(monkeypatch, tmp_pa
     assert (folder / "update.bin").exists()
 
 
-def test_every_release_lists_its_compressed_update(monkeypatch, tmp_path):
-    """all.json and its siblings name the release's own ``.bin`` under ``v2``."""
+def test_every_list_has_a_twin_for_the_compressed_update(monkeypatch, tmp_path):
+    """all.json and its siblings are untouched; each ``-v2`` twin lists the same release with the ``.bin``."""
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     content = make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0]
     url = FakeAsset("1.0.0", "update.bin").browser_download_url
     monkeypatch.setattr(FakeRelease, "get_assets", lambda self: [FakeAsset(self.tag_name), FakeAsset(self.tag_name, "update.bin")])
     mirror_sync(monkeypatch, tmp_path, ["1.0.0"], extra={url: content})
 
-    entry = read_outputs(tmp_path)["vector/sys11/all.json"][0]
-    assert entry["url"].endswith("/1.0.0/update.json")
-    assert entry["v2"] == {"url": url, "sha256": generate.own_checksum(content), "signature": "sig"}
+    outputs = read_outputs(tmp_path)
+    entry, twin = outputs["vector/sys11/all.json"][0], outputs["vector/sys11/all-v2.json"][0]
+    assert entry["url"].endswith("/1.0.0/update.json") and "v2" not in entry
+    assert twin == {**entry, "url": url, "sha256": generate.own_checksum(content), "signature": "sig"}
+    assert outputs["vector/sys11/prod.json"] == [entry] and outputs["vector/sys11/prod-v2.json"] == [twin]
+    assert outputs["vector/sys11/beta-v2.json"] == outputs["vector/sys11/dev-v2.json"] == []
 
 
-def test_a_release_without_a_compressed_update_has_no_v2(monkeypatch, tmp_path):
+def test_the_twin_lists_survive_a_later_sync(monkeypatch, tmp_path):
+    """A sync that finds nothing new rebuilds every file from what is on disk, compressed updates included."""
+    monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
+    content = make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0]
+    url = FakeAsset("1.0.0", "update.bin").browser_download_url
+    monkeypatch.setattr(FakeRelease, "get_assets", lambda self: [FakeAsset(self.tag_name), FakeAsset(self.tag_name, "update.bin")])
+    mirror_sync(monkeypatch, tmp_path, ["1.0.0"], extra={url: content})
+    first = read_outputs(tmp_path)
+
+    state = generate.load_existing_state(str(tmp_path))
+    generate.write_outputs(state, str(tmp_path), "warped-pinball", "vector")
+
+    assert read_outputs(tmp_path) == first
+
+
+def test_a_release_without_a_compressed_update_is_in_no_twin_list(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     mirror_sync(monkeypatch, tmp_path, ["1.0.0"])
 
     outputs = read_outputs(tmp_path)
     assert "v2" not in outputs["vector/sys11/all.json"][0]
+    assert outputs["vector/sys11/all-v2.json"] == []
     assert "vector/sys11/latest-v2.json" not in outputs
 
 

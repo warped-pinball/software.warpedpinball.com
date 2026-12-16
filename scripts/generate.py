@@ -80,16 +80,25 @@ def update_file_matches(content, sha256):
 # Newer Vector releases also carry the same update in a smaller compressed
 # format, ``update.bin`` (``update_wpc.bin`` and so on). It is update file
 # format 2 (its first line says ``update_file_format: 2.0``), so it is listed
-# as ``v2``:
+# as ``v2``, and every file that points at an update has a twin for it:
 #
-# * every release in all.json and its siblings gains ``v2`` (url, sha256 and
-#   signature of its .bin) beside the fields for the usual update.json;
-# * the latest release's .bin is mirrored beside update.json;
-# * ``latest-v2.json`` is latest.json for boards that read format 2: the same
-#   fields, with url, sha256 and signature naming the .bin.
+# * all.json, prod.json, beta.json and dev.json list the usual update.json;
+#   all-v2.json, prod-v2.json, beta-v2.json and dev-v2.json list the releases
+#   that have a .bin, in the same shape, with url, sha256 and signature
+#   naming the .bin;
+# * latest.json names the usual update.json and latest-v2.json the .bin, again
+#   in the same shape;
+# * the latest release's .bin is mirrored beside update.json.
 #
-# latest.json itself does not change, so boards that read it are not touched.
-# A later format gets its own key and its own file the same way.
+# The usual files do not change at all, so boards that read them download and
+# check nothing extra. A later format gets its own set of files the same way.
+# In memory a release carries its compressed update as ``v2``.
+
+
+def as_v2(release_entry):
+    """Return the release as the ``-v2`` files list it: the same fields, naming the compressed update."""
+
+    return {**{k: v for k, v in release_entry.items() if k != "v2"}, **release_entry["v2"]}
 
 
 def update_file_entry(url, content):
@@ -477,7 +486,11 @@ def load_existing_state(out_dir):
 
     for product, groups in state["releases_by_product"].items():
         all_path = os.path.join(out_dir, "vector", product, "all.json")
+        v2_path = os.path.join(out_dir, "vector", product, "all-v2.json")
+        compressed = {entry["tag"]: entry for entry in load_json(v2_path, [])}
         for entry in load_json(all_path, []):
+            if entry["tag"] in compressed:
+                entry["v2"] = {key: compressed[entry["tag"]][key] for key in ("url", "sha256", "signature")}
             groups["all"].append(entry)
             groups[release_group(entry["type"])].append(entry)
 
@@ -603,21 +616,21 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
             out_folder = os.path.join(out_dir, "vector", product)
             os.makedirs(out_folder, exist_ok=True)
 
-            # write combined data for backward compatibility
-            all_path = os.path.join(out_folder, "all.json")
-            with open(all_path, "w") as f:
-                json.dump(groups["all"], f, indent=2)
-            print(f"✅ Wrote {all_path}")
-
-            # write per-type JSON files
-            for key, filename in [
-                ("prod", "prod.json"),
-                ("beta", "beta.json"),
-                ("dev", "dev.json"),
+            # one list of every release and one per type, each with its
+            # twin for the compressed update
+            for key, name in [
+                ("all", "all"),
+                ("prod", "prod"),
+                ("beta", "beta"),
+                ("dev", "dev"),
             ]:
-                path = os.path.join(out_folder, filename)
+                path = os.path.join(out_folder, f"{name}.json")
                 with open(path, "w") as f:
-                    json.dump(groups[key], f, indent=2)
+                    json.dump([{k: v for k, v in r.items() if k != "v2"} for r in groups[key]], f, indent=2)
+                print(f"✅ Wrote {path}")
+                path = os.path.join(out_folder, f"{name}-v2.json")
+                with open(path, "w") as f:
+                    json.dump([as_v2(r) for r in groups[key] if "v2" in r], f, indent=2)
                 print(f"✅ Wrote {path}")
 
             # Write the latest production release to a separate file (latest.json)
