@@ -3,322 +3,648 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Warped Pinball Firmware Changelog</title>
+  <title>Vector software | Warped Pinball</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
-    /* Dark Mode Styles */
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #1e1e1e; /* Dark background */
-      color: #f0f0f0; /* Light text */
-      margin: 0;
-      padding: 0;
+    :root {
+      --ink: #e4ebf1;
+      --dim: #94a5b5;
+      --faint: #5d6f80;
+      --line: #1d2a3a;
+      --page: #0a0f17;
+      --raise: #111925;
+      --accent: #58b0ce;
+      --gold: #ffd166;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body { margin: 0; font: 15px/1.5 var(--sans); color: var(--ink); background: var(--page); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+    .mono { font-family: var(--mono); }
+    svg.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
 
-    h1 {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 2em;
+    .page { max-width: 1180px; margin: 0 auto; padding: 0 24px 80px; }
+    header.top { display: flex; align-items: center; gap: 12px; padding: 22px 0 26px; }
+    header.top img { width: 30px; height: 30px; border-radius: 7px; }
+    header.top .crumb { font-family: var(--mono); font-size: 14px; color: var(--faint); }
+    header.top .crumb b { color: var(--ink); font-weight: 600; }
+    header.top .tag { color: var(--dim); font-size: 14px; margin-left: 6px; }
+    header.top nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+    header.top nav a { color: var(--dim); }
+
+    .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; }
+
+    /* boards: each one with the release it is on */
+    .boards .cap, .cap { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); margin: 0 0 8px; }
+    .boards button {
+      display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 6px 10px; margin-left: -10px; border-left: 2px solid transparent; color: var(--dim); text-align: left;
     }
+    .boards button:hover { color: var(--ink); }
+    .boards button[aria-current="true"] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); background: linear-gradient(90deg, var(--raise), transparent); }
+    .boards button .v { font-family: var(--mono); font-size: 12.5px; color: var(--faint); font-weight: 400; }
+    .boards button[aria-current="true"] .v { color: var(--accent); }
 
-    .tab {
-      padding: 10px 20px;
-      margin: 5px;
-      background-color: #333; /* Dark tab background */
-      color: #f0f0f0;
-      cursor: pointer;
-      display: inline-block;
-      border-radius: 5px;
+    /* the board's heading */
+    .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+    .title h1 { margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.01em; }
+    .title .latest { font-family: var(--mono); font-size: 14px; color: var(--dim); display: inline-flex; align-items: center; gap: 8px; }
+    .title .latest b { color: var(--gold); font-weight: 600; }
+
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 18px 0 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .tally { font-size: 14px; color: var(--dim); }
+    .tally b { font-family: var(--mono); font-weight: 500; color: var(--ink); }
+    .switch { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); font-size: 14px; padding: 3px 0; }
+    .switch:hover { color: var(--ink); }
+    .switch .track { width: 26px; height: 14px; border-radius: 7px; background: var(--line); position: relative; transition: background 0.12s; }
+    .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--dim); transition: transform 0.12s, background 0.12s; }
+    .switch[aria-pressed="true"] { color: var(--ink); }
+    .switch[aria-pressed="true"] .track { background: var(--accent); }
+    .switch[aria-pressed="true"] .track::after { transform: translateX(12px); background: var(--page); }
+    .switch .n { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+    .search { flex: 1 1 200px; display: flex; align-items: center; gap: 8px; color: var(--faint); min-width: 0; }
+    .search input { flex: 1; min-width: 0; background: none; border: 0; border-bottom: 1px solid transparent; padding: 3px 0; font-family: var(--mono); font-size: 13.5px; }
+    .search input:focus { outline: 0; border-bottom-color: var(--accent); }
+    .search input::placeholder { color: var(--faint); }
+    .views { display: inline-flex; gap: 2px; font-family: var(--mono); font-size: 13px; }
+    .views button { padding: 3px 9px; border-radius: 5px; color: var(--faint); }
+    .views button[aria-pressed="true"] { background: var(--raise); color: var(--ink); }
+
+    /* one dot for every build; gold marks the release boards are offered */
+    .sym { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); flex: none; }
+    .sym.next { background: none; border: 2px dotted var(--dim); }
+    .sym.latest { background: var(--gold); box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.22); }
+
+    /* the list: one rail, releases on it, their builds hanging off it */
+    .list { position: relative; }
+    .row {
+      display: grid; grid-template-columns: 26px 210px minmax(0, 1fr) auto 92px 96px;
+      align-items: center; column-gap: 10px; min-height: 38px; position: relative;
     }
+    .row::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+    .row .sym { position: relative; }
+    .row:hover { background: var(--raise); }
+    .row .ver { font-family: var(--mono); font-weight: 650; font-size: 15px; white-space: nowrap; }
+    .row .ver .sfx { color: var(--dim); font-weight: 400; }
+    .row .sum { color: var(--dim); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row .date { font-family: var(--mono); font-size: 12.5px; color: var(--faint); text-align: right; white-space: nowrap; }
+    .row .acts { display: flex; justify-content: flex-end; gap: 2px; }
+    .row.build { min-height: 30px; }
+    .row.build .sym { margin-left: 15px; width: 7px; height: 7px; background: var(--faint); }
+    .row.build .ver { font-size: 13.5px; font-weight: 500; padding-left: 14px; }
+    .row.build::after { content: ""; position: absolute; left: 5px; top: 50%; width: 12px; height: 1px; background: var(--line); }
+    .row.release { padding-top: 6px; }
+    .ib { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 6px; color: var(--faint); font-family: var(--mono); font-size: 12px; font-weight: 700; }
+    .ib:hover, .ib[aria-expanded="true"] { color: var(--ink); background: #1a2636; text-decoration: none; }
+    .ib.ok { color: var(--gold); }
+    .ib[aria-expanded="true"] svg.chev { transform: rotate(90deg); }
+    .chip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 12px; color: var(--dim); margin-right: 10px; vertical-align: 1px; }
+    .chip svg.i { width: 13px; height: 13px; }
+    .counts { font-family: var(--mono); font-size: 12px; color: var(--faint); padding: 4px 7px; border-radius: 5px; white-space: nowrap; }
+    button.counts:hover, button.counts[aria-expanded="true"] { color: var(--ink); background: #1a2636; }
 
-    .tab.active {
-      background-color: #444; /* Lighter tab background when active */
-    }
+    .more { position: relative; padding: 6px 0 16px 36px; }
+    .more::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+    .notes { font-size: 14px; max-width: 760px; overflow-wrap: anywhere; }
+    .notes h2, .notes h3, .notes h4 { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); font-weight: 600; margin: 14px 0 4px; }
+    .notes > :first-child { margin-top: 2px; }
+    .notes ul { margin: 0; padding: 0; list-style: none; }
+    .notes li { margin: 2px 0; padding-left: 14px; position: relative; }
+    .notes li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 1px; background: var(--faint); }
+    .notes blockquote { margin: 2px 0 4px; color: var(--dim); }
+    .notes p { margin: 4px 0; }
+    .notes code { font-family: var(--mono); font-size: 0.92em; color: var(--dim); }
+    .notes .by { color: var(--faint); }
+    .none { color: var(--faint); font-size: 13.5px; }
+    .files { margin-top: 14px; font-family: var(--mono); font-size: 12.5px; display: grid; grid-template-columns: max-content max-content auto; gap: 2px 18px; align-items: center; width: fit-content; color: var(--dim); }
+    .files .acts { display: inline-flex; gap: 2px; }
+    .files .hash { color: var(--faint); }
 
-    .tab-content {
-      display: none;
-      padding: 20px;
-      border-top: 1px solid #444;
-    }
+    pre.json { margin: 0; font: 12.5px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--dim); }
+    .more pre.json { max-height: 380px; overflow: auto; }
+    .j-key { color: var(--accent); }
+    .j-str { color: #c3d3e0; }
+    .j-num, .j-lit { color: var(--gold); }
 
-    .tab-content.active {
-      display: block;
-    }
+    .filetabs { display: flex; flex-wrap: wrap; gap: 2px 4px; font-family: var(--mono); font-size: 13px; margin: 14px 0 4px; }
+    .filetabs button { padding: 4px 9px; border-radius: 5px; color: var(--dim); }
+    .filetabs button:hover { color: var(--ink); }
+    .filetabs button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+    .fileline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-family: var(--mono); font-size: 12.5px; color: var(--faint); padding: 8px 0 12px; }
+    .fileline .url { color: var(--ink); overflow-wrap: anywhere; }
+    .fileline .acts { display: inline-flex; gap: 2px; margin-left: auto; }
 
-    .release-list {
-      margin-top: 20px;
-      margin-left: 20px;
-    }
+    .empty { color: var(--faint); padding: 40px 0; }
 
-    .release-item {
-      background-color: #333; /* Card background */
-      margin-bottom: 15px;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      width: 95%;
-      margin-left: 20px; /* Added margin on left */
-      position: relative;
-    }
-
-    .release-item a {
-      text-decoration: none;
-      color: #3498db; /* Blue color for links */
-    }
-
-    .release-item .date {
-      position: absolute;
-      top: 10px;
-      right: 20px;
-      font-size: 0.9em;
-      color: #bbb;
-    }
-
-    .copy-button {
-      margin-top: 10px;
-      background-color: #777; /* Subtle button */
-      color: white;
-      padding: 8px 15px;
-      cursor: pointer;
-      border: none;
-      border-radius: 5px;
-    }
-
-    .copy-button:hover {
-      background-color: #666; /* More subtle hover effect */
-    }
-
-    .toggle-button {
-      background-color: #333;
-      color: #f0f0f0;
-      padding: 5px 10px;
-      cursor: pointer;
-      border-radius: 5px;
-      border: none;
-    }
-
-    .toggle-button:hover {
-      background-color: #444;
-    }
-
-    /* General layout adjustments */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    /* For smaller devices */
-    @media (max-width: 768px) {
-      .release-item {
-        width: 100%;
-      }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 20px; }
+      .boards .cap { display: none; }
+      .boards button { margin: 0; padding: 6px 0; border-left: 0; border-bottom: 1px solid var(--line); white-space: nowrap; background: none !important; }
+      .boards button[aria-current="true"] { border-bottom-color: var(--accent); }
+      .page { padding: 0 16px 60px; }
+      .bar { gap: 10px 18px; }
+      .search { flex: 1 1 100%; order: 3; }
+      .views { margin-left: auto; }
+      .title h1 { font-size: 22px; }
+      header.top .tag, header.top .org { display: none; }
+      header.top { flex-wrap: wrap; gap: 8px 10px; }
+      header.top .crumb { white-space: nowrap; }
+      header.top nav { gap: 12px; font-size: 13px; }
+      .row { grid-template-columns: 26px minmax(0, 1fr) auto; row-gap: 0; padding: 5px 0; }
+      .row .sum { grid-column: 2 / 4; grid-row: 2; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+      .row.build .sum { padding-left: 14px; }
+      .row .date { grid-column: 2; grid-row: 3; text-align: left; }
+      .row .cnt { grid-column: 3; grid-row: 3; justify-self: end; }
+      .row .acts { grid-column: 3; grid-row: 1; }
+      .row .sum:empty, .row .cnt:empty { display: none; }
+      .more { padding-left: 26px; }
+      .filetabs button { padding: 4px 6px; }
+      .fileline .acts { margin-left: 0; }
+      .files { grid-template-columns: max-content auto; }
+      .files .hash { display: none; }
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-link" viewBox="0 0 16 16"><path d="M6.8 9.2a2.8 2.8 0 0 0 4 0l2.4-2.4a2.8 2.8 0 0 0-4-4L8.5 3.5"/><path d="M9.2 6.8a2.8 2.8 0 0 0-4 0L2.8 9.2a2.8 2.8 0 0 0 4 4l.7-.7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></symbol>
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6.5 1.8V4M9.5 1.8V4M6.5 12v2.2M9.5 12v2.2M1.8 6.5H4M1.8 9.5H4M12 6.5h2.2M12 9.5h2.2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 16 16"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></symbol>
+  </svg>
 
-  <div class="container">
-    <h1>Warped Pinball Firmware Changelog</h1>
-    <div style="text-align:center;margin-bottom:10px;">
-      <label><input type="checkbox" id="show-beta"> Show beta builds</label>
-      <label style="margin-left:10px;"><input type="checkbox" id="show-dev"> Show dev builds</label>
+  <div class="page">
+    <header class="top">
+      <img src="favicon.svg" alt="">
+      <span class="crumb"><span class="org">warped pinball / </span><b>vector software</b></span>
+      <span class="tag">Update files and release notes for Vector boards</span>
+      <nav>
+        <a href="https://warpedpinball.com">warpedpinball.com</a>
+        <a href="https://github.com/warped-pinball/vector">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <aside>
+        <nav class="boards" id="boards" aria-label="Board"></nav>
+      </aside>
+
+      <main>
+        <div class="title">
+          <h1 id="board-name"></h1>
+          <span class="latest" id="latest"></span>
+        </div>
+        <div class="bar">
+          <span id="toggles" style="display:inline-flex;gap:22px;flex-wrap:wrap;align-items:center"></span>
+          <label class="search"><svg class="i"><use href="#i-search"/></svg>
+            <input id="q" type="search" placeholder="version or text in the release notes" autocomplete="off" aria-label="Search"></label>
+          <span class="views" id="views" role="group" aria-label="View as">
+            <button type="button" data-view="list" title="List"><svg class="i"><use href="#i-list"/></svg></button>
+            <button type="button" data-view="json" title="View as JSON">{ } JSON</button>
+          </span>
+        </div>
+        <div id="results" aria-live="polite"></div>
+      </main>
     </div>
-
-    <div id="tabs"></div>
-    <div id="tab-contents"></div>
   </div>
 
   <script>
-    // Render Markdown with line breaks similar to GitHub
-    marked.setOptions({ breaks: true });
+    const BOARDS = [
+      ["sys11", "System 11 & 9"],
+      ["wpc", "WPC"],
+      ["em", "EM"],
+      ["data_east", "Data East"],
+      ["whitestar", "Whitestar"],
+      ["classic", "Classics"],
+    ];
+    const FILES = ["latest", "prod", "beta", "all", "latest-v2", "prod-v2", "beta-v2", "all-v2"];
+    const REPO = "https://github.com/warped-pinball/vector";
 
-    // Fetch the release data
-    const releaseCache = {};
-    let currentProduct = "sys11";
-    let discoveredProducts = [];
+    const state = { board: "sys11", beta: false, q: "", view: "list", file: "latest" };
+    const open = new Set(); // release groups opened by hand, by tag
+    const cache = {};
+    const latestOf = {};
+    const $ = (id) => document.getElementById(id);
 
-    const productLabels = {
-      sys11: "System 11 & 9",
-      wpc: "WPC",
-      em: "EM",
-      data_east: "Data East",
-      whitestar: "Whitestar",
-      classic: "Classics",
-    };
-
-    const preferredProductOrder = ["sys11", "wpc", "em", "data_east", "whitestar", "classic"];
-
-    function formatProductLabel(product) {
-      if (productLabels[product]) return productLabels[product];
-      return product
-        .split(/[_-]/)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(" ");
+    function el(tag, attrs, ...children) {
+      const node = document.createElement(tag);
+      for (const [key, value] of Object.entries(attrs || {})) {
+        if (value === null || value === undefined || value === false) continue;
+        if (key === "class") node.className = value;
+        else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+        else node.setAttribute(key, value === true ? "" : value);
+      }
+      for (const child of children.flat()) {
+        if (child === null || child === undefined || child === false) continue;
+        node.append(child.nodeType ? child : document.createTextNode(child));
+      }
+      return node;
     }
 
-    function sortProducts(products) {
-      const orderMap = new Map(preferredProductOrder.map((p, idx) => [p, idx]));
-      return products.slice().sort((a, b) => {
-        const aOrder = orderMap.has(a) ? orderMap.get(a) : preferredProductOrder.length;
-        const bOrder = orderMap.has(b) ? orderMap.get(b) : preferredProductOrder.length;
-        if (aOrder !== bOrder) return aOrder - bOrder;
-        return a.localeCompare(b);
-      });
+    function icon(name, extra) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "i" + (extra ? " " + extra : ""));
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#i-" + name);
+      svg.append(use);
+      return svg;
     }
 
-    async function discoverProducts() {
+    const sym = (kind) => el("span", { class: "sym " + kind });
+    const boardName = (board) => BOARDS.find(([id]) => id === board)[1];
+    const day = (time) => new Date(time).toISOString().slice(0, 10);
+
+    // ---- state in the address, so a view can be shared ----
+    function readAddress() {
+      const params = new URLSearchParams(location.search);
+      if (BOARDS.some(([id]) => id === params.get("board"))) state.board = params.get("board");
+      state.beta = params.has("beta");
+      state.q = params.get("q") || "";
+      state.view = params.get("view") === "json" ? "json" : "list";
+      if (FILES.includes(params.get("file"))) state.file = params.get("file");
+    }
+
+    function writeAddress() {
+      const params = new URLSearchParams();
+      if (state.board !== "sys11") params.set("board", state.board);
+      if (state.view === "json") {
+        params.set("view", "json");
+        if (state.file !== "latest") params.set("file", state.file);
+      } else {
+        if (state.beta) params.set("beta", "1");
+        if (state.q) params.set("q", state.q);
+      }
+      const query = params.toString();
+      history.replaceState(null, "", query ? "?" + query : location.pathname);
+    }
+
+    // ---- data ----
+    async function getJson(path) {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(path + " answered " + response.status);
+      return response.json();
+    }
+
+    const tagOfLatest = (latest) => (latest && latest.release_page ? latest.release_page.split("/tag/").pop() : null);
+
+    function loadBoard(board) {
+      if (!cache[board]) {
+        cache[board] = (async () => {
+          const base = `./vector/${board}/`;
+          const [all, compressed, latest] = await Promise.all([
+            getJson(base + "all.json"),
+            getJson(base + "all-v2.json").catch(() => []),
+            getJson(base + "latest.json").catch(() => null),
+          ]);
+          const smaller = new Map(compressed.map((entry) => [entry.tag, entry]));
+          const latestTag = tagOfLatest(latest);
+          // Dev builds (one per pull request) stay in the files but are not listed here.
+          const builds = all.filter((raw) => raw.type !== "dev")
+            .map((raw) => describe(raw, smaller.get(raw.tag), latestTag));
+          builds.sort((a, b) => b.time - a.time);
+          return { builds, groups: group(builds) };
+        })();
+      }
+      return cache[board];
+    }
+
+    // Each beta build hangs under the release it led up to. Builds
+    // newer than the newest release are the ones waiting for the next one.
+    function group(builds) {
+      const groups = [];
+      let waiting = [];
+      for (const build of builds.slice().reverse()) {
+        if (build.type !== "production") {
+          waiting.unshift(build);
+          continue;
+        }
+        groups.unshift({ release: build, builds: waiting });
+        waiting = [];
+      }
+      if (waiting.length) groups.unshift({ release: null, builds: waiting });
+      return groups;
+    }
+
+    function describe(raw, smaller, latestTag) {
+      const suffix = /-beta-?\d+$/.exec(raw.tag);
+      const notes = tidyNotes(raw.notes || "");
+      const items = [...notes.querySelectorAll("li")].map((item) => {
+        const copy = item.cloneNode(true);
+        for (const drop of copy.querySelectorAll("blockquote,ul,.by")) drop.remove();
+        return copy.textContent.trim().replace(/\s+by @\S+ in\s+\S+$/, "");
+      }).filter(Boolean);
+      return {
+        raw,
+        smaller,
+        tag: raw.tag,
+        base: suffix ? raw.tag.slice(0, suffix.index) : raw.tag,
+        suffix: suffix ? raw.tag.slice(suffix.index) : "",
+        type: raw.type,
+        time: new Date(raw.published_at).getTime(),
+        isLatest: raw.type === "production" && raw.tag === latestTag,
+        boardVersion: raw.version !== raw.tag ? raw.version : null,
+        notes: notes,
+        items,
+        text: [raw.tag, raw.version, notes.textContent].join(" ").toLowerCase(),
+      };
+    }
+
+    // The notes arrive as HTML. Drop a version list (older entries carry one;
+    // the row already shows it) and shorten GitHub addresses to "#123".
+    function tidyNotes(html) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const root = doc.body;
+
+      for (const heading of [...root.querySelectorAll("h1,h2,h3,h4")]) {
+        if (heading.textContent.trim().toLowerCase() !== "versions") continue;
+        const next = heading.nextElementSibling;
+        if (next && /^(P|UL)$/.test(next.tagName)) next.remove();
+        heading.remove();
+      }
+      const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      const address = /https:\/\/github\.com\/warped-pinball\/vector\/(pull|issues|compare)\/([^\s<)]+)/g;
+      for (const node of textNodes) {
+        if (node.parentElement.closest("a,code")) continue;
+        const text = node.nodeValue;
+        if (!address.test(text)) continue;
+        address.lastIndex = 0;
+        const parts = doc.createDocumentFragment();
+        let last = 0;
+        for (const found of text.matchAll(address)) {
+          parts.append(text.slice(last, found.index));
+          const link = doc.createElement("a");
+          link.href = found[0];
+          link.textContent = found[1] === "compare" ? found[2].replace("...", " to ") : "#" + found[2];
+          parts.append(link);
+          last = found.index + found[0].length;
+        }
+        parts.append(text.slice(last));
+        node.replaceWith(parts);
+      }
+      for (const link of root.querySelectorAll("a")) {
+        link.target = "_blank";
+        link.rel = "noopener";
+        const pullLink = /\/vector\/pull\/(\d+)$/.exec(link.getAttribute("href") || "");
+        if (pullLink && link.textContent.startsWith("http")) link.textContent = "#" + pullLink[1];
+      }
+      for (const para of [...root.querySelectorAll("p")]) {
+        if (!para.textContent.trim() && !para.querySelector("img")) para.remove();
+      }
+
+      const node = document.createElement("div");
+      node.className = "notes";
+      node.append(...root.childNodes);
+      return document.importNode(node, true);
+    }
+
+    async function copy(text, button) {
       try {
-        const response = await fetch("./builds.json");
-        const builds = await response.json();
-        const uniqueProducts = Array.from(new Set(builds.map((build) => build.product)));
-        return sortProducts(uniqueProducts);
+        await navigator.clipboard.writeText(text);
       } catch (err) {
-        console.warn("Falling back to default product list", err);
-        return sortProducts(Object.keys(productLabels));
+        const area = el("textarea", {});
+        area.value = text;
+        document.body.append(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      if (!button) return;
+      const before = [...button.childNodes];
+      button.replaceChildren(icon("check"));
+      button.classList.add("ok");
+      setTimeout(() => { button.replaceChildren(...before); button.classList.remove("ok"); }, 1200);
+    }
+
+    const copyButton = (text, title, name) =>
+      el("button", { type: "button", class: "ib", title, "aria-label": title, onclick: (event) => copy(text, event.currentTarget) }, icon(name || "link"));
+
+    function colorJson(value) {
+      const text = JSON.stringify(value, null, 2);
+      const pre = el("pre", { class: "json" });
+      const token = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+      let last = 0;
+      for (const found of text.matchAll(token)) {
+        pre.append(text.slice(last, found.index));
+        const kind = found[1] ? (found[2] ? "j-key" : "j-str") : found[3] ? "j-lit" : "j-num";
+        pre.append(el("span", { class: kind }, found[1] || found[0]));
+        if (found[2]) pre.append(found[2]);
+        last = found.index + found[0].length;
+      }
+      pre.append(text.slice(last));
+      return pre;
+    }
+
+    // ---- drawing ----
+    function drawBoards() {
+      $("boards").replaceChildren(el("p", { class: "cap" }, "Board"), ...BOARDS.map(([id, name]) =>
+        el("button", {
+          type: "button", "aria-current": String(id === state.board),
+          onclick: () => change({ board: id }),
+        }, name, el("span", { class: "v", "data-board": id }, latestOf[id] || ""))));
+    }
+
+    async function loadLatestVersions() {
+      await Promise.all(BOARDS.map(async ([id]) => {
+        try {
+          latestOf[id] = tagOfLatest(await getJson(`./vector/${id}/latest.json`)) || "";
+        } catch (err) {
+          latestOf[id] = "";
+        }
+        const slot = document.querySelector(`.boards [data-board="${id}"]`);
+        if (slot) slot.textContent = latestOf[id];
+      }));
+    }
+
+    function drawHeading(data) {
+      $("board-name").textContent = boardName(state.board);
+      const release = data.builds.find((build) => build.isLatest);
+      if (!release) return $("latest").replaceChildren();
+      $("latest").replaceChildren(
+        sym("latest"), el("b", { title: "Newest release: what latest.json points at" }, release.tag), day(release.time),
+        release.boardVersion && boardChip(release),
+        copyButton(release.raw.url, "Copy the update link for " + release.tag));
+    }
+
+    function boardChip(build) {
+      return el("span", { class: "chip", title: `The board itself reports ${build.boardVersion}` },
+        icon("chip"), build.boardVersion);
+    }
+
+    function drawBar(data) {
+      const counts = {};
+      for (const build of data.builds) counts[build.type] = (counts[build.type] || 0) + 1;
+      const plural = (count, word) => `${word}${count === 1 ? "" : "s"}`;
+      $("toggles").replaceChildren(
+        el("span", { class: "tally" }, el("b", {}, String(counts.production || 0)), " " + plural(counts.production || 0, "release")),
+        el("button", {
+          type: "button", class: "switch", "aria-pressed": String(state.beta),
+          title: "A beta is built on every merge to main. The suffix is the build number.",
+          onclick: () => change({ beta: !state.beta }),
+        }, el("span", { class: "track" }), "beta builds", el("span", { class: "n" }, String(counts.beta || 0))));
+      $("toggles").style.display = state.view === "json" ? "none" : "inline-flex";
+      document.querySelector(".search").style.visibility = state.view === "json" ? "hidden" : "visible";
+      for (const button of $("views").children) {
+        button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
+        button.onclick = () => change({ view: button.dataset.view });
       }
     }
 
-    function buildTabs(products) {
-      const tabsContainer = document.getElementById("tabs");
-      tabsContainer.innerHTML = "";
-      products.forEach((product) => {
-        const tab = document.createElement("div");
-        tab.id = `${product}-tab`;
-        tab.className = "tab";
-        tab.textContent = formatProductLabel(product);
-        tab.addEventListener("click", () => showTab(product));
-        tabsContainer.appendChild(tab);
-      });
+    function drawBuild(build, counts) {
+      const isRelease = build.type === "production";
+      const more = el("div", { class: "more", hidden: true });
+      const show = (what, button) => {
+        const same = more.dataset.what === what && !more.hidden;
+        more.hidden = same;
+        more.dataset.what = what;
+        for (const other of row.querySelectorAll("[data-what]")) other.setAttribute("aria-expanded", "false");
+        if (same) return;
+        button.setAttribute("aria-expanded", "true");
+        more.replaceChildren(...(what === "json" ? [colorJson(build.raw)] : details(build)));
+      };
+      const row = el("div", { class: "row " + (isRelease ? "release" : "build") },
+        sym(build.isLatest ? "latest" : ""),
+        el("span", { class: "ver" }, build.base, el("span", { class: "sfx" }, build.suffix)),
+        el("span", { class: "sum" }, build.boardVersion && boardChip(build), build.items.join("  ·  ")),
+        el("span", { class: "cnt" }, counts),
+        el("span", { class: "date" }, day(build.time)),
+        el("span", { class: "acts" },
+          copyButton(build.raw.url, "Copy the update link"),
+          el("button", { type: "button", class: "ib", title: "View as JSON", "aria-label": "View as JSON", "aria-expanded": "false", "data-what": "json",
+            onclick: (event) => show("json", event.currentTarget) }, "{}"),
+          el("button", { type: "button", class: "ib", title: "Release notes and files", "aria-label": "Release notes and files", "aria-expanded": "false", "data-what": "notes",
+            onclick: (event) => show("notes", event.currentTarget) }, icon("chev", "chev"))));
+      return [row, more];
     }
 
-    function buildTabContents(products) {
-      const contentsContainer = document.getElementById("tab-contents");
-      contentsContainer.innerHTML = "";
-      products.forEach((product) => {
-        const tabContent = document.createElement("div");
-        tabContent.id = product;
-        tabContent.className = "tab-content";
-
-        const heading = document.createElement("h2");
-        heading.textContent = `${formatProductLabel(product)} Releases`;
-
-        const releaseList = document.createElement("div");
-        releaseList.id = `${product}-releases`;
-        releaseList.className = "release-list";
-
-        tabContent.appendChild(heading);
-        tabContent.appendChild(releaseList);
-        contentsContainer.appendChild(tabContent);
-      });
+    function details(build) {
+      const notes = build.notes.cloneNode(true);
+      const fileRow = (entry) => [
+        el("a", { href: entry.url }, entry.url.split("/").pop()),
+        el("span", { class: "hash", title: "sha256 " + entry.sha256 }, entry.sha256 ? "sha256 " + entry.sha256.slice(0, 12) + "…" : ""),
+        el("span", { class: "acts" },
+          copyButton(entry.url, "Copy link"),
+          entry.sha256 && copyButton(entry.sha256, "Copy sha256", "copy"),
+          el("a", { class: "ib", href: entry.url, title: "Download", "aria-label": "Download" }, icon("down")))];
+      return [
+        notes.textContent.trim() ? notes : el("div", { class: "none" }, "No release notes."),
+        el("div", { class: "files" },
+          fileRow(build.raw),
+          build.smaller && fileRow(build.smaller),
+          el("a", { href: `${REPO}/releases/tag/${build.tag}`, target: "_blank", rel: "noopener" }, "github release"),
+          el("span", {}), el("span", { class: "acts" },
+            el("a", { class: "ib", href: `${REPO}/releases/tag/${build.tag}`, target: "_blank", rel: "noopener", title: "Open on GitHub", "aria-label": "Open on GitHub" }, icon("out")))),
+      ];
     }
 
-    async function fetchData(product, type) {
-      releaseCache[product] = releaseCache[product] || {};
-      if (releaseCache[product][type]) return releaseCache[product][type];
-      const response = await fetch(`./vector/${product}/${type}.json`);
-      const data = await response.json();
-      releaseCache[product][type] = data;
-      return data;
+    function drawList(data) {
+      const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      if (words.length) {
+        const matches = data.builds.filter((build) => words.every((word) => build.text.includes(word)));
+        if (!matches.length) return $("results").replaceChildren(el("p", { class: "empty" }, "Nothing matches."));
+        return $("results").replaceChildren(el("div", { class: "list" }, matches.slice(0, 200).flatMap((build) => drawBuild(build))));
+      }
+
+      const rows = [];
+      for (const { release, builds } of data.groups) {
+        const key = release ? release.tag : "next";
+        const opened = open.has(key) || state.beta;
+        const counts = builds.length ? el("button", {
+          type: "button", class: "counts", "aria-expanded": String(opened),
+          title: release ? "Beta builds that led up to this release" : "Beta builds since the newest release",
+          onclick: () => { open.has(key) ? open.delete(key) : open.add(key); draw(); },
+        }, `${builds.length} beta`) : null;
+
+        if (release) rows.push(...drawBuild(release, counts));
+        else {
+          rows.push(el("div", { class: "row release" }, sym("next"),
+            el("span", { class: "ver" }, el("span", { class: "sfx" }, "unreleased")),
+            el("span", { class: "sum" }, "on main, waiting for the next release"),
+            el("span", { class: "cnt" }, counts), el("span", {}), el("span", {})));
+        }
+        if (opened) for (const build of builds) rows.push(...drawBuild(build));
+      }
+      $("results").replaceChildren(el("div", { class: "list" }, rows));
     }
 
-    async function loadAndRender() {
-      const showBeta = document.getElementById("show-beta").checked;
-      const showDev = document.getElementById("show-dev").checked;
-      const promises = [fetchData(currentProduct, "prod")];
-      if (showBeta) promises.push(fetchData(currentProduct, "beta"));
-      if (showDev) promises.push(fetchData(currentProduct, "dev"));
-      const results = await Promise.all(promises);
-      const data = [].concat(...results);
-      renderReleases(data, currentProduct);
+    async function drawJson() {
+      const board = state.board;
+      const path = `vector/${board}/${state.file}.json`;
+      const tabs = el("div", { class: "filetabs", role: "group", "aria-label": "File" },
+        FILES.map((name) => el("button", {
+          type: "button", "aria-pressed": String(name === state.file),
+          onclick: () => change({ file: name }),
+        }, name + ".json")));
+      const body = el("div", {}, el("p", { class: "empty" }, "Loading"));
+      $("results").replaceChildren(tabs, body);
+      let value;
+      try {
+        value = await getJson("./" + path);
+      } catch (err) {
+        return body.replaceChildren(el("p", { class: "empty" }, `/${path} is not published for this board.`));
+      }
+      if (board !== state.board || !path.endsWith(`/${state.file}.json`)) return;
+      const limit = 25;
+      const long = Array.isArray(value) && value.length > limit;
+      body.replaceChildren(
+        el("div", { class: "fileline" },
+          el("span", { class: "url" }, `${location.host}/${path}`),
+          Array.isArray(value) && el("span", {}, `${value.length} entries` + (long ? `, first ${limit} shown` : "")),
+          el("span", { class: "acts" },
+            copyButton(new URL(path, location.href).href, "Copy the file's address"),
+            copyButton(JSON.stringify(value, null, 2), "Copy the JSON", "copy"),
+            el("a", { class: "ib", href: path, target: "_blank", rel: "noopener", title: "Open the file", "aria-label": "Open the file" }, icon("out")))),
+        colorJson(long ? value.slice(0, limit) : value));
     }
 
-    // Render release data in Markdown-like format
-    function renderReleases(data, product) {
-      const container = document.getElementById(`${product}-releases`);
-      container.innerHTML = '';
-
-      // Sort releases so the newest appear first
-      const sorted = data.slice().sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
-
-      sorted.forEach(release => {
-        const div = document.createElement("div");
-        div.className = "release-item";
-        const releaseLink = `<a href="https://github.com/warped-pinball/vector/releases/tag/${release.version}" target="_blank">${release.version}</a>`;
-        
-        // Convert Markdown to HTML for release notes using marked.parse
-        const releaseNotes = marked.parse(release.notes || "No release notes provided");
-
-        // Set the correct download link (update.json)
-        const downloadLink = release.url;
-
-        div.innerHTML = `
-          <strong>${releaseLink}</strong><br>
-          <div class="date">${new Date(release.published_at).toLocaleDateString()}</div>
-          <div>${releaseNotes}</div>
-          <button class="copy-button" onclick="copyToClipboard('${downloadLink}')">Copy Download Link</button>
-        `;
-        container.appendChild(div);
-      });
-    }
-
-    // Show the correct tab
-    function showTab(product) {
-      currentProduct = product;
-      document.querySelectorAll('.tab-content').forEach(tabContent => tabContent.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-
-      const tab = document.getElementById(product + '-tab');
-      const content = document.getElementById(product);
-      if (!tab || !content) {
-        console.warn(`Unknown product tab: ${product}`);
+    async function draw() {
+      writeAddress();
+      drawBoards();
+      const board = state.board;
+      let data;
+      try {
+        data = await loadBoard(board);
+      } catch (err) {
+        delete cache[board];
+        $("results").replaceChildren(el("p", { class: "empty" }, "The list could not be loaded. Try again in a moment."));
         return;
       }
-
-      tab.classList.add('active');
-      content.classList.add('active');
-
-      loadAndRender();
+      if (board !== state.board) return;
+      drawHeading(data);
+      drawBar(data);
+      if (state.view === "json") drawJson();
+      else drawList(data);
     }
 
-    // Copy the download link to clipboard
-    async function copyToClipboard(text) {
-      if (navigator.clipboard) {
-        try {
-          await navigator.clipboard.writeText(text);
-          alert("Download link copied!");
-          return;
-        } catch (err) {
-          console.warn("Clipboard API failed, falling back", err);
-        }
-      }
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-      alert("Download link copied!");
+    function change(patch) {
+      Object.assign(state, patch);
+      draw();
     }
 
-    document.getElementById('show-beta').addEventListener('change', loadAndRender);
-    document.getElementById('show-dev').addEventListener('change', loadAndRender);
-
-    async function initialize() {
-      discoveredProducts = await discoverProducts();
-      if (!discoveredProducts.length) return;
-
-      buildTabs(discoveredProducts);
-      buildTabContents(discoveredProducts);
-
-      const defaultProduct = discoveredProducts.includes('sys11')
-        ? 'sys11'
-        : discoveredProducts[0];
-      showTab(defaultProduct);
-    }
-
-    initialize();
+    readAddress();
+    $("q").value = state.q;
+    let typing;
+    $("q").addEventListener("input", (event) => {
+      clearTimeout(typing);
+      typing = setTimeout(() => change({ q: event.target.value.trim() }), 150);
+    });
+    draw();
+    loadLatestVersions();
   </script>
-
 </body>
 </html>

@@ -318,37 +318,22 @@ def parse_release_versions(text):
     return versions
 
 
-def filter_release_note_versions(text, target_product):
-    """Keep only the common and target-product versions in release notes."""
+def strip_release_note_versions(text):
+    """Return release notes without their Versions section.
+
+    Each entry already carries its version and tag as fields, so the list is
+    left out of the notes rather than shown a second time.
+    """
     if not text:
         return ""
 
-    allowed_products = {"vector", normalize_product_name(target_product)}
-    lines = text.splitlines(keepends=True)
     bounds = find_versions_section_bounds(text)
     if bounds is None:
         return text
 
-    index, header_span, footer_index = bounds
-    filtered_body = []
-    for line in lines[index + header_span : footer_index]:
-        version_match = re.match(
-            r"[ ]{0,3}\*\*([^*]+)\*\*\s*:\s*`[^`]+`[ \t]*$",
-            line.rstrip("\r\n"),
-        )
-        if not version_match:
-            filtered_body.append(line)
-            continue
-
-        product = normalize_product_name(version_match.group(1))
-        if product in allowed_products:
-            filtered_body.append(line)
-
-    return "".join(
-        lines[: index + header_span]
-        + filtered_body
-        + lines[footer_index:]
-    )
+    index, _header_span, footer_index = bounds
+    lines = text.splitlines(keepends=True)
+    return "".join(lines[:index] + lines[footer_index + 1 :])
 
 
 def release_notes_to_html(text):
@@ -592,7 +577,7 @@ def process_release(release, state):
             "sha256": sha256,
             "signature": signature,
             "notes": release_notes_to_html(
-                filter_release_note_versions(release.body, product)
+                strip_release_note_versions(release.body)
             ),
             "published_at": release.published_at.isoformat(),
             "type": release_type,
