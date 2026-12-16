@@ -1,0 +1,12 @@
+[
+  {
+    "version": "2.1.1-beta2374",
+    "tag": "2.1.1-beta2374",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update_classic.bin",
+    "sha256": "55ed4f7a12762a8b851457690466781ea71e60ff7feb0382f2752118275f1e4e",
+    "signature": "oCnGCMP9ti8Bsi0YTiUHPeY6MEdukMVcR8WP9nYDMt19EQdWoNAk1E+m/5r5ygbFMQUDHTDIvbujTFy9T05CqG210w8F+/Achg49lqxSK/K2/+RSIqMf5Nj92NbElqOzXzr87mNtYaaPqkgZSST/iwa+tvxu7bZjddxZGcvHJlDopkSOXHwSo1J+MD1eZuRwCqsPIGufeEf84p6xieDEOHdtCC4YCM57G6uM8p6kU1aHLBBRKxPophPhkH90C00doAQYsNq6qm5DZy3JoT9cYOYqcLiPD+yWGsIH8E5r5IlZvUhOeHt9WssNXjJBgIoRrMjaDbhft7uose8ktlI5wQ==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.1.1-beta2374</code><br>\n<strong>Classic</strong>: <code>2.1.1-beta2374</code></p>\n",
+    "published_at": "2026-12-14T14:57:23+00:00",
+    "type": "beta"
+  }
+]
