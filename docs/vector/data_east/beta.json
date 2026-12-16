@@ -1458,5 +1458,165 @@
     "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.4-beta2150</code><br>\n<strong>DataEast</strong>: <code>2.0.2-beta2150</code></p>\n",
     "published_at": "2026-10-31T23:03:00+00:00",
     "type": "beta"
+  },
+  {
+    "version": "2.0.4-beta2207",
+    "tag": "2.0.6-beta2207",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.6-beta2207/update_data_east.json",
+    "sha256": "23bf1d638dbbf782184773170787bb289acf2a0f9f57ec515ca3f939ed4fb3d9",
+    "signature": "uDz//bn4GqN0fTKvTJqLhfKCLVUy5sz1bmBI7eYydvE+kOwZ6BUFYu0Wc5MSR7Tk8Dwag8gNw/WWbdnldakDLVUbeSPlRlSwJ2JnqHaalbrYDq87s+2SsboDJwlymmJcIof1ZcAALJ3DMvvxC60SiwkhQqE0Fk1kGsDs1uUIzXyw5gUIYRd8o5fEley+g6dOG+69DlyVcJNHbfwiHI3Cy8c/7+32fxnA2CAM6oNCIqA4Lfgo3Qrltq2zFcM+M3dmFze9QdKkvbtm23C9QyuhnfIE2x9iyKApfvl8LQwYloNB20bHmsNZirHIhK2FTzTNJpHRKYI2a9wP9OsARs+OXA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.6-beta2207</code><br>\n<strong>DataEast</strong>: <code>2.0.4-beta2207</code></p>\n",
+    "published_at": "2026-12-02T03:27:34+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.5-beta2211",
+    "tag": "2.0.7-beta2211",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.7-beta2211/update_data_east.json",
+    "sha256": "962e7b0384b5a7af47e2d9f398db4f1a07886195f1623488b567467f5ef49c56",
+    "signature": "pnYX8UvM3WVXHMJm0Io2kAz7SEl7yVRl2ZfJhLNXMN9cG0YyvbSaDt4LTtKKNFvaishjSSPs4yQ7rEhhTY7ipubVZ34grLCSvy3A2Vhm0QBnWxAivrwh7kqe3cl3SL0FM3KdPm6/hC6t52w31dyA4qqLmN1idAtsy6kDsrnMkZRn962zJqu/JSLh4khMtg1eU4f5bc9CcUFI8YDDWypYYCrQ0s/1mE6xIrmUxVprjP3ju/1i5x+LtKaowEOXXKW0la+D8duyoEf9fN9wzq7K07FWE6GgoFWvP21Hc7mSaGCpMkfAKPBYaQ0CUbO1IEs1Exe5s1nJ0KGLSg8TvyGSMQ==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.7-beta2211</code><br>\n<strong>DataEast</strong>: <code>2.0.5-beta2211</code></p>\n",
+    "published_at": "2026-12-02T11:54:22+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.5-beta2210",
+    "tag": "2.0.7-beta2210",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.7-beta2210/update_data_east.json",
+    "sha256": "d330d64a535e68029f0c189e8bb542b480dfe85b11b2b7677142091af185e8ac",
+    "signature": "SFxzELjXqjxkZ2ws2zcS+4HbQXGU6rohy9SG9+5awTXJ//wrp6AM0EbC8X8vmvTloVg0dxYCIbKw1Sf8KBQukZuBZrYsxfzK02n6Z1f0QDz7tMT3c8Ep39h9qYtv9RsLMPBjpJcxIsvyHgyyWkc9HRIW9NCmhvP82sudvAImtpngGd96XrH5VKZvyEBOtYAq+otblr0nf+7BXUqwuCJDCqfXczZuesoSa8QFAgrNgN9Zy57fuZdVau114C32ZtxKE91X3s7QeTgBncXMInGaj0733TG+e9dx754NffJADKfoTzPMGIWThHlwrZHHvsKk/wiZ/wXchVXjyr53O/0TzA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.7-beta2210</code><br>\n<strong>DataEast</strong>: <code>2.0.5-beta2210</code></p>\n",
+    "published_at": "2026-12-02T11:53:44+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.5-beta2228",
+    "tag": "2.0.7-beta2228",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.7-beta2228/update_data_east.json",
+    "sha256": "2c7400d24cd7d0b6791846cb1d9f5f0d28849b87554e2acbf83d811b65fd44a3",
+    "signature": "W8ZOx70s5+iiY4UBZPNhu3bQJsUb9ncr5XJLCMFpChI/SmHF/HZpuXxX/yuRrTw/WOp6qguu9d2vlTYbquVUSUB+qcV7lxzjASKF423GF9JMgzXbyzRmEE73qaseU81vx1K7zxbWSQ6DxBg3eb4r9V5dNMDLJK/gi5daXSUCspqoEvZ1OkQul01BRB76T0MUChmu7v8ZvDE+Lp5pXgo5gpTdc/z3+ShiqQJgm/fY/3/jWX6bxyZk+A9OdXONFkB7urBw3H/W9sIgTIP9V12uUWEh8O/mHiPcTmkaChFRJsVtR4/fdhTcCHEKHAsRHtQB+Uk7de3gqzG91Rzrk1v8IA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.7-beta2228</code><br>\n<strong>DataEast</strong>: <code>2.0.5-beta2228</code></p>\n",
+    "published_at": "2026-12-04T12:49:03+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2252",
+    "tag": "2.0.8-beta2252",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2252/update_data_east.json",
+    "sha256": "ca7a0abae97d1562f2219e44b5c140c8918a615ad1c697f9745ce3053a65fdb2",
+    "signature": "ZlD8qbEwAFHom4cw6pE8bgigcG5McC9hBfSCgU5KKhrFRdG80cgBlS/s4AF2g35Ae74ATNFk/XizdFBNDD5coTL8Ud248p7qetuNIjA2i2Lu4tTZvLawQUOs7WeDBbTTDQH4O0P7jdkboJpPsQllaXeBqjEh7Zyvudd36Xa/1VkuD/9MIXUL9l9FPLi4a2YCw2htc/XRBqroqrXbgRFvlO2/rP37IUJvLRmR73uMrBrFIlWAHWSfCFT3x6UxWahiWO7LRaOoAleM4jUmU4s/+VVAe08C75lch0AAdMn0VMDQVYw/BSgWZOgTAFfVyju4XceryiF+CYvUCYiHnDmXGA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2252</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2252</code></p>\n",
+    "published_at": "2026-12-07T00:17:18+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2254",
+    "tag": "2.0.8-beta2254",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2254/update_data_east.json",
+    "sha256": "1eadb88cdd5c2c0f6689461e8e4b83c1bb2199dc937c8d9abf629514bf1a9d6f",
+    "signature": "bK1xLGgXi9xinPMZ4q8O8b3LlDuxca9Ebo3n6iWlel2wi7IChPWbSPjUppSzPrCfUNnDkrpkJ6KG26dzlb6btyW8Ah9Irra5R8JGAiDxlkFhTaIg6rzFdmOTO5EAP+LcZqKtoK4vZ24f1v4ayk3yML99ZxN969zN0uCQcUUwZs9EybP60cjqaaOs3Rxq8bk3czpLnkwUZgal32/jWMCIC/Qe1LkTYCsAGLvLUMfW+5d4tVibvGIAVtIQlsR7lscF8GCTkIfjN4/yMEM6PpN1QRa6nt+b6m+elU6k7IhXCiuEmE1Zrkl/qiFAKG5beTlr3Tsfx7i3G2H81a2MLXDwMA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2254</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2254</code></p>\n",
+    "published_at": "2026-12-07T00:21:07+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2259",
+    "tag": "2.0.8-beta2259",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2259/update_data_east.json",
+    "sha256": "c0d1121d066e19caa29e8fefca3264292efb1bad87ab72dbaa180f9d73be42c6",
+    "signature": "jcY4BQSgg1PUF11TAGUcov+i3q4i3+DujLboaqPIwdIEX8kvA5Z0ecT4u0t/Zgt1DBrjpOEvGpfcoHFq4JkQ7ulWaMHNL99d95Ppm2XrQXc8wbpAGcQOuMwP6ut7jNCQLJy7ACgbk92wH8jClypW7qIMZIqTSpOhtsphuwXrC1cXwC2CfQ7msN1vehOMJ3rkVxpJ1iPj6/lvXZzvJdgL/51vVagD9fJZ9P7/VnNxi2DzJHbC8SgF25kupMJ9ZTTcNe8MPCL5qnBjNLHfr/oRKKarwYoJAtLxEYPr/gSjYSHrGOhQOJfoEjKlhBGyhcvxse4QhoSdDal5dEmFoMbjrQ==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2259</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2259</code></p>\n",
+    "published_at": "2026-12-07T23:56:26+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2264",
+    "tag": "2.0.8-beta2264",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2264/update_data_east.json",
+    "sha256": "5429ec31a879135319867f3ae9789479562fc1adf15e1011e93ea8ce2dc89271",
+    "signature": "NWC816bAio7YPx53mV3BSEJbSULsLm1pJqLU4NKjNQoj4AsDafHARGOfczDrZPuft0v3/6B1+qchyYXei8JBEagmjSx0Ia+fdRaGU1aCDo22Eo2m2vTbvb6KxDXVnqO5VcnlOtGRLhFYVZ95wfgDfEhSuzzAsHQXOxNw/WZIIHl7XlBDd0pW1xCJydCvDjiIBdRakqm5S68eDsbyc7KNKvLTiwUcQeU13lqG4ERh6vE1vb0VU/MpVx77Hfi/kBVg2n61B3gK5tXhjBMlVBsH4H/vkv7eh+de35w27KqgMgidrn5rOdukM3cqRnsdprGv9eXJ9lh1KCcobaBWxQW+Eg==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2264</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2264</code></p>\n",
+    "published_at": "2026-12-08T20:54:11+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2267",
+    "tag": "2.0.8-beta2267",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2267/update_data_east.json",
+    "sha256": "8d968137975ea22a310cb5eb33412a4c36315ad64600fa785e0f68563a8c6b26",
+    "signature": "jNA3N57y7tci4a0ectn6JKml5VwkLahhgANcQrkQ0u3N+ax7JpIjCXGGBUXs5sRbK1G1m7hkd6VbRqMF75gJrP+AvsT2uvqxNjjgY4du4hPjA0VpkhIilJ3dvxyyVKA+VvgweMRdPalYfz/cmZsezjPiPc9mwO4MYT8c0djQqY6/RjNpJxzOcDHh0isiiaMb5iTIK5efIolGd06x8dJjw+J2pZtigZTO0UCXsMQqPAALYhNatrtg6V+TOhVV81vKc6W+zdLuc7J93IQsFZBMtlYAbh4MrEQv/qy7HV6UdaOcFWXQLA+seIQ4YInDL4Rm7Kmxvwj3lFVWKGqyWiftHA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2267</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2267</code></p>\n",
+    "published_at": "2026-12-08T22:26:14+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2285",
+    "tag": "2.0.8-beta2285",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2285/update_data_east.json",
+    "sha256": "df3b07a3200916f4d47fe5b7f9f9dae8466f5447c0f5140a4a652c53696bfdf9",
+    "signature": "iB4hwffyoFytbHOdnwso2L9WXBAvEyOYjJ9tPMlhaYnAHBNALDnT5326x1eJtyorZFMfZYsX7fS9Owiyg7CeMYd1if1w27UMf7ZWnHpCiUmmfVgx3N+Z5u1bAKUvjr7jUU+qoU/kwtZsnUka4Ug+cBUlgsx/gUN0/zeWk5WpxE4u159nq+jR3YT8c9Kn6YdfXQV993zIHrf6N2ZA2e8Wz/A/5sznHerkO1O+Hy1BaJ+Oc+qigfQ+a+oBXCBMOqbSdsC9vrKEq82l9TmBnAnmNqMoo1qSMpNsJo0tvW2Doyk56qDSaO+pUX6cV/QysxHM6GlhwVt9pCBlkX/GOnVwTg==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2285</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2285</code></p>\n",
+    "published_at": "2026-12-11T02:46:44+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2304",
+    "tag": "2.0.8-beta2304",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2304/update_data_east.json",
+    "sha256": "4d2780a7914caff7d59d50f02aa7e745be2f5f7cd901bf4c073777d41ecc9685",
+    "signature": "Q2ioBDfYCxonWl2g53MPRzUNCCBHqP2LQCaVWWyvvZlxFMklrD28IOobR64KdXisP+aAmYFxKGf4aj0LKkFY84vD3Xwc7MqIl+Bq9tGhdZN4iYqPrA7OyxTMY3etc+g44af4XSve2TBFW49yS/Gli6hkOtJ5xnp+X/9xf0lypFRiVA/Pu+ZHyJsSFPhjFP/U26FMC0gecHw+7ox620UAtbfIErRu3NEqa5MrpeXId1Wk6qJyyXncmbpVOpuTHEdXla68hlLWSJJyZeP/oj3pU/bMUsP334yddE0sMtyLuusPeV3jpXIpfXi/Rs1PzjVK5/Nnx3/OMCp/QadmDeVW/A==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2304</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2304</code></p>\n",
+    "published_at": "2026-12-11T16:34:57+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2306",
+    "tag": "2.0.8-beta2306",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2306/update_data_east.json",
+    "sha256": "1d381639a87b489130e4fd5bd18ab90d6a5d46b7309c539151f7a3607ed51c95",
+    "signature": "LLog9yoS+xS8OmTpO8ozkywyg4UhNEbHfve+OcYypYj8JbT+P+xysgVam2r16gu5pQmiyx95J+5bl6Au3HK/w8OPkRqrsXwsJQUn29YC6RN2rof2WAqRkscICCcVvYD+GVw1eeQGWP3e50b2rgkf0Ryj0R0h9WWQWz8h4dXHXiqzlJhgQFsNGX+VEgp43BP4fq4576kPYNlkT5RSSm5lq1GBThMfvlHW2HzQvVuY3lR6v/AlPBsjjRU/FN9IBCNT/876nJ7WTObjb/eMTC6I/CriUY3Ui2CSuM6nASyCiVBujlBOGiwXVkyeUZQQ0/h/iJKki/Y30mnLDfQkTvZxug==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2306</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2306</code></p>\n",
+    "published_at": "2026-12-11T16:36:40+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2308",
+    "tag": "2.0.8-beta2308",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.8-beta2308/update_data_east.json",
+    "sha256": "a2134c3537f42858d1b2978ca5f1d39782736a5160fa72eb4f3a74cc1487c8a4",
+    "signature": "qhvJb3BKohRglcc9gvlgoZB7C9+BOOnueBxY2jcti2hQIFW89jTW0e2eLENAu6noIINvnMWWvkr2/4CMWj/HCjFTQXKkzXpKJ5r1mOx26+SzaYX187JopccDx3ZbWLsQd/dW53JheRBqb4ltmRlmxXVCzRGHfE9YnJqWEA9vs8ED+BF2Ua/R4ZS7Z7HDMLXduvIh0pRk9b1i3KoIaQ1b+EEc83CZBXJg4SCJ7/Si1XCma9yx63ozawsnhSUCpl44MOyr+d6Tf/3KiuQRuLSF5BGo1h3qSUuZqjCcDAXL3/o9XN+9Fry6Xzv7Q6CID2HsBan790ByTPgm+CwJ21pzfA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.8-beta2308</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2308</code></p>\n",
+    "published_at": "2026-12-11T16:40:16+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2329",
+    "tag": "2.0.9-beta2329",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.9-beta2329/update_data_east.json",
+    "sha256": "0ace7dc31e2fb3f659a68c9e77bbfd8559ae021cf7ba9e30a506e293815889a9",
+    "signature": "rF0JXqt5FyIvMHLyFTS5pRNjRkWub6GAK53sapJlfqiJ3GjjTI1eVPbAdTkt2oPSCZhM/6TVHP1oDkFTHxGBnRFpfJq3QRM1iWgWzO/Na0qsH3nvZJq1fMM2s8gyqE4c6NjeYurWzJd82IKEPyHPkNIGzoFf1Z0hq0ss59t8AV1sukMkAWqzOB1w5T8Qfil1ppVpXjmtQN0fhB3wp9fVznrv7wbTAoU3XAewM+rXtW9RNUd71ZjLA/JLEYbmNRhgCEf8GBPqgm8ZjYb92rIBHrOpc8dUgb1NMHF+7EAyX37aQN0YXTutUsCY0MIv7hbS9LwH8kT/hd6bSjIlM3JlrQ==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.9-beta2329</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2329</code></p>\n",
+    "published_at": "2026-12-12T16:33:10+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.0.6-beta2337",
+    "tag": "2.0.9-beta2337",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.0.9-beta2337/update_data_east.json",
+    "sha256": "596c8a92bd3e3c2ca77286a6e5b4e635875ea50a47f05a04916362eca352b6a4",
+    "signature": "SWFur2XnIxakLCd56yCkgLhwwl+SDo2K+W+z3nqNzPLJ4jpBje4WreSQOIVZqHDPJ2QQiTRNmm5n11P++/j0hP9IFwvsp3Wzl7G2JL73XDTd9hI33glqKqyYFZL8gxLSyIVgP92+QVWwBWQZrzYMWeNoVKELDjFl/r+nEJPJWD8t1p5t/+TellY+0CAt5SO1iPQVfmf++XUM65d3wkNOim/XfPDtI5/Uj2K4WsXV0TAxGOqTZvMx7u98FPn3qUYeGVSCwbcjY24fGFIHZhC20YXheQUdNG1oBvkn8U51PnwuUz8dECjkRFRAO0Wn1rJjuFXT/TrlgByX5ap99y8WfA==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.0.9-beta2337</code><br>\n<strong>DataEast</strong>: <code>2.0.6-beta2337</code></p>\n",
+    "published_at": "2026-12-12T18:23:36+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.1-beta2374",
+    "tag": "2.1.1-beta2374",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update_data_east.json",
+    "sha256": "a7430131c6487c2c679782898c3a8bf73c494e503023950189f223c90de01228",
+    "signature": "yMzM3/Jw6Oq66gl7xel8b/hg3SzLBDnyEk+o7ucHXI1pK42CY0oH6g8ybk7V0CnpFyH03jXPgjK07aNdBKxTKNEtl/YQtW+EWez/KDZrS6D7liaRhRogxEo9LWajs93p4/aTLHuyaPTbW/GJTWq2Jzs53JgMA5wXDUS0Mek5xBZ7f2z5THljeX9n0akvGgb5nHIYheXKQUm1Iqr0qleTGEh4iy2n4hAq5PWGZ4ekICSxEXXO8CO7S9jsQ51id/0DE9zc+rsI2W3Z71GlMmlWJ26mN9TjjJs8hwTYaS1xba+WQrKfYb3UoK1QF3vTBZv2/fQ4lOiyPMeapeNtejtw1w==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.1.1-beta2374</code><br>\n<strong>DataEast</strong>: <code>2.1.1-beta2374</code></p>\n",
+    "published_at": "2026-12-14T14:57:23+00:00",
+    "type": "beta"
   }
 ]

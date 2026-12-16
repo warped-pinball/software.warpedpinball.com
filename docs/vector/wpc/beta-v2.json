@@ -1,0 +1,12 @@
+[
+  {
+    "version": "2.1.1-beta2374",
+    "tag": "2.1.1-beta2374",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.1-beta2374/update_wpc.bin",
+    "sha256": "c5d307a508ce82fd24f703374f1b386440c8a388f1b4553ae9d10054ab60cc33",
+    "signature": "iXzVUiLvcXwzsF6BefwVBRjyc5dx4sjVI9sE1ljoGarqbp0Dkv3UvpKexJClCgsiCWNmT/jXw6LJjbhVRwfS/kJ4JGfKdlh2ukLSuR5F1dIQHbnZh3mnUSvsCYwmUhh7uJ0cHyK5bRbc3khMz8/H5aw9BoFuaEGX7t2o0IrD5SjT6t6EWJHzyjXVMtJg/Ah1p5e007z5I7a4nXs+KtC5+bhmgc/Ppj9Asv/SwwJCiblsrMZjhWRCFqXnD+2Hx3KOPT6U3wHdIdwdlDR4dFtfg85ulUbxRbeJzh6+YpjjuKmk2Jbji9u9aos0gyMiS5j6vee6PxE9fi9xxcg1PgEFBg==",
+    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>2.1.1-beta2374</code><br>\n<strong>WPC</strong>: <code>2.1.1-beta2374</code></p>\n",
+    "published_at": "2026-12-14T14:57:23+00:00",
+    "type": "beta"
+  }
+]

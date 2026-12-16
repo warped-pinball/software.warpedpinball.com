@@ -204,6 +204,14 @@ https://software.warpedpinball.com/vector/<product>/dev.json      all dev releas
 https://software.warpedpinball.com/vector/<product>/all.json      everything, combined
 ```
 
+Newer releases also carry the same update in a smaller compressed format,
+`update.bin` (update file format 2). Each of the five files has a twin for it,
+named with `-v2`: `latest-v2.json`, `prod-v2.json`, `beta-v2.json`,
+`dev-v2.json` and `all-v2.json`. A twin has the same shape as its original,
+lists only the releases that have a `.bin`, and its `url`, `sha256` and
+`signature` name the `.bin`. The original files are unchanged, so a board
+reads one file or the other and never both.
+
 One site-wide file sits alongside them:
 
 ```
