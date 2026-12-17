@@ -86,7 +86,7 @@
     /* the list: one rail, releases on it, their builds hanging off it */
     .list { position: relative; }
     .row {
-      display: grid; grid-template-columns: 26px 210px minmax(0, 1fr) auto 92px 96px;
+      display: grid; grid-template-columns: 26px 210px minmax(0, 1fr) auto 92px 124px;
       align-items: center; column-gap: 10px; min-height: 38px; position: relative;
     }
     .row::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: var(--line); }
@@ -105,6 +105,7 @@
     .ib { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 6px; color: var(--faint); font-family: var(--mono); font-size: 12px; font-weight: 700; }
     .ib:hover, .ib[aria-expanded="true"] { color: var(--ink); background: #1a2636; text-decoration: none; }
     .ib.ok { color: var(--gold); }
+    .ib.v2 { font-weight: 500; font-size: 11px; }
     .ib[aria-expanded="true"] svg.chev { transform: rotate(90deg); }
     .chip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 12px; color: var(--dim); margin-right: 10px; vertical-align: 1px; }
     .chip svg.i { width: 13px; height: 13px; }
@@ -130,6 +131,8 @@
 
     pre.json { margin: 0; font: 12.5px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--dim); }
     .more pre.json { max-height: 380px; overflow: auto; }
+    .more .fileline { padding: 6px 0; }
+    .more .fileline:not(:first-child) { margin-top: 12px; }
     .j-key { color: var(--accent); }
     .j-str { color: #c3d3e0; }
     .j-num, .j-lit { color: var(--gold); }
@@ -518,7 +521,7 @@
         for (const other of row.querySelectorAll("[data-what]")) other.setAttribute("aria-expanded", "false");
         if (same) return;
         button.setAttribute("aria-expanded", "true");
-        more.replaceChildren(...(what === "json" ? [colorJson(build.raw)] : details(build)));
+        more.replaceChildren(...(what === "json" ? entryJson(build) : details(build)));
       };
       const row = el("div", { class: "row " + (isRelease ? "release" : "build") },
         sym(build.isLatest ? "latest" : ""),
@@ -527,12 +530,26 @@
         el("span", { class: "cnt" }, counts),
         el("span", { class: "date" }, day(build.time)),
         el("span", { class: "acts" },
-          copyButton(build.raw.url, "Copy the update link"),
+          copyButton(build.raw.url, build.smaller ? "Copy the update link (v1, update.json)" : "Copy the update link"),
+          build.smaller && el("button", { type: "button", class: "ib v2", title: "Copy the v2 update link (update.bin)", "aria-label": "Copy the v2 update link (update.bin)",
+            onclick: (event) => copy(build.smaller.url, event.currentTarget) }, "v2"),
           el("button", { type: "button", class: "ib", title: "View as JSON", "aria-label": "View as JSON", "aria-expanded": "false", "data-what": "json",
             onclick: (event) => show("json", event.currentTarget) }, "{}"),
           el("button", { type: "button", class: "ib", title: "Release notes and files", "aria-label": "Release notes and files", "aria-expanded": "false", "data-what": "notes",
             onclick: (event) => show("notes", event.currentTarget) }, icon("chev", "chev"))));
       return [row, more];
+    }
+
+    // A build's entry as the v1 files list it and, when the build has the
+    // smaller update file, as the -v2 files list it.
+    function entryJson(build) {
+      const block = (label, value) => [
+        el("div", { class: "fileline" },
+          el("span", { class: "url" }, label),
+          el("span", { class: "acts" }, copyButton(JSON.stringify(value, null, 2), "Copy the JSON", "copy"))),
+        colorJson(value)];
+      if (!build.smaller) return block("v1 entry", build.raw);
+      return [...block("v1 entry · update.json", build.raw), ...block("v2 entry · update.bin", build.smaller)];
     }
 
     function details(build) {
