@@ -105,7 +105,7 @@
     .ib { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 6px; color: var(--faint); font-family: var(--mono); font-size: 12px; font-weight: 700; }
     .ib:hover, .ib[aria-expanded="true"] { color: var(--ink); background: #1a2636; text-decoration: none; }
     .ib.ok { color: var(--gold); }
-    .ib.v2 { font-weight: 500; font-size: 11px; }
+    .only { font-family: var(--mono); font-size: 11px; color: var(--faint); align-self: center; padding: 0 4px; cursor: help; }
     .ib[aria-expanded="true"] svg.chev { transform: rotate(90deg); }
     .chip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 12px; color: var(--dim); margin-right: 10px; vertical-align: 1px; }
     .chip svg.i { width: 13px; height: 13px; }
@@ -156,7 +156,7 @@
       .page { padding: 0 16px 60px; }
       .bar { gap: 10px 18px; }
       .search { flex: 1 1 100%; order: 3; }
-      .views { margin-left: auto; }
+      #formats { margin-left: auto; }
       .title h1 { font-size: 22px; }
       header.top .tag, header.top .org { display: none; }
       header.top { flex-wrap: wrap; gap: 8px 10px; }
@@ -218,6 +218,10 @@
           <span id="toggles" style="display:inline-flex;gap:22px;flex-wrap:wrap;align-items:center"></span>
           <label class="search"><svg class="i"><use href="#i-search"/></svg>
             <input id="q" type="search" placeholder="version or text in the release notes" autocomplete="off" aria-label="Search"></label>
+          <span class="views" id="formats" role="group" aria-label="Update file format">
+            <button type="button" data-format="v2" title="v2: the smaller update.bin, listed in the -v2 files">v2</button>
+            <button type="button" data-format="v1" title="v1: update.json, what boards install today">v1</button>
+          </span>
           <span class="views" id="views" role="group" aria-label="View as">
             <button type="button" data-view="list" title="List"><svg class="i"><use href="#i-list"/></svg></button>
             <button type="button" data-view="json" title="View as JSON">{ } JSON</button>
@@ -237,10 +241,10 @@
       ["whitestar", "Whitestar"],
       ["classic", "Classics"],
     ];
-    const FILES = ["latest", "prod", "beta", "all", "latest-v2", "prod-v2", "beta-v2", "all-v2"];
+    const FILES = ["latest", "prod", "beta", "all"];
     const REPO = "https://github.com/warped-pinball/vector";
 
-    const state = { board: "sys11", beta: false, q: "", view: "list", file: "latest" };
+    const state = { board: "sys11", beta: false, q: "", view: "list", file: "latest", format: "v2" };
     const open = new Set(); // release groups opened by hand, by tag
     const cache = {};
     const latestOf = {};
@@ -282,11 +286,13 @@
       state.q = params.get("q") || "";
       state.view = params.get("view") === "json" ? "json" : "list";
       if (FILES.includes(params.get("file"))) state.file = params.get("file");
+      state.format = params.get("format") === "v1" ? "v1" : "v2";
     }
 
     function writeAddress() {
       const params = new URLSearchParams();
       if (state.board !== "sys11") params.set("board", state.board);
+      if (state.format === "v1") params.set("format", "v1");
       if (state.view === "json") {
         params.set("view", "json");
         if (state.file !== "latest") params.set("file", state.file);
@@ -477,6 +483,14 @@
       }));
     }
 
+    // The update file a build offers in the chosen format. v2 is the smaller
+    // update.bin; a build from before it existed only has the v1 update.json.
+    const entryOf = (build) => (state.format === "v2" && build.smaller ? build.smaller : build.raw);
+    const onlyV1 = (build) => state.format === "v2" && !build.smaller;
+    const fileOf = (build) => entryOf(build).url.split("/").pop();
+    const v1Tag = (build) => onlyV1(build) &&
+      el("span", { class: "only", title: "This build has no v2 update file, so the link is its v1 update.json" }, "v1");
+
     function drawHeading(data) {
       $("board-name").textContent = boardName(state.board);
       const release = data.builds.find((build) => build.isLatest);
@@ -484,7 +498,8 @@
       $("latest").replaceChildren(
         sym("latest"), el("b", { title: "Newest release: what latest.json points at" }, release.tag), day(release.time),
         release.boardVersion && boardChip(release),
-        copyButton(release.raw.url, "Copy the update link for " + release.tag));
+        copyButton(entryOf(release).url, `Copy the update link for ${release.tag} (${fileOf(release)})`),
+        v1Tag(release));
     }
 
     function boardChip(build) {
@@ -505,6 +520,10 @@
         }, el("span", { class: "track" }), "beta builds", el("span", { class: "n" }, String(counts.beta || 0))));
       $("toggles").style.display = state.view === "json" ? "none" : "inline-flex";
       document.querySelector(".search").style.visibility = state.view === "json" ? "hidden" : "visible";
+      for (const button of $("formats").children) {
+        button.setAttribute("aria-pressed", String(button.dataset.format === state.format));
+        button.onclick = () => change({ format: button.dataset.format });
+      }
       for (const button of $("views").children) {
         button.setAttribute("aria-pressed", String(button.dataset.view === state.view));
         button.onclick = () => change({ view: button.dataset.view });
@@ -530,9 +549,8 @@
         el("span", { class: "cnt" }, counts),
         el("span", { class: "date" }, day(build.time)),
         el("span", { class: "acts" },
-          copyButton(build.raw.url, build.smaller ? "Copy the update link (v1, update.json)" : "Copy the update link"),
-          build.smaller && el("button", { type: "button", class: "ib v2", title: "Copy the v2 update link (update.bin)", "aria-label": "Copy the v2 update link (update.bin)",
-            onclick: (event) => copy(build.smaller.url, event.currentTarget) }, "v2"),
+          v1Tag(build),
+          copyButton(entryOf(build).url, `Copy the update link (${fileOf(build)})`),
           el("button", { type: "button", class: "ib", title: "View as JSON", "aria-label": "View as JSON", "aria-expanded": "false", "data-what": "json",
             onclick: (event) => show("json", event.currentTarget) }, "{}"),
           el("button", { type: "button", class: "ib", title: "Release notes and files", "aria-label": "Release notes and files", "aria-expanded": "false", "data-what": "notes",
@@ -540,16 +558,15 @@
       return [row, more];
     }
 
-    // A build's entry as the v1 files list it and, when the build has the
-    // smaller update file, as the -v2 files list it.
+    // A build's entry as the chosen format's files list it.
     function entryJson(build) {
-      const block = (label, value) => [
+      const value = entryOf(build);
+      const label = onlyV1(build) ? "v1 entry · this build has no v2 file" : `${state.format} entry · ${fileOf(build)}`;
+      return [
         el("div", { class: "fileline" },
           el("span", { class: "url" }, label),
           el("span", { class: "acts" }, copyButton(JSON.stringify(value, null, 2), "Copy the JSON", "copy"))),
         colorJson(value)];
-      if (!build.smaller) return block("v1 entry", build.raw);
-      return [...block("v1 entry · update.json", build.raw), ...block("v2 entry · update.bin", build.smaller)];
     }
 
     function details(build) {
@@ -604,21 +621,24 @@
 
     async function drawJson() {
       const board = state.board;
-      const path = `vector/${board}/${state.file}.json`;
+      const suffix = state.format === "v2" ? "-v2" : "";
+      const path = `vector/${board}/${state.file}${suffix}.json`;
       const tabs = el("div", { class: "filetabs", role: "group", "aria-label": "File" },
         FILES.map((name) => el("button", {
           type: "button", "aria-pressed": String(name === state.file),
           onclick: () => change({ file: name }),
-        }, name + ".json")));
+        }, name + suffix + ".json")));
       const body = el("div", {}, el("p", { class: "empty" }, "Loading"));
       $("results").replaceChildren(tabs, body);
       let value;
       try {
         value = await getJson("./" + path);
       } catch (err) {
-        return body.replaceChildren(el("p", { class: "empty" }, `/${path} is not published for this board.`));
+        return body.replaceChildren(el("p", { class: "empty" }, state.format === "v2" && state.file === "latest"
+          ? `/${path} is not published yet: the newest release for this board has no v2 update file.`
+          : `/${path} is not published for this board.`));
       }
-      if (board !== state.board || !path.endsWith(`/${state.file}.json`)) return;
+      if (path !== `vector/${state.board}/${state.file}${state.format === "v2" ? "-v2" : ""}.json`) return;
       const limit = 25;
       const long = Array.isArray(value) && value.length > limit;
       body.replaceChildren(
