@@ -1,3 +1,4 @@
+import pytest
 import base64
 import hashlib
 import json
@@ -214,206 +215,56 @@ def test_main_uses_versions_parser_for_formatted_and_setext_headings(monkeypatch
         assert beta_releases[0]["version"].startswith("0.0.0-beta-")
 
 
-def test_filter_release_note_versions_keeps_only_vector_and_target():
-    body = (
-        "Some notes\n"
-        "## Versions\n"
-        "**Vector**: `1.3.11-dev83`\n"
-        "**Sys11**: `1.0.0-dev83`\n"
-        "**WPC**: `0.0.0-dev83`\n"
-        "**EM**: `0.0.1-dev83`\n"
-        "<!-- END VERSIONS SECTION -->\n"
-        "More text"
-    )
-
-    filtered = generate.filter_release_note_versions(body, "sys11")
-
-    assert "**Vector**: `1.3.11-dev83`" in filtered
-    assert "**Sys11**: `1.0.0-dev83`" in filtered
-    assert "**WPC**: `0.0.0-dev83`" not in filtered
-    assert "**EM**: `0.0.1-dev83`" not in filtered
-    assert "More text" in filtered
+VERSION_ROWS = (
+    "**Vector**: `1.3.11-dev83`\n"
+    "**Sys11**: `1.0.0-dev83`\n"
+    "**WPC**: `0.0.0-dev83`\n"
+    "<!-- END VERSIONS SECTION -->\n"
+)
 
 
-def test_filter_release_note_versions_supports_crlf():
-    body = (
-        "Some notes\r\n"
-        "## Versions\r\n"
-        "**Vector**: `1.3.11-dev83`\r\n"
-        "**WPC**: `0.0.0-dev83`\r\n"
-        "**EM**: `0.0.1-dev83`\r\n"
-        "<!-- END VERSIONS SECTION -->\r\n"
-        "More text"
-    )
+@pytest.mark.parametrize(
+    "heading",
+    [
+        "## Versions\n",
+        "   ## Versions\n",
+        "## **Versions**\n",
+        "## Versions ##\n",
+        "Versions\n--------\n",
+    ],
+)
+def test_strip_release_note_versions_removes_the_section(heading):
+    body = "Some notes\n" + heading + VERSION_ROWS + "More text"
 
-    filtered = generate.filter_release_note_versions(body, "wpc")
+    stripped = generate.strip_release_note_versions(body)
 
-    assert "**Vector**: `1.3.11-dev83`" in filtered
-    assert "**WPC**: `0.0.0-dev83`" in filtered
-    assert "**EM**: `0.0.1-dev83`" not in filtered
-
-
-def test_filter_release_note_versions_supports_indented_heading():
-    body = (
-        "Some notes\n"
-        "   ## Versions\n"
-        "**Vector**: `1.3.11-dev83`\n"
-        "**WPC**: `0.0.0-dev83`\n"
-        "**EM**: `0.0.1-dev83`\n"
-        "<!-- END VERSIONS SECTION -->\n"
-        "More text"
-    )
-
-    filtered = generate.filter_release_note_versions(body, "wpc")
-
-    assert "**Vector**: `1.3.11-dev83`" in filtered
-    assert "**WPC**: `0.0.0-dev83`" in filtered
-    assert "**EM**: `0.0.1-dev83`" not in filtered
+    assert stripped == "Some notes\nMore text"
 
 
-def test_filter_release_note_versions_supports_formatted_heading():
-    body = (
-        "Some notes\n"
-        "## **Versions**\n"
-        "**Vector**: `1.3.11-dev83`\n"
-        "**WPC**: `0.0.0-dev83`\n"
-        "**EM**: `0.0.1-dev83`\n"
-        "<!-- END VERSIONS SECTION -->\n"
-        "More text"
-    )
+def test_strip_release_note_versions_supports_crlf():
+    body = "Some notes\r\n## Versions\r\n" + VERSION_ROWS.replace("\n", "\r\n") + "More text"
 
-    filtered = generate.filter_release_note_versions(body, "wpc")
-
-    assert "**Vector**: `1.3.11-dev83`" in filtered
-    assert "**WPC**: `0.0.0-dev83`" in filtered
-    assert "**EM**: `0.0.1-dev83`" not in filtered
+    assert generate.strip_release_note_versions(body) == "Some notes\r\nMore text"
 
 
-def test_filter_release_note_versions_supports_indented_version_rows():
-    body = (
-        "Some notes\n"
-        "## Versions\n"
-        "   **Vector**: `1.3.11-dev83`\n"
-        "   **WPC**: `0.0.0-dev83`\n"
-        "   **EM**: `0.0.1-dev83`\n"
-        "<!-- END VERSIONS SECTION -->\n"
-        "More text"
-    )
-
-    filtered = generate.filter_release_note_versions(body, "wpc")
-
-    assert "   **Vector**: `1.3.11-dev83`" in filtered
-    assert "   **WPC**: `0.0.0-dev83`" in filtered
-    assert "   **EM**: `0.0.1-dev83`" not in filtered
+def test_strip_release_note_versions_leaves_other_notes_alone():
+    assert generate.strip_release_note_versions("") == ""
+    assert generate.strip_release_note_versions(None) == ""
+    body = "## What's Changed\n- A thing\n"
+    assert generate.strip_release_note_versions(body) == body
+    # A heading with no end marker is not the generated section.
+    unfinished = "## Versions\n**Vector**: `1.0.0`\n## What's Changed\n- A thing\n"
+    assert generate.strip_release_note_versions(unfinished) == unfinished
 
 
-def test_filter_release_note_versions_supports_atx_closing_hashes():
-    body = (
-        "Some notes\n"
-        "## Versions ##\n"
-        "**Vector**: `1.3.11-dev83`\n"
-        "**WPC**: `0.0.0-dev83`\n"
-        "**EM**: `0.0.1-dev83`\n"
-        "<!-- END VERSIONS SECTION -->\n"
-        "More text"
-    )
+def test_release_notes_to_html_has_no_versions_section():
+    md = "## Versions\n" + VERSION_ROWS + "## What's Changed\n- A thing"
 
-    filtered = generate.filter_release_note_versions(body, "wpc")
+    html = generate.release_notes_to_html(generate.strip_release_note_versions(md))
 
-    assert "**Vector**: `1.3.11-dev83`" in filtered
-    assert "**WPC**: `0.0.0-dev83`" in filtered
-    assert "**EM**: `0.0.1-dev83`" not in filtered
-
-
-def test_filter_release_note_versions_supports_setext_heading():
-    body = (
-        "Some notes\n"
-        "Versions\n"
-        "--------\n"
-        "**Vector**: `1.3.11-dev83`\n"
-        "**WPC**: `0.0.0-dev83`\n"
-        "**EM**: `0.0.1-dev83`\n"
-        "<!-- END VERSIONS SECTION -->\n"
-        "More text"
-    )
-
-    filtered = generate.filter_release_note_versions(body, "wpc")
-
-    assert "**Vector**: `1.3.11-dev83`" in filtered
-    assert "**WPC**: `0.0.0-dev83`" in filtered
-    assert "**EM**: `0.0.1-dev83`" not in filtered
-
-
-def test_filter_release_note_versions_ignores_incomplete_earlier_section():
-    body = (
-        "## Versions\n"
-        "**Vector**: `old`\n"
-        "## Other Heading\n"
-        "Some text\n"
-        "## Versions\n"
-        "**Vector**: `1.3.11-dev83`\n"
-        "**WPC**: `0.0.0-dev83`\n"
-        "**EM**: `0.0.1-dev83`\n"
-        "<!-- END VERSIONS SECTION -->\n"
-    )
-
-    filtered = generate.filter_release_note_versions(body, "wpc")
-
-    assert "**Vector**: `old`" in filtered
-    assert "**WPC**: `0.0.0-dev83`" in filtered
-    assert "**EM**: `0.0.1-dev83`" not in filtered
-
-
-def test_filter_release_note_versions_supports_trailing_row_whitespace():
-    body = (
-        "## Versions\n"
-        "**Vector**: `1.3.11-dev83`  \n"
-        "**WPC**: `0.0.0-dev83`   \n"
-        "**EM**: `0.0.1-dev83` \t\n"
-        "<!-- END VERSIONS SECTION -->\n"
-    )
-
-    filtered = generate.filter_release_note_versions(body, "wpc")
-
-    assert "**Vector**: `1.3.11-dev83`  \n" in filtered
-    assert "**WPC**: `0.0.0-dev83`   \n" in filtered
-    assert "**EM**: `0.0.1-dev83` \t\n" not in filtered
-
-
-def test_release_notes_to_html_uses_filtered_versions_section():
-    md = (
-        "## Versions\n"
-        "**Vector**: `1.3.11-dev83`\n"
-        "**WPC**: `0.0.0-dev83`\n"
-        "**EM**: `0.0.1-dev83`\n"
-        "<!-- END VERSIONS SECTION -->"
-    )
-
-    html = generate.release_notes_to_html(
-        generate.filter_release_note_versions(md, "wpc")
-    )
-
-    assert "Vector" in html
-    assert "WPC" in html
-    assert "EM" not in html
-
-
-def test_release_notes_to_html_uses_filtered_versions_section_with_crlf():
-    md = (
-        "## Versions\r\n"
-        "**Vector**: `1.3.11-dev83`\r\n"
-        "**WPC**: `0.0.0-dev83`\r\n"
-        "**EM**: `0.0.1-dev83`\r\n"
-        "<!-- END VERSIONS SECTION -->"
-    )
-
-    html = generate.release_notes_to_html(
-        generate.filter_release_note_versions(md, "wpc")
-    )
-
-    assert "Vector" in html
-    assert "WPC" in html
-    assert "EM" not in html
+    assert "Versions" not in html
+    assert "1.3.11-dev83" not in html
+    assert "A thing" in html
 
 
 def test_release_notes_to_html_sanitizes_and_strips_images():

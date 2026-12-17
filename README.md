@@ -212,6 +212,16 @@ lists only the releases that have a `.bin`, and its `url`, `sha256` and
 `signature` name the `.bin`. The original files are unchanged, so a board
 reads one file or the other and never both.
 
+The `notes` of an entry are the release notes as HTML, without the
+`## Versions` section of the GitHub release. The versions are already the
+entry's `version` (what that board type reports) and `tag` (the release).
+
+The page at <https://software.warpedpinball.com> is `docs/index.html`, a single
+file with no dependencies that reads these same files. It lists releases with
+the beta builds that led up to each one, and its JSON view shows any of the
+files above. Dev builds are published in `dev.json` and `all.json` but are not
+listed on the page.
+
 One site-wide file sits alongside them:
 
 ```
