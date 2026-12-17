@@ -685,7 +685,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev83/update.json",
     "sha256": "fd54c409c670d70a7c9cb10416d815e42ff4d3583385fc66c7dda51295760f35",
     "signature": "dI4IFnafOJ/khrc7Kw4610wsVb9CDWWsQdCMq9PEwbidtnUlVDs2g7gzGsxJf4+x50R42aMQs9lXIwyf0vuT/NAfmInrEH8h9q6ivaJBTjZkeZTM3i1HMyykTxYWKjU8InGFL+vAw8UqTTl2cvPLMNWXMs4Gp6YH1LJ3M0qHT92fW4h3Nkf770TyKTFqPrh3KpGs1d033vCyYWV6av5bl1jeyxUeQAJgMmkyrMxkHuH43eh4D46LRCnT1WwDRHDZuD/80XTXXjoTbciO6kjxIR1U9O5pMyga8PXGyi/+y7fqdDvKhbLA4yLOJ4maRuZWFvbUCCFsxAkM4TrJR9bA2A==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev83</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev83</code></p>\n",
+    "notes": "",
     "published_at": "2025-06-24T01:11:06+00:00",
     "type": "dev"
   },
@@ -705,7 +705,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev89/update.json",
     "sha256": "00416475d8c42e5eafea9149b5aa788611ba08bb41653840ab01f61596c096bf",
     "signature": "uCI/VhNiDIdoig51fOgCMzJR9NB0O/7Us+k2kQiOs8cVqfOs6Xx/3SSKwARP/xfzS+8T70fBoqoaXmFJhzzilDn6oyjhmTflxvfLB/nl15joJlrx/bM7bamz036BbYW+f8mDNxiZ+AJGT9ereoOLifNu00uMhmRf6ddXBFANayZqmImdIslKcigNulyn/sIUKTMHEpMcHH+Adl0LkcyfR/OY2AcYIeR3vTRy9weBpgWUY/hs1rwQULXhRHLYvL0mTynNfA1FPsbLAU0LdleL/YQvBIwMda9Fpc1EMUI4o6xLPitdPauFuhu0UAoMlLucNp4QByW0mKtqjVA0AkAOQA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev89</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev89</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-05T15:30:41+00:00",
     "type": "dev"
   },
@@ -715,7 +715,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev91/update.json",
     "sha256": "d0f85a855726786828fc786e35ee5a8edcad71c5ed8cf63ced66d53575baf266",
     "signature": "tfdkQ5t3yw+b+38AAjDDx1NFQ54R3UsHH9ldZk3lzPVAFUWeZOvFuH/9bYdSFHVvVQaHC0g3ptDJsR6pNcE63jVtUfVya2ddXqXozHPeeiRXRDUU1hRMRiFyW2rV+x+uqHeH7uHCnwlJuu0AJmP4NscKzNrOOCECw8MNoumljkU9SzqzAsoorcA1J3O16shbFG2Z/567Pr1gVoLTrJ+5EAoe3eJ3MUAYzfklUl55H3m46pAxAqaJnPeeeO8exnnThfIpm0zG2PnBGyl0dFgqZEumr1DVtIPxj2CuIoevLaUYulEuA6GFOXgqQDG6KG3jVsQop2YhUomM2ByXfE3TVQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev91</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev91</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-08T19:03:49+00:00",
     "type": "dev"
   },
@@ -725,7 +725,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev90/update.json",
     "sha256": "2437311d36c3c491766c1583a4f1f05485afcb806b2b442ad0577536b592b881",
     "signature": "bl53RYTYnfL4TyiOkg54NHHchn9YupSLiFIiPEp3Zfv/YBx66Zp8y2Bt6CGUwP/nFS2DnkycpI7O8X+isYuaHqisi1PHXInelZIDWfYkaMt/qqlSraNeeP7ebdryThkph6+Nemf6Wen5E0N87JpazfLunRsG6clGH6Tsa0IJd6GBEI4Iq+gAO/cA5zqw89TyXcDSdnT8GpOS6d2ixLJX7IhIp2iPUfRDMbwSmP1ULhIPgMKFuGnR2hgHQG8KTuRsIgc2JitNrZ6C2u8RYTM6Znr3nQ065NkaI7Z6i5IV4z837AvyNcLyF2BUYxO8vKkjDi79lSdxGgpsmMxDMpXu1A==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev90</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev90</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-08T18:50:19+00:00",
     "type": "dev"
   },
@@ -735,7 +735,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev92/update.json",
     "sha256": "a0fc70352da302b1c051e6959465ce4827be46cf708e246b75c95dcef13b8884",
     "signature": "ynBkWPpXP0kB10lEgLQJGL2/GObQpFDI3Zuy2yGIY+3xJh5UB76n3C0MSFM5hKnspZCoJ4JENIhleEWob5e4I7YXjmyVZINfnEaX0ffXFFcabeCGzlCvbO1HlSuhisXTgB8rKh+yBZbQO5sbTi/hn6OkFeytR2AOv3yMJnC6RgcPzNY98opXQt3u3MMsW+4OGJ/C3GYSeAicAjJMGMYkxDXECK61byegAalSdGpTskRDxsUZFLcOfAnIWo4zVkMhHevrRwA8esQMZk5VBYPJIPSjNAhscAwqPbDq43Qa2QZZZmM4ozncBR/yEaM//yl5XRrNpdVZasR65L/+KjN59A==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev92</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev92</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-12T22:23:49+00:00",
     "type": "dev"
   },
@@ -745,7 +745,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev93/update.json",
     "sha256": "a6d580a21538c7c00997d43026597ad8fa62fd7dd2d7b3769d11687c76422cc5",
     "signature": "DTjR0d/DSQv97SGGB40DdmHCYqed1IhfFodXIlJBhJP+lVCH/jTpemlzTWv0qDSErJbUPEz7ojcNDudofTgKQVqIJGaWLPnKooBGcfvIkmD1JD7z5NCdJXFX6yTM+cJbPN/ta0/zKZc8hVQGG4YdhTFgc2LSoN79VYQnK5/0zObCD3cmrgT9DydvUJfu7TCxyRlpxMNk2uajJZCuiRe5+xQCJ8InaAnY9XY4K9haPhUvCrcHPZnvh4rm38K8J/kIkeDkFRsdZFTtHmpUwlHEJMs5W/bicSM/eq89F53s6HBwDBhlqOKJK8FZlPUgcElvWTGLOmfxmbt07K7yw/9Dzg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev93</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev93</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-22T01:56:25+00:00",
     "type": "dev"
   },
@@ -755,7 +755,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev96/update.json",
     "sha256": "f1b71acceedff3887bd4a999ddeeae0c0ec38584a594442ca7279bba8c2ee1db",
     "signature": "XE4+aqUauSRKHKlvdEhyxmcsJts9PPHHGCdP8BHR9WRunSMCyzqHXLovCpckfobxVPW9ysLuZo+UbR4JTJ74/3+xCFYgVoRsF4EJZt9CMLoiPhhtrbgYIWLGnSDcgz5OnI1vOB+qh8vA9lQgL+iqcdPsMi7wxKW2JlHAdqMZkV87i1RHfv/yxxvJN4oT0rncLuEHtHA3yWSlxKeU0e7r7Hjr8juQ/ojnj6gmgHutsoLoa878SG2ShKbdMA1HMkGxo4q1SIuyYyiRCzKPwa1ip1p9hIhA+JSIzrC8Jp+xk7eRdQNKtJrtk+5DAdUzNLdgqJKpL5uiTu5RljplzHxvaA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev96</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev96</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-25T03:12:55+00:00",
     "type": "dev"
   },
@@ -765,7 +765,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev95/update.json",
     "sha256": "5035797ca79720fad792460e1899b0c678b98fc67b4bcd0e92ab0dc6305c2c47",
     "signature": "jnsh8ML3j5pTPj4Bh5Vu3kGNmV210sSFsoCfSpOtZzwURJJPxAsmt/7SfEPCrmMvyKr16xKE0ihtuEg9fme2rldnJe2/FC8mfriilvb9fvkGTO6keZLW9flQ0vYUozdFDWaFq8Rqayhl1PRNjs5fhe6Pp+keuBYFMfCXmZ+JLHscTNgM7EVBhCAS4t4eDvBlszoE4E8ODYnxHW8WBj2nHZHy4c1x8gn8ryJc+VO1XahYLzIrbalizKJwVFrD8fNJfDl6MLI2ZAqW2Yr6pVrr3A+wcgyK+cXVGMq4UpxzALxhK6WaqnwykxztMlD27+hZz0HBnPd8NgCViUs5EcbPiw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev95</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev95</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-22T13:36:02+00:00",
     "type": "dev"
   },
@@ -775,7 +775,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev94/update.json",
     "sha256": "8618785061d1b902efcfd2b81d8709e0e3810a67aab813281582db48425ff2cb",
     "signature": "eLMYaRNMEcMROVzjLKbkf66AvB73PN3O6Q5IsdFj5fj1z0J/+OI6UHTMnmMlbQcSTw5VokkBLE527f1UNgtd7dWLuvLeSqOfc1W3nf9XG2BdRLJTg2Klr0J36AhRoKqXoo1cypUJac+frV/eIkplKoYyEcII7RCKG2s2YALEUA/mXlOojaZqE5G3bzoXrlWG0qlYUkX7/7YI84vLKztdcw4R8HJIjy8nAPDqLXdz8OGVL7xr/1x0gsP7REs6LiF4xcnmeYrqLBGxjD+aqoqPbISVTp/eC4ARR8jKjBynjggi655HbGCBf15SsdMO8gPXHLQEn6M7l55SAyyiKv9wrw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev94</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev94</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-22T13:20:11+00:00",
     "type": "dev"
   },
@@ -785,7 +785,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev93/update.json",
     "sha256": "7c0ecb1cf3126a6e5975aa3354a48049f18b5a0f92e823b51aa22a9c9d5c1986",
     "signature": "WH2RyCq9A8POXJnSppPuf7YNPmFtvyMz5pP8usaJ9QrQaZj2AugNbj3x+Sk81B5a9bxOA/+mrpcxVrL12u5QleNuJ5RRr8tly6ylClIpFVlKp1GqDgaYo+npT89Mq7HUceculywvgaP/n0Nr6bzG846JzzXG0NtepEyob/09d1H3zKvsuwqcO02vHKhU2PddqbhtngwjGokr/p0VDxk7HSPnOe3qRILsNrYJATU2mPbweEAqY3H3nvbwbW/skl3PGGCbL1s+gakhzhZjD9V/uelYPZ1mw0cp6Ui9sDIlWAZzioa8Y8tyXb4yZQXeKWtgYwWJHOh+TvynGZMqEaPI0g==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev93</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev93</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-22T00:40:35+00:00",
     "type": "dev"
   },
@@ -795,7 +795,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev99/update.json",
     "sha256": "d441dfcbe34b440a4c64a57cf6f5c85bcad7b04e12d3232a41d3789cb509e7d0",
     "signature": "mmJCLK0rUC2L7bhsXNm1vawIvwr6nt+FZnmuXL7GYPVROEhYaqKRQfW0RNr0KfQvXiL4VN4LRj+msImKJ0ms4arwyIXLitjcoihugu2QHQZzpCwUZ3bsafIA4DN2ozhZRYRpD7m/WvyZq0MPcAsFK/bRSneMbaaWtWFdVfc4y6Vpf7UaqDetpE6Tz/SAL5jHHLpZPr8YhGf9y71qgpeLKFH7yvcWKsy2yL1ce73qWBaHeKz5hOLY1sN0AhI3VdEf9TjzYSZkWY7cVilo3xqv2x1wmEPsA1jkuGzeoCZOwUxefwuLrM3hKSWwtdoyGEehl1OUAPY49uUj1IFYW0DLuA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev99</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev99</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-30T22:02:23+00:00",
     "type": "dev"
   },
@@ -805,7 +805,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev98/update.json",
     "sha256": "fbec5664145bf0f5d6899bfe8b1e439179d6fe1455e02465eae2d19a88a8e2d8",
     "signature": "rciN6uwLZlGYOcJotYdg4DMgSu/sYrdp1pYocZfGL/eyDdp03D+XmaM4I2zDeRHH5hxGmfcmI9mymnx751FKMkZf1BLwVLOu6vAQ5DRtpGvDwHarRbaKMOwypQX/TgIgRi42l7I7tMfWsUjUdX8ZqmwJhXGTcVUgx36KltpELMKtXOmFYUpKuASoOfL4Yv3H+hY+JaXNCFyfkQSvWBEtq80wdqm/SVk7cxwXzeAHwpO95kZ4m+YwPZr60V3lE7Vu4q4sSQG2Olm4kv+9Rc9hMj0CpVOMr5ZDfUixbvasYxa13jZ5pF6tnMVtcCA/5/oi0GmpY72kzCVMSU3mBzIVnA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev98</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev98</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-30T12:57:34+00:00",
     "type": "dev"
   },
@@ -815,7 +815,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev97/update.json",
     "sha256": "9b687b4c77e8780b733fb32eaa893458d195fe9fb2f7d37a5e0567b5e62183a9",
     "signature": "Yqy2XAEbL2Jhm4ypborXSRlBsw32WeUSBnQ4WXegxvD2LbnueFWjfpYWoDUuexefEcJ9qTboQpmKtATd9ynLKzRTlZFO3SmXYLaIhtBXaeR/HOYVH2lAdy3T0sQsoJTqGsWnr+itKwVG/5fyUHjwxkscQGoPkpe+6oGsEnFSod6QONVHpFkODoI0D3Zh6nSwz9cKJR8r6maeauCXi44y57q1gDhV+1yhYuRK3fHjpgayJtjjH1bGCEDLKEDRzUFXQjpmfxRecg7VPbTpJP0Dh74LJCMPBpIuR2GxE+fkdAIRzeFzi2bc51xdyGXb5IXwMbsuGFVv413jZOIVq1fH3g==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev97</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev97</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-30T12:43:13+00:00",
     "type": "dev"
   },
@@ -825,7 +825,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev104/update.json",
     "sha256": "59a5101b899e03290c2cd50dac6f605831821bf65c6ed71035e9ddaba76f1db8",
     "signature": "OTm1UnT666Z6Oeef+1nW4a9ssR5ecXHY+pmLsU5ZUQ4++3DGKm8LMTpnVjHpOOC+NMXhelrXG6EbV7Yc2Do2/Kswl5VrQQK7AwAfB8/PxGXDaqpo1RJFos7DSesaVI1/CiHGtXktRqPQfAPWj+U0jaVN62NKOTBTXOsRZf6Ipo6kHArsRcjscLlWUi5m4DGb+86dxsElmejSIhakRaiOLQhsEqhtm3jJnSA8J0MNGESpqAq4p5nOA5WIP+HCQU68WH1jTCcHtIlls23fZ4nq3qoyI7Zi2U26NvJHB4PeSwygdwWYzNxuizwdm7GFkRasqSHWel016kQ4UCVh7424Gw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev104</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev104</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-31T13:32:37+00:00",
     "type": "dev"
   },
@@ -835,7 +835,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev102/update.json",
     "sha256": "229d769c67401a9b42f3493f3a34e83dd8d625e43ad69add4c70aa8ed049eeb4",
     "signature": "F/YAXz1Ls6o9iIoAjB3IUn0fXgGEXA3Bt+/wP18M/2YrBMV6UELM8bopdIbP+HpQXNSRL8Sn1FBnia/D0gVqvQB9wwOyIhnMHhvguy8syj4FP+D0JpMBCZ+aEuChnNdHL19xvgfDkOC/LLFi5gYojIXc7m30tGKcY0A0xlAfAJRB2117oaWjs6YBpLukeHwDhKwXjIRd2SaeC7s0JybF41icra529z7kiBAHi9KwUFJYt6AX2XwyTVDQqbVt5sfZSD3Qfhue+BumE19qPcAZL6sIrsXYxAMfO+ysT7tFagSyLCRd3xSogAWgJIgiTkWWe0nAwzCcjqY5L39I3bWWVQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev102</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev102</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-31T02:11:01+00:00",
     "type": "dev"
   },
@@ -845,7 +845,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev101/update.json",
     "sha256": "65b3195ab8e06af067727a1ce2986c1701daad1bb8c4aefd6f474ecdaa14ad59",
     "signature": "ppbtUFv4SYHnrybdYzN1CCxlYmZnuHRS5D1m0yJGHsFDfAy6JyR4z+KsGNX8N16Z8fLNAJ2INmN/gD+X3zNeb5aWeQwV3stFdszPaw5MXE+MzqTzBHsII/cyh0vLUnoVxtz50z9SvfzLGMFHeU+neTr6zECPEKQTH+ZZPvKqmEGsh8dWTqZ9CyRowKr2x8LSpmyT9Uazd9j3PB4kjVJNTdp3JSRsD8GUI3jqTfhad7Kr4+6SRzcLxA5VnvM+VwoNUQf83SF9owF9/FwfNhUSNWr+LPh8NIEqd2YFLnqvIEkvuSQONHUzNJvFO0Woyshs0vS3HGssFyCEIWdcBD5LuA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev101</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev101</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-31T02:00:39+00:00",
     "type": "dev"
   },
@@ -855,7 +855,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev100/update.json",
     "sha256": "c188c9a1a010f5103454195aca5b57553f23b2c856dfcc50c3f6565db29b1ff9",
     "signature": "eMYMsnRhz8Mz870+n8H7Xqr7nEysmBLvkhsFNHrLqZ8RG0w7qeZwMuYyorQ7deS2gzGJTGLeaUmvFLrUXDSRs5UwnryEJVTbDP+Kr6o3qP1iMALjmyzgbTn8qLex0tYefMYnrl0HgQbxHJeEcT5fBgXFAlJXsD92dMUEpflSTDNUVGnp2XAP8IuDJwgIim1RIn/Vkq2du023u/coZRlEc+brWVbHJNkzJZUPNILH3ua0fe7el7Bf6ZxlwxRejMZvoiu7v4IgNRGfRqFQbP97V6Hj0cbO+mFWNNPMycHTQTMZsIe8nGr8lHn83HpK13LxESXrQbIOezP6j2juWtgBzg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev100</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev100</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-31T01:18:47+00:00",
     "type": "dev"
   },
@@ -865,7 +865,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.11-dev103/update.json",
     "sha256": "6feba145e8d16394070437e46a614ccd2cb2c1f3054b8ced574a071e81c8ba73",
     "signature": "FFbJJiAPPkeRl7wlnTj7ucsHy8jwbo6BDhi3iH+fEevnfZk75T6HiHx81tLAfNPiAjIFBSznyH9h+j3BJ7hV2RR68A0TgnnaKzPkt01iKZ8dOESStfgGBTGzXecJHnO1HCor8WEZJx92h1odmjE5zQcxqnhjrHkJwQUGR9mBTMPK9GASrXFiOVjEa1gRLeSg3yubXJYjfO4kIPvH6bjSZYXRJjOQshw7K8SNzxmg3AJ9G0rJWCxv/ngI5ICgNNtdaZNaGXnKnDKQ9b7ABDrGAuYRiH6HDWcr9Mjcba53e0qHpF8Nv5FNMUnEJDS9wBC9MnhjXImfBV8ukDHmq5zKgA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.11-dev103</code><br>\n<strong>Sys11</strong>: <code>1.4.0-dev103</code></p>\n",
+    "notes": "",
     "published_at": "2025-07-31T02:41:58+00:00",
     "type": "dev"
   },
@@ -875,7 +875,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev108/update.json",
     "sha256": "c44c18f7fa202331779af22720449bf073a317c731bcb1f1323b5a6910589a81",
     "signature": "fklOqfsdkutAFZsQZjl/8+crPBK+oW1XeOdPqo2BeAAIQrryv/pCm86bUU95kXQyQbr4HZEIRqq4y6wOo/dpEGMlQvZXpcrGrUjEHM9aUkgiqTi9OS3BUQ5neSQL3WQWf9UehKw1p4mO2Cw6V7T1k2j5XicwRstAYsFbkW38NFzTvFAL+VPRMXoze9lgHPfJfYBM6DUkc3HVIifWz8GhbkhUXf7e6ouui3EG34Ix7Ou0FNlEeWcyT0mORE7LRZQZh9JuFsbtU5FZ1OCaFO15clKgQgSw8UloNRa5TI0QhYae6AYcStsWeram5gFhZTXg0ptGv0LjRtvNi6AzY7BNIg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev108</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev108</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-08T23:05:46+00:00",
     "type": "dev"
   },
@@ -885,7 +885,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev107/update.json",
     "sha256": "66b5608341fa9507050fc68c92c75086071fee75400ef008349a48210fd2a2c1",
     "signature": "g2iduxkpvDaF4wp/ZQnD46DB/ZXzR5KgIs8lLke2GZX48FPNVYrV1ILAAgAA59FnDzY3HaqS6mrF5tnN+9drRSvKnIs3XmrSLFF89q+U1PmaziOoZodbXhuDSgGPBreJ9Jsi66LLGAurkqE6/EOkpeBMFv1K83HiB1YQlTcj+29aK5bS/khkRMyll8gV35JdRuT+1ymw1cFDQWJ1T49gC8tCyas69KatRo+rdstqueYrGEA6q8dYfL46KbfSv4b+pj5AQ+k1vrvzK0LaC846CAt61z3qkx2q4rfjbgJNqy2lT+9f1gqg7qUU6pa/zyhjgChp79DfkHIQKErZdsW5/Q==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev107</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev107</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-08T19:04:21+00:00",
     "type": "dev"
   },
@@ -895,7 +895,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev106/update.json",
     "sha256": "b755eca36e511b253b9b97adca7a832c048144cc8c44be4954c60ef7079a43e0",
     "signature": "sy4Y8RvyioCTNUG1LsRwSnn9DEbv39HcuZTQO+unAcY1mrZ4MljNhg4nFto3vGKduw+z3+QckD6Wq8bGDCQ55trfX/uH4/sDy5Aw4Nd7roj/2tAzlyGfD3Qa6Z3lNHwMCAwSDtC0vz7iw6dN52GPHxRMydDcVOSblMYfr/XYW/drjllxykq+lvG7ngdXmqSTI66b2rIIK6k087TD8IlK7gtmaQIBuCkUn+uOU3A7IOZtmrxVXccHtEqijzoj41UcvOy0xNPqzAjOfsHirQ65s6OUmC9nr6gnUL46jf710j26fCyhOhqAjh1kPkKjB9ABEEkeXVacq92Mk8ml2LYCMA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev106</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev106</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-08T15:31:28+00:00",
     "type": "dev"
   },
@@ -905,7 +905,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev105/update.json",
     "sha256": "9e1384f9357fd17027531ab2ef5af9d386e5a95642242a8899cdc13b2b0ba623",
     "signature": "BP6mEcz/W7+Dqk1Q7LCcIp5NFcj76h6nSKhIg2BbCtQUjgej1ck1gD3o3hDsE394I9KqSVSnKjK4xEVj2mO0A6Vkgu0ZIVsKKRdtKDo4vlMb3qtPVIAkCXTIhPP99fIGr2Wln7rakdLOEl97XHIqCpXqUf00OI+qenQnQyWnrNTiNHbqyhE13jW5HkOGZwqy169mHWD4tZiSeEDIe+9qmiaQxu+1NTzjD2Gyzk7m/v1R5p70PbI4j/zmmSb+Nceq0yifx+rotPNnjGQ+by5o+eQ6Gv6VvyxxW7noY9vFttLVJLwAxecnYHPmkPH5wZj6yNSLAuOlOcnv+sgG7bN4sw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev105</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev105</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-05T16:34:55+00:00",
     "type": "dev"
   },
@@ -915,7 +915,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev113/update.json",
     "sha256": "012b21e7ba19c3b7dad54ca4dbedb6c2035fa38f5515fe9adb69b48c96922c75",
     "signature": "qGdJiNAahL0nPFge9jb0kR3XvFdw1+q+LZNDbgcWBoqEmPn+rbct080bwwGmijm6eU7eWdvFTXmEocmQtXOLbpjlljZz5H40YPeeJfQeEfBeD8CiVWQBrVK4Y1ZaAOok2zNV6WHMhpi4XmO2BwkJdOsJg6131knLMfeF5rmR6rHNV5puNX1jz68ALbXG7tLo1ZOmlB4Hc9my3TSbO8z+LIOpGabsslA+3Ec//SL++UhhrM5rFJsel+hyMPhJa19QVuOCZNe43i0cUN/Fxx81+acy+lVIcullf/UeD4uFVUPXjAktwlcXn56by2r0/jto4KjABXvA8azuIOg560JbRw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev113</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev113</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-10T22:29:51+00:00",
     "type": "dev"
   },
@@ -925,7 +925,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev112/update.json",
     "sha256": "bf534bbdd471254c37581d17b7cd81a4f6e7515c96d63342c42522e968a5446d",
     "signature": "OFFUifA+lvBRFY/suO6wpGdka4t003/B8lxvAMP+1+KKLh96FGxFrcfPry2bpNOb/YGRE3cfiS+sAxl9RZSnpJ5HqlHyeOYdpC+kr6/MA6WcYsHc5nxYzvTPf4VzYP/ntIX82C04AaR6BnDwjFEATF9FKaU+JEfkTuKUBTJr0PWifh6uLa+Y6I/TQvgjQlXmOccYSa1XuhndvOV47WxzFdj+mNaZSPOJ1qqFgFAco4RhQ0sioQzAP632Rsiov4jhjOJqmYVNWij1q2dvuWhQaHspnJ7toCMxQowMZpxuXYdbI5lnNDyu8Y3AHVfmCatptEhqkxfqXrVIiuy5cG097A==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev112</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev112</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-10T21:51:02+00:00",
     "type": "dev"
   },
@@ -935,7 +935,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev111/update.json",
     "sha256": "2c2c848f9ba2cc0bb7824cd9c29fc6b726fd6d2e773447273ec0358d43064fa2",
     "signature": "rA0RObGGeAPnOjGqxsUd1IFPBden7FLY54AVxDqXbdpEMCQZGf65Qd1q2aBNc1pIgwGr/u2gI//RD+yd302Y5QZBbzYUchd99Rcy752P4AAgWH6OdkauQNM9znZIzmx85rhFrE7ryLLBZo6LYUM7WEyiRm4vZUFCCd72HC7Nbkx+BS7yVKlpemzV5hdSzxBDEteBY8IMwYudFtTwxaouLaddgdun/M+aPWVEtZQHfPj8H+hADCA41dDxCCYA5P1gUxgrCZBd0yt2GcQMkQAemFe38LUgpPk2GF3jcrmzRtBW7ZeGVdcrwsZlBxlJwMqW0esGq01trtpjDNUizr4KhA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev111</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev111</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-10T21:46:18+00:00",
     "type": "dev"
   },
@@ -945,7 +945,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev110/update.json",
     "sha256": "50f904f2c118cc9889f04fd8d8a9341a0a471f88017dca82a0067ff192698d1b",
     "signature": "xVBEDY8Zo9DXuZW/ZaDr3UMC1bdqK6JBSGmIu9lyTOFQnJ6w7YkSsf6weLVBir+E//cY/Uz7aLHHU+qHmgqAe86Mm9plEYeukXTyxKWmLVek9RIuDF87WdDcQdIMqI0xruEkwEEngQGE0i/+9srcAtfjS4SXaS6NvPIuogdRz+Us99YF8vNEkGoFezaC58laFqxBCE4LUZPiHQsOAqggjE2u+o1P5iXnjxZzEUj4JRG6EugT/6nINwl0kgA0yy/j6RRXrGo4lM+1nffmSYAxsxnhl5QYsGvhivNJNdjrQJB4C/ltg9iIoGRnsbt2g4l3juBC87XebsV5rEE07Onytw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev110</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev110</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-10T03:52:44+00:00",
     "type": "dev"
   },
@@ -955,7 +955,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev109/update.json",
     "sha256": "2b318cf51abb22911c3ad59224af18af95167bbb186f03113d05cf867d0bf141",
     "signature": "kq9IROU+toARFzeC8vTzOEyIFbDckzqActyCdIWUGkZ/U/DMdpg0gSyX30qHnYr2bM3N+meuQBxztq+wEaWdEFtqwo3OaOyooI8WNmO2cJqfzxcZBYYnAZg+GsydAMLcuDhz8XpD/gA2jbpxtQWw+pXza9s7kZgzR3Mz0OgzfKRIMkXBI3eYtrqEP+NS2kK5bIghnTrtO85kM+6pV9Flcv+wi+Clp9F34/Qxrcu3wdX6tldC7s+25n9dxv8ZR3gkCIM2Vq2c6/Wpjzu28qL8+X68tamsrIXWC4f16OydLPxRT7f11VwDaROubHI+tiw4XOc1LfuTju8WPYFI3xsLnA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev109</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev109</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-09T20:48:53+00:00",
     "type": "dev"
   },
@@ -965,7 +965,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev115/update.json",
     "sha256": "3eb98c30c67bf29d11540481e4b46a11612b23d75522ebf6ab48611a2aef85f4",
     "signature": "Bq3sndKIzQ3LfrtYsHU2bFMuE4ecgItP3R+EVdKUqNaV/ygS5qnP4+rUIWp/4N075YT3oo0+JjM2BogX+Lcv2FKjYFluFjUY74geNW8rvxiJR4IPY2A8/EBNft9RjaBrarTr2l81x17F5tD8+ng65vF7EWhCzHn5Cv1VQc15/eTg4kAk+kzcOmEFcwJE7e4SgmCOTZbvtjKbaAKH4Qdtrb4tOPKImp2f/fr+QRvp/binLJqd6x2agK91wfpPijJLHj6djCiasqmqHW9ZE1ZdgwhG3sDn+7bJdHpvF+YhjFP5GCHXRcJm9W6lfpcVEuA0PsEuPKNLwBieWJcMuKK3Uw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev115</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev115</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-19T00:06:43+00:00",
     "type": "dev"
   },
@@ -975,7 +975,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev114/update.json",
     "sha256": "295bdd2335705fad2d6071404c2464038a300591e3be8c68a88346054ac9b3f7",
     "signature": "Jkr7MmSxZk6SxftYCFGVnjCEdkW7scU/vYd3imZ0dZ/IHGo1OhPcUn/Hsv7b9eoIJCcL/NtHZlfTiK/GVwbriftyUCkCDbM3rYb9xkrHiCbIpaE3GyG83TdY/cGcmsU5713bkOjHVIQsSvbpgrrcRgzVCNxAzYkEJ/RFdHgQL6beaUIlOCdFFVEFK+91WCaUDi+9B0aFth08TbyIgNl2bHdVqWFLEloxLWMt2/YObhc8wSKJvgY86qVzj72T/riC9d7UedCY7L+qdRC73W2Z/LHc1SGDjvMmroolg+6qJt1naou9PBmmOGsZFVVh9sWlWJSqDG9XBC510dkwyffPWQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev114</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev114</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-15T01:52:05+00:00",
     "type": "dev"
   },
@@ -985,7 +985,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev116/update.json",
     "sha256": "b9a06355c3d84cea0c75a7991bb11cac4565008d6ddebbc16e4fa5576fa9edac",
     "signature": "T3G1cXPdDkZhpzQPTStZz5fTcUcU1s5GkCgmWYUwWskfuPF/SIXcrUOsEfKnO+yAHErAjllPyII3I9ENrRmzJa1RDnnN0QoDjjZb55hpGWmrSKLBgHFZYFRT64IrE0MbT8MXkFN+heO2lv455zWRva78pCjgRD14PzggUF0poaNdOthdSRQSrPVCQeL1WdREr27Npy6NshPzExVrxCoCxtSvVFC/rfiD0TDvKroIu8CAic98kpt//SjLvaG1qYuhtLu3PXn98b6SFC6vdFwkCYZyJb/EQkPGZ+KM1mV9x6MRZiYVo09nruxxxZXN4TROZnDPA8jl6T+MsAXD+3IfhQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev116</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev116</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-19T01:35:50+00:00",
     "type": "dev"
   },
@@ -995,7 +995,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev122/update.json",
     "sha256": "20b537d6a91cfe3d714dd9183514a4ecb867d044296a62b278f9308e70504b0c",
     "signature": "DkbE7iLWP/ejAD0X9/uEOZUaLabTZJBIvz9DA9juVDmXsGBBrnGooe0k5ztK3o5UyDA2QLeWSutoEhPAyh5S/+NIirQ3r/HhzupRmsaBH+s4gT6Yc5FH99pMXP89vcqSjTNhcMYQFQUUXd3VNwtdNYs3HLm+pO84QlilkRWg2cMhWx7OK1xUbkLBVSQCt9WR9DVbwEBdPvGOteUCRmoRoqAfdzeXgmVz/gEnTYx4RDZq7rOE94rGWoNNmPc2AEIMgkmG7tgz5rLQq/L4seocqMuFIXX1rVhrui8307nlTAPc/tQAmWzw+oRMLwlltnQstYCl6R4ly2GJqOw2Htp7UA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev122</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev122</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-19T03:11:10+00:00",
     "type": "dev"
   },
@@ -1005,7 +1005,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev119/update.json",
     "sha256": "93a41ab1865e9fa7d1e0d4ea6d73621b5da404e534b8e1018b1e59f7919d0ae3",
     "signature": "DVeO2B5d8yh+TsBBN3FRV423HL4DvW5CU3RtT8MKKzgPBCy3RnoANZRWssn08KGMUPJRuCIC/zqPrtWtfjKy+ckDofE8bxQs71Sf9hovGBuVbX+nZaiOFvr7qxS21VKXMbOFgpBnU2gAI8i9/1Wf85v+WPPEPhEYi6+sy7nMP9zLG8ApBMelAudXykqiRCX443yR2hrozoLdbgXAJ75VeKCj5ZRDDB7CuGKpbRvAAAVqzewMQeGdAW03SREXJWHY/202yFy5er/TI82cx8KiXqfSfFG1bZB2uEo2WGdp4EynxOsyT7bgGGtXVo6zMUL7QkWWjchQtsb8KcCQR6ivbA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev119</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev119</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-19T02:45:14+00:00",
     "type": "dev"
   },
@@ -1015,7 +1015,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev118/update.json",
     "sha256": "6e533af19365cbbf47a5e3fb1223e551328bbdb49027908b6c546d76f78d4df6",
     "signature": "JpUMoFIGGTYohaN5bfm+hapyLIv9cJ1465HvXQ0jUNcfdB+QPMHK1SL3uj66VXDlAT2lOvEQa5SdibMuoV7xt16fbIjpdbVz1t/XNLygaie8ohKKKaws7BcnULw81dr5849rd7R+fR4SEphBKJVg+bT6z4+2fNW/ZkVGMSBOznf1hr+HidwE/3gJsAHe0+zXeWr7vFeEG6BQdWEiDWQgAsyPRx2Zn6BwRFOhRPOs9BAdp1jdz8EoGr82wtLkWqkB10R2jgHU/JKKu8hbjKXT0Ft9aZnh5c8CvjnMyj9V6J1NR7lfwN0oraB4BPFCRp03mnakG8dYl0J1i8txdLE2fw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev118</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev118</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-19T02:08:23+00:00",
     "type": "dev"
   },
@@ -1025,7 +1025,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev117/update.json",
     "sha256": "8be460a2dccc460e1452ad9540cf947c73b639a49a71768f667b1d524fa752c5",
     "signature": "kwdUgQeV2DMSRHPzApEGvTqHjW4uu62kiEvTIf6Imn0vTIs218/gmLtN1/awiK2KFmUFik4+8EH+o5UM2qXKIhDWQy2D9Cwqz5QpRTFLJ5cQO0n3tQJFLOQbPPII20/SoaMyLXF5pXAiT/3iTbqo4BLpUOjy+JHArLN9/VUi9UXm1WHe2J7Gsuq8WnC3D7ViQLPI1xCaA8DrdHoIIWMng13z9nvDruIpm5idCe5EdPrwhiDvkXRdPgY9pDJ40VJS55ZzI81Vt6/dCo4v+HC2x3JgsDk1OPxTjhWoPS6hivxpy5VsZ8MADs2fpm2hyur9svmVhPcqSAflrQLfuSnTBw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev117</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev117</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-19T02:08:19+00:00",
     "type": "dev"
   },
@@ -1035,7 +1035,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev124/update.json",
     "sha256": "c104c51dfaa9f7a4e13732f93c49e9008703b859f985772019f4ce37f0895561",
     "signature": "woPqXlm7n+g7zBzUrNrpJrEwnG4Kw+nOX9MuKvs2E+DFxvJqOfC5e2LQc/PuB8vXvk9hXdzhvCWzAaPsPbTWGlCcJVsowWKOGkA+Ks8cuokUrBDXST8SQtKw24n9PZFNiAymJMmnhPoV07usmxk2ff5FHudpKYnSqvHnhq47ShJEl3m9xuVLcYjgb6wBUdtjCSTrznA7fqdy+Wtb8YEyxKkODj1I9PkEl0kAa0m/bVs/2ffaWypkfxp00tht1MD4dwBjbuXp5/pdpMtDCeyRHQ0Q/374d2HrEYXwywHrpL0HB2SVC+aUuDPb2z9V+MqONbg1CvjPyQYtXLLCoODsYg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev124</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev124</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-23T23:29:52+00:00",
     "type": "dev"
   },
@@ -1045,7 +1045,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.3.12-dev123/update.json",
     "sha256": "08bf2338495b24b65da4765dcb3d29ca6c511abe18685291fe562b0da2b00fe8",
     "signature": "Cvj1Fq7Bcp2IYzzd3QbMCjkeWl8btiuTnZ9FDb7l6Da9IVoDSC7/pfwr7KqvpetWXc2sV6qzAO3jnBmuicw2pUh+MTLuU60LRm/ZM2MkESp4XmRyof63YeXHbuJiR+YHZ23rtAf00hxl/Qi6epLIWcXq2rZWZtI+uMMb54Agj6Y94eOP11CY5JID2xO/lWN03SNJgbz3n56xB7YOLnXDenm8vPY4WUtqSlwdtK7EReOt6qQ1tRugOj8E2BM5Pwsluf4Z1RmUoe/VvyNiZUfC9C1WJAarUooRBMazfci9o02mbRpVUpjRc12dGwPQ+Q1QoIDr9bYTGbkCAVgSvMQNvA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.3.12-dev123</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev123</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-23T20:15:41+00:00",
     "type": "dev"
   },
@@ -1055,7 +1055,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev125/update.json",
     "sha256": "2d8016b549d1e0aa51dd4a4d79204ca0ae5a495bb2a8068f7fd86c44c4b01e05",
     "signature": "ApDqP88xhprP9MfzV0panqsEFFdPcgfBOL5k4PbEjkP58al24tQ5p7jgWNYF2nl5bexlsp9qFJ1m1vD6ti8YvOWj40hqtKZmW/lX/E1Ewa3Hp4oycIQpHj+87WyHX68Zu6v90kq5kZtG+MfEWS8patApw6n+T9h0Z3JtnwH+b1OuUhOMITAzDI6wsRFk/pU/PmeRtKl1VADg9kDA4Xp5xcRqwmK/JYONRCdm/+QH5iLdS9pw/HmdVWlwF1CyzgOp+099GFJS1rQ1HqAt8RQ/Zl1c0PC2FxzYOJjG20RbX4yPLtvX8Cvjq4W+mobKQJkPRePv9NIRfVeJLhqVpf/x0w==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev125</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev125</code></p>\n",
+    "notes": "",
     "published_at": "2025-08-31T00:04:21+00:00",
     "type": "dev"
   },
@@ -1065,7 +1065,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev131/update.json",
     "sha256": "7eadad8b0c0c6316b5f4dc040d5c96e6fb4debcfc2443080b8da797b5d1cad2d",
     "signature": "DBqL9pkQAAw4+VV2nneVIUA2KXa01RpKWVM7clVUSmNz20KUlksVw3kjvldmxzZ6jXnB3xjfHowdwCn9IQifeuvdOJo73+lVyKvyfaDA09gL/ZAaF2ycSo6BqIJa4/Ua8CSk1ab2BFKVMrBOLXZysfJ+M0P+EhEzv2+iZtNSQ3fazTex24Jy9OWAqtoqG1Z7Io+KYrWNoJjEOvvAYnsOaR4VdJmdPi9Kd9rQNqzv58zuMNRi/1adXsV++NqXsPIhw+XyJH/55/PSf+WsT9cuVBM1W22o9BRqTZV9TgCyDOjEtWd3jv0EfDkiPSNw3fMxQpXBkVr6Wk7qN4PKZWI1fQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev131</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev131</code></p>\n",
+    "notes": "",
     "published_at": "2025-09-27T21:34:06+00:00",
     "type": "dev"
   },
@@ -1075,7 +1075,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev130/update.json",
     "sha256": "c5f6def1bdce1cea07fb3c254c10443c15dfa81817a354d3acfb3586c11fd6cf",
     "signature": "nbMCoTRJ2y19pg+Q/nq/YvRNy+Jq2wMBRHYfHkdksTVR+aNvVHrABHIAFFc2xAGjNTnxvOS6sh1FMLz3T7RxVugutuwb0M2TBC4cVecCMrxtYTBltj0o3Q2vVAzluShsZPawKmD45s8WGgru0hJQAir/qSErVcpJKIR7J3LiSj5nSXP1hXKkGSJblv+Unpx6e/CNj6Vi6WvO3H53yhLwh9qRShh2md51wCH9OihVVDqqL6K0LwWMFumVB03RYkeC07QJ4sovqFr25otfG9IeJdj58X9n2WQyu+6SFob1AG5KBVKcLv400CO2hA2W8qmp6+C6ceTi1rC+YIJ8F2xzmQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev130</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev130</code></p>\n",
+    "notes": "",
     "published_at": "2025-09-27T20:41:21+00:00",
     "type": "dev"
   },
@@ -1085,7 +1085,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev129/update.json",
     "sha256": "401366e2de067a029d808f6826528e67f803f81dc366e6af27da311f75596e4c",
     "signature": "HFcd9DdbKQOcWlKEq6EBk8krQBIxiFr5Q0iAKTplMINexmYCmUsuFi6w+81F5BK0zrzRt1NNtOYMENt2+C9SH0YQjiH9j9/Rbcjd83NXxwCaNiw4Fu77q1JolmabeqavNMDSy95lrXPiTczn5bH8fxVyZ7uTQL63tow0XqB7v5XMuwmKu8ROrnVoFxgzPwj0RjZhKD/dxGnJwR9iasslXX88AQs3ez+4KFWlK2URl21x9yykSdHNOmDMKy0d2CXNebfdgoXvigKLe/gEraEyRYpcktAjgmZUayhBXm+GiXdR2vYHR5s+9evquMRkirrR1Ca/UYHYyyjURZYVrPe53Q==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev129</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev129</code></p>\n",
+    "notes": "",
     "published_at": "2025-09-16T16:14:15+00:00",
     "type": "dev"
   },
@@ -1095,7 +1095,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev128/update.json",
     "sha256": "ccc1356466a33ab06d74c6fa5ecc685e5f4ac240463f5cf3a5c41303306feafc",
     "signature": "ixMZuuSx/teC76i+4O+YJzDuOYmDLliQ4eBmplVNsBZhYpsfx0F1l7stF8W5RW1f5X8yVhOGanmy+XejXEgQ4xnn9KLbOxVG3R5iPJJmJxVF7LMPgtVfPgo+ioETME+uoSNK470QZexc8wOyg76fhKhJFGsDvK+BwSES+YMlv8ff5Q8yHUvotXJyEOUmQTJeovWUWKdWveg8OFA5sOsQOPNx3DY6l0LWu9T2jmu5aZvrHkVtD2HPfP3aALfYX7okydfIGgwgS5W13kBU1zwEzI8OHvEp1h8xh4/LA0EPWaWCNJmWdKZty+N/qCPkg+snuotmSwZ2CoUQ0wnZW14d7w==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev128</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev128</code></p>\n",
+    "notes": "",
     "published_at": "2025-09-08T01:10:32+00:00",
     "type": "dev"
   },
@@ -1105,7 +1105,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev127/update.json",
     "sha256": "5f98b641971499d2833f9ad17e93686ef7610cde1fa368958a476e2baecda457",
     "signature": "JCxe7ZBP4UzwxUwzKIYiB0row/HSH1/4s5x1hjI8HyiVaUmXLeRrlphSNx7EmhhYwJWGPB4nEIKI4eM3evnjiayK6/7J6d5ybl6Mn7E1FoyRlYNd/8KCOwQZgagSxJi2+FlmhLQUxy9kXNt9MQgOG7lafPJftj7+zeulp5TboZx/9yWr5WPKvfWW/VXYig0vrcxHZhjBEJCBF/+lNQyTFzim+7LRF/i+qUcFDa0uMP8AZc/X9ReUpzM0LdN+F1aJ8UxrNdCLNNw9fyrNVT6QNZSrFmAWOFlLIZSAnkcShb9zOO5/7R7ZkpAXlSgL/VzBro1a5OOCANkZ2zITPMIH/g==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev127</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev127</code></p>\n",
+    "notes": "",
     "published_at": "2025-09-07T22:01:39+00:00",
     "type": "dev"
   },
@@ -1115,7 +1115,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev126/update.json",
     "sha256": "136891bf0cac320f33222390f4e2f3e1786ebe23ae2953498910aef7e68b0784",
     "signature": "BxBjvZkir+K76P5VeA2kuhe69ajpkPT0n5Fbgp4I/vWKoKNEGIdWclUa7sEHOHwc/4ldtkHCEnnHFtUJWJHsXRVeBydEs7Y/XB0pjkee92hsBDEGQ66x9B0XMJA7eOQ3jgYZGgEnLU6m3Qh9tm4qYdKv4LtHuy8WIH+Av+hGdNuMzu/bAfBbXrROIO8I0wl9i2POSw6rUvK/HoXC62B7JWmaczNjcfaQUSHBUIFwJNUSoXbyPcQhdSKGZ70Du2hvMw/eLuGvSNBtumiIv8+M7zGk8NSOup/EiwnGRhn9xrez+9qln9/rVxnaPhCF9td16hrTBRRGNb+ID6nrjvWETA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev126</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev126</code></p>\n",
+    "notes": "",
     "published_at": "2025-09-07T18:10:39+00:00",
     "type": "dev"
   },
@@ -1125,7 +1125,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev137/update.json",
     "sha256": "fcd97a246046be4dcc8bc9903bc720a3eb0f4399cb4cc5e995cf9dd033dacb12",
     "signature": "MQg9GaCrgZFOsazG2m33RDorjgbCQbNKmXhu2UrbqbSMZfwmDCunMLgW8GzkNwQgxvq/51ZVLQUS5u587dDB0P0b6+XjDZoppCR2VyNJ9pbCfl+vyjhPQEUeBB+yY2DMQTylKQocxgvWiOERkxZy+CYGR3mJGUCHxSsPCaVDaXWqTdW0symQKfUo51nhmkdcfD5Vi5F39D8S2zflGIRBu0VV0EUdE65Z9gwaLnXGKcKV31Q3zTEiLkTAibPtM6W31QumV4gSDKu6Lw86E9rjKxuYfMJGyQYmCMIZmVjYK+ZnbucDdzwWVozt2zDIVbLE/iifXY7FLqWoAPxo3ZXNig==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev137</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev137</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-12T14:29:50+00:00",
     "type": "dev"
   },
@@ -1135,7 +1135,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev136/update.json",
     "sha256": "13b434b86624707d646c2d832b18a2b413f68c5a34f1ba384c903cb2d4dbdcf2",
     "signature": "FcxLefbnwljNG20ltnVzPTe3djnvb5qsYP46zQLKGToK32a6k/dkuAompg4+xkQyyCCH3R4FRLuUu3fECbNzEfirCkMFFr5tPyyDd4hHF9j95LUfoKb96rvZ7+4pNfdHNFhRvnMwH/D49aQcY0fCHD8bm0p2wIpY5HiTJ6ttEhosPmbQ8i+Ke9GkTiyZ1Ba/bEvglfycwsAoi8BmizQO8i2A0e45MQyYfTEbN7EyOBvAg+M2IjYuoc8OeelkWRzHf0LWM37JkNQDKCRYgkHStKkc2UQyj0jwKxUhyaSgyzI2T8O7yty4jsrqn1Jyaw7RpEtBxJ66KUBuq1CvPLD3nA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev136</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev136</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-12T03:40:47+00:00",
     "type": "dev"
   },
@@ -1145,7 +1145,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev135/update.json",
     "sha256": "c57fd185911a3d550036c0c4593dcb6ecb09d2e58510caa0c018da146f8589b5",
     "signature": "xoUyzFByXU+TE2+UrXyu+HG9GoHj96rn2E64hqQO6ceFq1orh3G18u6p5GXev6Bx/puI1cbNG0az32EuoipyXkQdcbNFggHl+74nM5UKiA5VUUW6oPNKtn4WAER2z8U6ufvbYyCaK8LHFILh5dLWayucgjdb3Seda13PziQEwEjZ0BtEgkpfu8xZBVMi4tzFI8CancYepf12RE1XmGeSqXdrpCRMtcJbJhI0T99KWs8+i+nez/gXHEobHgbbfm+OGR8W5aExGWxi5HuEKL1Oc7qQs+a6KuHx34JSHMJ+r9qX0PFJw5Uqsuwl0UFKFyP0Y0Rb8S5uF8G2/DXTPu0bFA==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev135</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev135</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-10T01:57:03+00:00",
     "type": "dev"
   },
@@ -1155,7 +1155,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev134/update.json",
     "sha256": "05fa11fb03ccdd9537501978c31c71e0f1ac9129e041f0c402fc9a6b88be59be",
     "signature": "j771ZSU5VcFG1GFZUiDxZQNc5nG4kR/j+swJ/Bs45oA1KlxBnP7HFUfgqonXYMlW4LLTG2yhrLHmaQVCrcnBBcvLGBx4zPwM6ecNAdQdAIZHaJfRVNRxDzpMAPP/v/4qyxUjZ2Ev2WMzxuErU49iB/VDKTiI1EbVruJpuKUkFgm/WK2h9NXo/9oyqKfhDvWfCI9i5X5+I1XyNgw1jqt2YAKxmZc159xrE4RlBNEyAeVRLTsXe5ycNd5yKnxrkKiwRuTJMsmiDEndmHSQK1kdBBQ4WemecNaA0jcj3dd5yaq4BADVVE1H+0JvKbxSYLxaVOpQzspowP43QGAvD6Bh/w==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev134</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev134</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-03T02:22:12+00:00",
     "type": "dev"
   },
@@ -1165,7 +1165,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev133/update.json",
     "sha256": "d252ba60fd18189f4537564a62337baa7e1274c5b5162b390313c3f83bf0eb29",
     "signature": "w3jsZa+EqdhNWHKId2WwRNp3HfluAOhFJ9A3xZafxRNx6Zwg7QKW0cCS/g3H78Iz0NeUTxqLNblpkRnpiadyOoDjyN8Oj6HzSRO1iVFs8Zx/0TJyNbfRI74iiyvxGLDJ2ajG2SmY1PK6otWrxl4IJdxQnrjG9W+y1m6kHm05t/VF61IsDEtq/D6A1zXcKZZg0sjwJSL8bk0j/sNKYSaPZZWG5Kn27P0z9ZMZAUQL9foqn1hkQdilbHTyBFCzl/ylD9yubbwB1Agj5t0hfPr2x006Jiy3ytym4OoDRSUj+PpqzhTCwmwhAEYtWoF6S5DP4WC1APTFjtEZUbq63nI3TQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev133</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev133</code></p>\n",
+    "notes": "",
     "published_at": "2025-09-28T23:10:17+00:00",
     "type": "dev"
   },
@@ -1175,7 +1175,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev132/update.json",
     "sha256": "793c641345960e8f143b42a37cd66682e5387d1b2263e392ad82ab9152ebaaf4",
     "signature": "bBym7DTpVSN5K0PUdTe7x/z7qURuotAzUqO2c6UB1aDikvohcRb5Acqk6lBxiocD1qjmCl/Hlj1k9SnatSP15Ow5+8XebLeH0FtbPOrlqQgKgHBlkosScnc7+TcrUeowiUsycAlkpd6+FDvxwY7P6MdDLrct5J0k+ze4ObAueSWRBe6CMXhRLY/QFuknPWcJLzqxeVWsAm5ENtSOPTcWDbpOOh/qxm3AXOhxMVcHoWq88o+rh3aidvhz/yTMDjm/v3HKkcJhXsGbG2DtD5SSFRDoYHMO5is9z/oHC2FCuVUZasavSulBMb0+u85k7IatLHemA3ZcOIu9B/3YcJ3X9w==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev132</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev132</code></p>\n",
+    "notes": "",
     "published_at": "2025-09-28T00:42:01+00:00",
     "type": "dev"
   },
@@ -1185,7 +1185,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.4.1-dev138/update.json",
     "sha256": "2304187b4b7a429e49099b6d037dc8b5fded87d7c6a7c4f4374f575a240563cf",
     "signature": "HPLnDiJdWlI5+wpQ/wWFIsGvxG9+C/SvA/GqkoQP9bqE8HkUOG2b8m2TKKUnoz6sZhKeVrvpdRk/taIOKHb66pj72iTt91PkJjgagoFN+qdpXiiSDFNUtZkGMMxvzajNTf6f/VPFM8N0bRtD6NEeTEYVu1iegPPciGtldSfw8ofBCtOE0WkMXbAVxxoMP3JgPJQnm5OXzJVePkuPbSQe4qsvktuCZMzYZB1YYHEVHKxRm1zsQn+2LiEMzy5FKvTfqZujT2E9sv37Tzod2O9KR7vOYQ8xEjDhvPirwMJOM9ddb4YFKdW4T4cslAJ3urdWbHd0hmfohlR6GPROHtKFIg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.4.1-dev138</code><br>\n<strong>Sys11</strong>: <code>1.4.1-dev138</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-13T01:44:51+00:00",
     "type": "dev"
   },
@@ -1195,7 +1195,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.0-dev140/update.json",
     "sha256": "08c654c69a5d585c369cae0a0dc8f2e3cd2befe3df53ca03164707ba519b10a2",
     "signature": "xpThniHWQX1jr/wCajYkhgROJwqj9aYXnQCEMwCIwyyGyWz8Go8YmjPwzaVYhFF2BhmS9pbV8CNGi/LZfzBW2Bi7NIOnp2gOgCdepD9cE4WV7TJrakkYOoEDtVBmqGeRUGyfHSDU8C9nkG5lxrkkjirfubxnBrpvqGmj7/fSWzVD8GaX8ijpiP0nuH1eTnq6jxcRSxyX/GQmx63ihyzie3D7XFG3pWWIyXmtc25BU0GMv76dgqfyZ9P02TUPxC+vvPCuyDIKPQs15tR9cnoWdYvaRFBi0mjpu8VUz39aAi3zPMcCAjamOX+6J5C8DQPb/bVmAlLYujPFOJJ1AnveYg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.0-dev140</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev140</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-14T16:52:10+00:00",
     "type": "dev"
   },
@@ -1205,7 +1205,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.0-dev139/update.json",
     "sha256": "6184ec8e681b9aaa9c8d2b58d775547fd80a6a9ef9063eae6fe1980adb9621bd",
     "signature": "E4C8lLftDCtRfTRIQam+v35VszZHDVG1EdCTrLlujUhbe1xvQHSxeE8zPf2Z67chreKS0hHihoykbW0uM0Lq0l06rEhatGWZPXc87csUM0FHR2sZMd3TF47gWG671IIYveuxzfdZVxbOFE1Ro52eeXH0rkANs5n3TTiJ+Bcp4BfgbHE5v+uy/MOsegQncWtcHq/k9ZxnZK8p/HEi4LCSxtJmWWec5MVjjakvyxrBK7iViOtUFozCfxBJFyAmvycHlsQWuZ5uVhkpm2ULgNeW1igK3MEjQcPPd00VRIxDnpqfDD8Twj+XaBV+jk2mcQD2Seey5DWntrRf4ix4kVWskw==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.0-dev139</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev139</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-14T01:52:57+00:00",
     "type": "dev"
   },
@@ -1215,7 +1215,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.0-dev141/update.json",
     "sha256": "e687d050f7b5f256e31b3307e2dc73f776f30012c080f2839f6d1203fa63b3b8",
     "signature": "neGOTbw8mR0KGQtfHeuDff00kqLhGKEM8YU1/WxJRPiZofLsf5ySGueHoyS+v9lK/oBoBNWQb5kq3UoRLYiyHaksNdHMQrOWJChjtPdrPx4VnnIrjBxDkutzAnbIgREDKjHjmOVIQXBAROLiMnepNH1hcnsmoUR7dB6rwaa8EFgEjO+/InGrDMOKh5v4AhhBCFpdSk4BdzpHrj7rbUEBw53mb3K6gOsptX+/OTqNpJENfWwzWvSfMmwgwM2wMkrN327+wWuUvSp4u4N9GIAc6f1RE0TQk7qbcF1PV+JOh6XTqiJLa8e85oqP9+0ASjiwtCaIpZbm0HYEHBGXx1PEzg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.0-dev141</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev141</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-21T02:28:24+00:00",
     "type": "dev"
   },
@@ -1225,7 +1225,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.2-dev143/update.json",
     "sha256": "15d66d52d269ebe2fc67827289b3bf15d1c3fa52dfe9366ea2ec6f00e05441df",
     "signature": "XeXMu7ZtWfb4/+UbzT4Sns47uOVzBqwgadGrjAa1aL6Jp/g3L35QQXEKLcx5+bHF4yecPLu/AtOP6F05dnLYMB36sWgytbH3Gpv/g2lCqxiPttk0gQQ4DfNCylZG1QnMlicaPqSvfjeebCLaZ6p5VtYgQsJr6Ju4W1NiozYyVc2mgc7YWz0SBglcw4WWP2agXY9EOTrlma7IRTqXdBAyNN6me+kamXL9d3btV9WSNIvBtCyQ0Xc+8qYt5VBRQHHtAvrUfAU0tCb0RkE5a9MIPoEOFEq0v//n0JOjhsQYQ6dhSXXVDUAgtzsH7Q+mvbQ7xZKJx0ztWbY4bFfjYzGmew==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.2-dev143</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev143</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-21T21:57:31+00:00",
     "type": "dev"
   },
@@ -1235,7 +1235,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.2-dev142/update.json",
     "sha256": "5b775c48080bd9478fa9ca8f764c83c6ad3ab77ba219ccac6e8a275884ec89ff",
     "signature": "P3E36+jrinDyVnP2BRmdLXHbo9mzHHF+STtvQVtyi8+jAcQvbPJzXYDsUXqQf/pK7ZEnP3qvuRxO5aK7D60XbXIFSoLHREERSuVVf77f2hCjdZddePHAVNzEEBsIa5otKGuAb1FOAWqq4dWID+3pS0IBNxjz8yOHhH3kv6SV4eH7PLmdf6QnPG29t1Sf06zkpRAUAkJRhB29LVjC6eso0ADBo+2Ro4bqcMCQNLiG1x52xtb4z3svBusDgG96VTPCIdHpEdWiwZ877kIVmFZASuuKLjhZMWhR4BP+E8aPaR6Ic0yYazJhQ+nzMZRfyG6WK5jGRfkVMx70V1JJt0NH6Q==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.2-dev142</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev142</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-21T17:25:52+00:00",
     "type": "dev"
   },
@@ -1245,7 +1245,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.3-dev145/update.json",
     "sha256": "fc580eddb227aba33a65a73004128af3878e81a6a30508cdb46a7585f720a8a7",
     "signature": "d+tVwonr95Rjrqz+rq5NNE4I6YwlSS28v+Ti1U5Gd+CuPpZkOT8HFD64ONouOWFnH6vR1h+iNc75UariZdYnh76lpc5ajOYj4g2baMCVAYnEz0uIl8gy7tlsX7qdtMqHpCQ7qhkes6a2mw8obhMnU2U5iM4k2nvaZJH8GNOL4q8sjGY6FEkgSxn0maimJoIRhBvFPTORxYxyPKafpF0F6LCmI/8qEMJbL+hjUI6Q4RTNebKyMjnMe4pQvQTZD5/IyckqeGSW4k3629034e57Z1b4jwVmR8O2LJHXT/XDXJZfwgDhiA2pz359YUSZtQGnYbPqkdDnQh7e+cPbV5ybKQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.3-dev145</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev145</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-25T15:45:37+00:00",
     "type": "dev"
   },
@@ -1255,7 +1255,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.3-dev144/update.json",
     "sha256": "0c05893f8f1c8208e16ff209ef17b26716c7eebee2903813cdb460b189194d31",
     "signature": "TYsPnaP19PWEOMggn7Qom8bdMt1UyxAvaZsn6EFU6GwUcx0Z0far81e3xh2Mzc9PcACIywJ+NblmHtk1ROMGgi1P5PMXa1kFYgWFrqB3f5/rx3+qeqw3r0K7SvBnlFkiU9ef3mhRg5XXu0LFF+8f7xizx1U+IUYDu0kLhVr9mcJhDwZrul8cM/6GQ0PFteFDD6hBj95T0zSOh6v70kliJmXMrH2HCFiP6V7aeRcOJPAB3TC6L5whT/GhuzmHpI1psieqGxxF6Hpz0/UNlyAB6qFuFcRLtOHsU9VjoMgk0uQbvfH2M63kDeGeE+Xuc2lwLmToVFHxsSw+ZUq4HmefAg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.3-dev144</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev144</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-21T23:56:28+00:00",
     "type": "dev"
   },
@@ -1265,7 +1265,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.4-dev146/update.json",
     "sha256": "9593cfa3cd6daedd04bd415da595e51b384f565c9c72efe932802a34cc0e8e86",
     "signature": "XBR3RoKEwqg/5GVc5zZSuM+OY4iyMAGDeF/BdGrZ6iqDkJF1kb4oBtPBWogNKW6p7nYeQgxh3NtTz5tLkNkarRUWT6dHLKGl4br2V9V7ijc0GmbEJF/88ZHqW4JCDt1YtknthZwumAUTg/GYkyGdB4CTgZbe/syBNr/rrV6HoAmGTZHsT7Rnz0a1j4z8HY31GjJWyIXjfy53qc6Q4CXOD9p275SUU7L9LBSsIfCwu30F6SlElouWiw6bKUdUtoEC8Xzlo4EksCE+HsctRmQr6J7H4UhmYmCKddwO318PFHVk6N9TK02k6PhULqG5+ak/bYXprg/WYiGybQMbVc8+EQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.4-dev146</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev146</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-26T12:39:27+00:00",
     "type": "dev"
   },
@@ -1275,7 +1275,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.6-dev147/update.json",
     "sha256": "82528787a9dcb2f2b2a37c6801bf5b9dfd09ae00c7c1664473fc3a77effce1c3",
     "signature": "L2VTKmugXltsQYIe2U8M1WCdyrVPfUFTz60xARunE4EcbBdABPyxI13f8RSgqCPlvXVUWbPoQRi5tUY9MlCOEp+zjcUkwonaxE92bfZPt05cDjjx+2l8vgFe+A5pf9AaLnViGjiU8rKJeZMLPStyW+HjmR9Cu1NtsH+XGEqGnq+PM28zEtH2xqt/xb7Qf+MlLT2IpmRtXpmbmfxDX6BfQp1WP7ZDWyNk5ZXJxGJtmDRG1HWy+/0au2cKy078j3LltizHBcEwH/cZkpBSinM482K9ntYuyb5cwiAPLL829xKUCUW58fr8XyRKyiqjME2hYnJxlEq4CgzIehVvDH8P6Q==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.6-dev147</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev147</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-28T00:15:11+00:00",
     "type": "dev"
   },
@@ -1285,7 +1285,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.5-dev147/update.json",
     "sha256": "f39b60ce8f5366674519fbfa5d411ba997af32b78a3a4099f6ef611e29c691f6",
     "signature": "UYI1X86xe/E4IdhLaQuZ3cEgiOMMapmDXiYc7bH1cuyHGvAP224wnr9Cf5uHz/xBY8EnJHBmutN68rLq1x46EQQGBk4Hpuo92scCEwN4/Jp8kXBrhrcSnkYtpbuxXpO8c4TCUDpl3w4k0TQtfVH+sfk8TCKEpa0/E7VQxRpE0YH8QD5woSnF0u1TbGHwi05yVaAXt7JHZxTgC13XJb9mvjpsEUUmQue4W5BDPQwq3RagVFb/BSDGYy44fe5hz1omYc7NDFj1Jx78gPO5po3N7qjnB4qkKC+VZKrfoOhn0t9uVFtJrj+/CfzaYwOtRRtRnW7PE3gZmhwMGyZ57YTXrQ==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.5-dev147</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev147</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-27T23:53:33+00:00",
     "type": "dev"
   },
@@ -1295,7 +1295,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.7-dev148/update.json",
     "sha256": "22ebde67c8b6c5bde7c882d55ba6d14e2165844718efad01c2a04b53461170ed",
     "signature": "bJI2Yso+7BbnNdcOr4Td0EdSC+nzZL+l0Qrp1/2/eo2rg7RN++53S/DY+aQz2ncsaRfbR41PhmrvQdqW/Dc+Wh2lmP7MMsCaC1YzYX+7X6xZD2t2Z2bm66E+ETBllQ0qRnUSWaJjnJ3bwAwLj0/cVhMwPSjlkXKcN9+S3nLJeqw6tMShNtJtrax64MDKPldXQZ2kgmQo6jW1KzhoG08/B9WtsXdgJPnqvy0F5mwcIg/tfQmNgVJwaBPgn39OrEcrnIpZ3IA6sbl/QEUFRm2QHRt/hTWaUg2BBBWmkaYT/8/gpY3KN/t5yr9EJlOVd4UCiCK2fqR/sshexK2i0sqdxg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.7-dev148</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev148</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-31T00:40:02+00:00",
     "type": "dev"
   },
@@ -1305,7 +1305,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.6-dev149/update.json",
     "sha256": "780245286d3592565aadc37fdd216592e513c51fbd6919cc444fb50ff89279c2",
     "signature": "EDNrsx0kP5HGphHJKLUX01mc2/lkuP4icMdLygY3Osnl5uXIb7mexk3kadKv/lX2GR7l5SBcu5/pym2P/aoDaKHxz9Mgvy36Xl4XfZCPDxQyqDXSsXrchuFqZrzVaeXaL5ZKoqGaeSURu2g96XDwmtubskp8aRbHENr2DDPoqQ9q0sbCtJyFZNiO6+BtcE18J/vtH6sdGDx1B4h7+hvNsuIdf3Hsx0LQT70HPpooxOGMkm6fdiIDSmej7EHVuvAolKVdZ5aL2WccUmnw74mX+i+NRhgyM/aUmZXBDcIXdYgFW6sbqWVaZgqQaP4HVfkjHnwFwlQKWJ4TZuLhhOrv4w==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.6-dev149</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev149</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-29T17:37:49+00:00",
     "type": "dev"
   },
@@ -1315,7 +1315,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.6-dev148/update.json",
     "sha256": "233b5780be827d7f2f3314aa383336dc3dbe80fee79b602efeb7d480dc1721c8",
     "signature": "mk7mUrMbYQNQQP262IqYrfEZES4/+lOU8SRzx3/YQkEA//06GMOBLpWuhekbkxNj8jJdZLofVh2LpIIY1zw9i6TLooSnFOOiIk3MGvKxXpbwucV2NbaN9iPuW5k1RxhHEjESK4dRlkEFLpBy5lMOTAnmZLlPByqaiel4SIit3zY34H9aRW/r4z32gotpvG+Q1dyUs5rfSsTC7+LLukMGdzmdZIEgLPNbIidVVZKlTYBoXkYs7H9OD4oTsq/drpRgcinGpSvoDpp1CBFyucW806ee4oDJ6yheZy4QFgrIHpx6ZKyRKZJe442ZBswYUqv8ThN0xvUksEKxHOJ+pWdwOg==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.6-dev148</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev148</code></p>\n",
+    "notes": "",
     "published_at": "2025-10-29T02:11:02+00:00",
     "type": "dev"
   },
@@ -1325,7 +1325,7 @@
     "url": "https://github.com/warped-pinball/vector/releases/download/1.5.7-dev153/update.json",
     "sha256": "2b971893a45689472cd75587cd79fa1ce7355bb28c1463df6847a6bfc763f1e9",
     "signature": "NbXJFF2wQJMnhJN+6EUH2HGSBWP1wpuIqK3noB0T2Uex6y7J2nfzCQAU3c7uzdorA70Xbdf+wK+d0VrbOTdhiBsNQLcOSNWdHaGic3e5MINLEb45I+O6CO4zNq0Fdb/uRvtfpTe1qSjiaZCxK1K9U1zLPu9IVUXqwDhp45Grb2egH7P5O/Qcb+asFj6xgfkg2w//dkkIWWVQATSIQo3ungpV9IvlKYwd+XMqjRqQ8HURiNSnoj1qhm+rIyI9Dlt/kbCgP3pCzlbr8Fwxy0RRBZ/9dFoF2A5voSngaQVz7wdlZEwwB3LNERzrbLJJlHUnF3NdIcRMB4ds4GHxle3M0A==",
-    "notes": "<h2>Versions</h2>\n<p><strong>Vector</strong>: <code>1.5.7-dev153</code><br>\n<strong>Sys11</strong>: <code>1.5.0-dev153</code></p>\n",
+    "notes": "",
     "published_at": "2025-11-05T01:53:49+00:00",
     "type": "dev"
   }
