@@ -87,7 +87,7 @@ def update_file_matches(content, sha256):
 #   that have a .bin, in the same shape, with url, sha256 and signature
 #   naming the .bin;
 # * latest.json names the usual update.json and latest-v2.json the .bin, again
-#   in the same shape;
+#   in the same shape (or update.json too, when the latest release has no .bin);
 # * the latest release's .bin is mirrored beside update.json.
 #
 # The usual files do not change at all, so boards that read them download and
@@ -646,7 +646,9 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
                 json.dump(latest_release_data, f, indent=2)
             print(f"✅ Wrote {latest_path} for {product}")
 
-            # The same record for boards that read update file format 2:
+            # The same record for boards that read update file format 2. They
+            # install the usual update.json as well, so a release without a
+            # .bin is named as it is in latest.json: the file is always there.
             # https://software.warpedpinball.com/vector/<product>/latest-v2.json
             v2_path = os.path.join(out_folder, "latest-v2.json")
             v2 = latest_release.get("v2")
@@ -657,6 +659,7 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
                     )
                     or v2
                 )
+            v2_data = latest_release_data
             if v2:
                 v2_data = {
                     **build_latest_release_data(owner, repo, latest_release),
@@ -664,11 +667,9 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
                 }
                 if signing_key is not None:
                     v2_data["signed"] = sign_release(v2_data, product, signing_key)
-                with open(v2_path, "w") as f:
-                    json.dump(v2_data, f, indent=2)
-                print(f"✅ Wrote {v2_path} for {product}")
-            elif os.path.exists(v2_path):
-                os.remove(v2_path)
+            with open(v2_path, "w") as f:
+                json.dump(v2_data, f, indent=2)
+            print(f"✅ Wrote {v2_path} for {product}")
 
     # write mini database of all update files
     if state["file_db"]:

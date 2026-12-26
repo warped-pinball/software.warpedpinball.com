@@ -2858,5 +2858,75 @@
     "notes": "",
     "published_at": "2026-12-14T14:57:23+00:00",
     "type": "beta"
+  },
+  {
+    "version": "2.1.3-beta2478",
+    "tag": "2.1.3-beta2478",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.3-beta2478/update_em.json",
+    "sha256": "3429e063eb68e0c49e8d4779f0c3b0f7a109c30444ea7ce40fd6d821e4ec330c",
+    "signature": "pumGsJpe/gRPwNOXha9/UMVRweBQUfL5b9blik971VG/Rx22ZOKYUST6sqlfyHdYmCAx92kPJoyKSZEK3voMHAkZAVc4wSrx4O9hBVmQ/NtTawOPwYBSKXqtmK9YRasMgXt+c1Sv5we4TQVBCVgvB/245dB/PRGFHaVYFMvg9/Sgx8pMiIISU6hlpuuaH2nFGJpMsWu4wlc20Zra42XFLqOV3eQeFnO6syea43JOpbFSkJ0BuT9ZBBKrKfOuv2z8ZqcXqqGWN3vPFCttG91rbPNHSvgafHgfSIputaiUcSjmsq7PSY1SKhjeP8PIwTCgGKo9NKZC0eS6UQQQSIiTrA==",
+    "notes": "",
+    "published_at": "2026-12-20T02:33:29+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.3-beta2480",
+    "tag": "2.1.4-beta2480",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.4-beta2480/update_em.json",
+    "sha256": "20a8921e87ff442a02b690b103456a6a1342f39d47d88215b94ad302903a9380",
+    "signature": "NlLJqpI7zSeYIRXwaPj+L5BzGw2lQFQs2GYtoFeu5+G++AdxBYZ8R/Hl/fY4u6CBXS4J2bRgM5I3DeattXxBEze8iIK/3tJBsyPeqIoyIUuqLklt9UkNI1YqO8h56RZLqugyCow7YFqFgZVSp//zxOVU5r9iQDdoZiBqTuBaOZjo7WggCJ8G5qOhxkKMTg7Z17HJTnkRaL5puArfVXwIABEQIjcMEuLkBjGyI0ZzFJqfK7SrQpY42tePqIMKZn5CyKGj7/ylVwe4adJZSMRZBX1SJn4ndQiWr4efSN5CddxxzfzRl141JEL7YqWgT0RwDpaAR7wtY0vJyknM5BLDtw==",
+    "notes": "",
+    "published_at": "2026-12-20T02:35:36+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.4-beta2488",
+    "tag": "2.1.5-beta2488",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.5-beta2488/update_em.json",
+    "sha256": "eb6d209e5bbd9025f5eb2e5fadb4dd3af01520195812fc091c75a5cf5aa22b87",
+    "signature": "ty9oRu9GYfImpICCncVIZSd2UlGOJOvclZ1wcbxplDrm637+ODe/PQIls6O3G9H8PsWcg3SvPQ3V03J4YY/GQc41uTchV6q3jSpwzmSjc6FgvGAfcPJGjqmw/D8U63DQt2/iB5E7W+QmnvPNUAKnRTfWusqFJUkgzbaE1s9RhQTOLcRD20ruxOTQs29CvBxtgQA5C3sSgxQOfJwMPzlTuaCjnEmYpVpv/yqWDmCirqB/6YfCKMnpEfwJlC3uybKhf05ecsa2axVqzuoF8W0BgZC+OZShK5X54JxzHuYuftHomeRYyTvjocmYAiGzbavnrVtUHicTOI54G/GmGJF0gQ==",
+    "notes": "",
+    "published_at": "2026-12-22T00:41:56+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.4-beta2501",
+    "tag": "2.1.6-beta2501",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.6-beta2501/update_em.json",
+    "sha256": "36a8129ce9211502041903abd74bcc846e85d0511511010c40bf84c1ca795896",
+    "signature": "rzYsxYrzsPB+K7o/aPoWNP+gbyiH1/3Q0K/kttbVMNmkZZ9MEHaitRfO0KM4M3dPd2MCo2Yf9EadaxquL/86nKhxvfE5tukdKwCxmVvNMlBt+IdDPBXHC7eEg6lLIdCZ6nEGMcJOsq81ZarMztU9s56FaKonY4SFS2zfnfVMb8AuD4mM+XcCBi66/EYfxNnheOogP+y9z0Uaq8vfGZ9B4+4aKi6iDFw8OhV40vSay4RSBeD5oyV+vSAQWNC6RdojCXdETYtOBIUIe61XmhMk/wXDIv0Ys0GAfo704+2cPFNzfCRb4JJcRDBpR51Tayw8gje5nJaBphOAd/U3nFapXg==",
+    "notes": "",
+    "published_at": "2026-12-22T01:36:05+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.4-beta2507",
+    "tag": "2.1.7-beta2507",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.7-beta2507/update_em.json",
+    "sha256": "09134dd1c1330a17da629bd0ce2e73011daa4b7be021a87e208cf2875915c418",
+    "signature": "hIbMX2ubUtLuxiHbSD017ObF5nDxGIRaK+l3Lou+sNtSDOKh047YiBB3FJ04K48oUZDgiClE9iepM53qzVe/W/mgRh5Hf93tkCjbmgKLT2RkZuavCk34qNW5HWqKGEC+ebV1Y7upaXL6mBmQQ4A9umDHr4A9y/yrN/FFJRQfmnwDj+Aqlc9Nq0silmqmD1OuMrBHoayTSGbNJD+4knaKGgZ9IyqKbcnlI1SsdDwFIiPzAriWgYKHrHZVzR+rT4Xj9SYwmCtxEjB6OFHRjtuZLrLoOweT6I7/OZTQLIpXrWkRI9sAoOfLRfxGw37TEiI1B8SQYHflQz4Eo3ohZWW5VQ==",
+    "notes": "",
+    "published_at": "2026-12-22T02:21:11+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.5-beta2509",
+    "tag": "2.1.7-beta2509",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.7-beta2509/update_em.json",
+    "sha256": "00db7dae6c1b5dc85330af7a1f2c3c95253bfc10dd5a5378880eb62b3c9b8035",
+    "signature": "kLh8l43hznxptNBTHMdiE4hcWndGPL2i5gRlFp4TNZfFhtGdDTFlF9SBAQA64a+3ng2h91MWDYBaOuGTdWuTtEUD294c7XIQ8+U0Une+oxmyWOZHpBHgrl+OSzIs1rub+npJL4+jn0led+dFGDCmdVGUdIItUExCXDQupbAmPNvXN1QVmVAP138pZJhWhZ03gdzO22EqIMvZ+XWhl/dgUCcZr+fxMs7x9kHPuMqkJWPjDycLqtivJNyh162mGdpTaox4sntb8jniQp73HgvUHJUQVithnBHQOTukWa0ZJR3y3tnvQyVSi/FlKxnr/24SZFT1GQo7Tsy+I439d/JEMQ==",
+    "notes": "",
+    "published_at": "2026-12-22T02:30:27+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.6-beta2527",
+    "tag": "2.1.8-beta2527",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.8-beta2527/update_em.json",
+    "sha256": "03f765fa8c72fc0b4b8f26acc7f2fc717e9116b99ed56f045cd8944ecd83627c",
+    "signature": "YNLQm9DAg8eD5S8GclzxpUdYEicLskiuxomXg9U1UUP8/PCnispTdx55pSq/GfF4VkvvCjv9VI3cL3bQDe1eXRxs3rIgDLGpuKpELVFys/KZVBQIc00IqNZeUgR238Yt09PRiSO6T0/oDvifuUzxc3OQCLSQyiE7+YSJyKcGm/vMEN8h7GysMM5lzsxIh3ina/FwPJ0F9FJcwjKU7EYmcJ1XJ5HhnwGEb/DKROBeYI0Qfkkc1BVBUkOl15PDErRlIBFCE0qXTTuNVfXEftlkQ5HAfsvI6LRke99dlf6XY/zOXu39pW3d62LKqhsAacU3z0A8RwhEoFkIlo/KK8SHdg==",
+    "notes": "",
+    "published_at": "2026-12-26T01:00:34+00:00",
+    "type": "beta"
   }
 ]
