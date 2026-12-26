@@ -762,3 +762,56 @@ def test_latest_json_is_unsigned_without_a_key(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     run_generator(monkeypatch, tmp_path, [FakeRelease("1.0.0", 1)])
     assert "signed" not in read_outputs(tmp_path)["vector/sys11/latest.json"]
+
+
+def test_the_newest_betas_are_mirrored_over_http(monkeypatch, tmp_path):
+    monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
+    monkeypatch.setattr(generate, "MIRRORED_BETAS", 2)
+    monkeypatch.setattr(FakeRelease, "get_assets", lambda self: [FakeAsset(self.tag_name), FakeAsset(self.tag_name, "update.bin")])
+    content = make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0]
+    site = "http://software.warpedpinball.com/vector/sys11/updates"
+
+    def github(tag, name="update.bin"):
+        return FakeAsset(tag, name).browser_download_url
+
+    def sync(tags):
+        _, fetched = mirror_sync(monkeypatch, tmp_path, tags, extra={github(tag): content for tag in tags})
+        return read_outputs(tmp_path), fetched
+
+    tags = ["1.0.0", "1.0.1-beta1", "1.0.1-beta2", "1.0.1-beta3"]
+    outputs, _ = sync(tags)
+    expected = {
+        github("1.0.0", "update.json"): f"{site}/1.0.0/update.json",
+        github("1.0.0"): f"{site}/1.0.0/update.bin",
+        github("1.0.1-beta2"): f"{site}/1.0.1-beta2/update.bin",
+        github("1.0.1-beta3"): f"{site}/1.0.1-beta3/update.bin",
+    }
+    assert outputs["vector/sys11/mirrored.json"] == expected
+    updates = tmp_path / "vector" / "sys11" / "updates"
+    assert (updates / "1.0.1-beta3" / "update.bin").read_bytes() == content
+    # the lists keep the GitHub links
+    assert [e["url"] for e in outputs["vector/sys11/beta-v2.json"]] == [github(tag) for tag in tags[1:]]
+
+    # nothing new: nothing is downloaded again
+    outputs, fetched = sync(tags)
+    assert outputs["vector/sys11/mirrored.json"] == expected
+    assert fetched == []
+
+    # a newer beta takes the place of the oldest one
+    sync(tags + ["1.0.1-beta4"])
+    assert {p.name for p in updates.iterdir()} == {"1.0.0", "1.0.1-beta3", "1.0.1-beta4"}
+
+
+def test_a_beta_that_cannot_be_mirrored_keeps_its_github_link(monkeypatch, tmp_path):
+    entry = {"tag": "1.0.1-beta1", "url": FakeAsset("1.0.1-beta1").browser_download_url, "published_at": "2026-01-01", "v2": {"url": "https://github.com/x/update.bin", "sha256": "0" * 64, "signature": "sig"}}
+    content = make_update_file({"update_file_format": "2.0"})[0]
+
+    class Response:
+        status_code = 200
+
+        def __init__(self, url, **kwargs):
+            self.content = content
+
+    monkeypatch.setattr(generate.requests, "get", Response)
+    assert generate.mirror_beta_updates(str(tmp_path), "sys11", [entry]) == {}
+    assert not (tmp_path / "vector").exists()

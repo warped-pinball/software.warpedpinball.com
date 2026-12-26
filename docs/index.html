@@ -311,17 +311,21 @@
       return response.json();
     }
 
+    const httpLinks = {}; // GitHub link: the same file on this site, over plain HTTP
+
     const tagOfLatest = (latest) => (latest && latest.release_page ? latest.release_page.split("/tag/").pop() : null);
 
     function loadBoard(board) {
       if (!cache[board]) {
         cache[board] = (async () => {
           const base = `./vector/${board}/`;
-          const [all, compressed, latest] = await Promise.all([
+          const [all, compressed, latest, mirrored] = await Promise.all([
             getJson(base + "all.json"),
             getJson(base + "all-v2.json").catch(() => []),
             getJson(base + "latest.json").catch(() => null),
+            getJson(base + "mirrored.json").catch(() => ({})),
           ]);
+          Object.assign(httpLinks, mirrored);
           const smaller = new Map(compressed.map((entry) => [entry.tag, entry]));
           const latestTag = tagOfLatest(latest);
           // Dev builds (one per pull request) stay in the files but are not listed here.
@@ -488,8 +492,15 @@
     const entryOf = (build) => (state.format === "v2" && build.smaller ? build.smaller : build.raw);
     const onlyV1 = (build) => state.format === "v2" && !build.smaller;
     const fileOf = (build) => entryOf(build).url.split("/").pop();
-    const v1Tag = (build) => onlyV1(build) &&
-      el("span", { class: "only", title: "This build has no v2 update file, so the link is its v1 update.json" }, "v1");
+    // The link to hand to a board. Boards cannot download over HTTPS, which is
+    // all GitHub serves, so it is the plain HTTP copy on this site if there is one.
+    const linkOf = (entry) => httpLinks[entry.url] || entry.url;
+    const linkTags = (build) => [
+      onlyV1(build) &&
+        el("span", { class: "only", title: "This build has no v2 update file, so the link is its v1 update.json" }, "v1"),
+      linkOf(entryOf(build)).startsWith("https:") &&
+        el("span", { class: "only", title: "This file is only on GitHub, over https. Most boards do not have the memory to download it." }, "https"),
+    ];
 
     function drawHeading(data) {
       $("board-name").textContent = boardName(state.board);
@@ -498,8 +509,8 @@
       $("latest").replaceChildren(
         sym("latest"), el("b", { title: "Newest release: what latest.json points at" }, release.tag), day(release.time),
         release.boardVersion && boardChip(release),
-        copyButton(entryOf(release).url, `Copy the update link for ${release.tag} (${fileOf(release)})`),
-        v1Tag(release));
+        copyButton(linkOf(entryOf(release)), `Copy the update link for ${release.tag} (${fileOf(release)})`),
+        ...linkTags(release));
     }
 
     function boardChip(build) {
@@ -549,8 +560,8 @@
         el("span", { class: "cnt" }, counts),
         el("span", { class: "date" }, day(build.time)),
         el("span", { class: "acts" },
-          v1Tag(build),
-          copyButton(entryOf(build).url, `Copy the update link (${fileOf(build)})`),
+          ...linkTags(build),
+          copyButton(linkOf(entryOf(build)), `Copy the update link (${fileOf(build)})`),
           el("button", { type: "button", class: "ib", title: "View as JSON", "aria-label": "View as JSON", "aria-expanded": "false", "data-what": "json",
             onclick: (event) => show("json", event.currentTarget) }, "{}"),
           el("button", { type: "button", class: "ib", title: "Release notes and files", "aria-label": "Release notes and files", "aria-expanded": "false", "data-what": "notes",
@@ -575,7 +586,7 @@
         el("a", { href: entry.url }, entry.url.split("/").pop()),
         el("span", { class: "hash", title: "sha256 " + entry.sha256 }, entry.sha256 ? "sha256 " + entry.sha256.slice(0, 12) + "…" : ""),
         el("span", { class: "acts" },
-          copyButton(entry.url, "Copy link"),
+          copyButton(linkOf(entry), "Copy link"),
           entry.sha256 && copyButton(entry.sha256, "Copy sha256", "copy"),
           el("a", { class: "ib", href: entry.url, title: "Download", "aria-label": "Download" }, icon("down")))];
       return [
