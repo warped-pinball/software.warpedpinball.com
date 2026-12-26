@@ -600,6 +600,18 @@ def test_the_twin_lists_survive_a_later_sync(monkeypatch, tmp_path):
     assert read_outputs(tmp_path) == first
 
 
+def test_boards_are_not_offered_a_held_release(monkeypatch, tmp_path):
+    monkeypatch.setattr(generate, "HELD_RELEASES", {("sys11", "1.1.0")})
+    mirror_sync(monkeypatch, tmp_path, ["1.0.0", "1.1.0"])
+
+    outputs = read_outputs(tmp_path)
+    for name in ("latest.json", "latest-v2.json"):
+        latest = outputs[f"vector/sys11/{name}"]
+        assert latest["release_page"].endswith("/tag/1.0.0")
+        assert "1.1.0" not in latest["url"]
+    assert [r["tag"] for r in outputs["vector/sys11/prod.json"]] == ["1.0.0", "1.1.0"]
+
+
 def test_a_release_without_a_compressed_update_is_in_no_twin_list(monkeypatch, tmp_path):
     monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
     mirror_sync(monkeypatch, tmp_path, ["1.0.0"])

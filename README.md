@@ -302,6 +302,9 @@ to confirm a run was triggered by the release itself and attached fresh assets,
 then re-run the sync.
 
 **A release is missing even though the sync ran.**
+To stop offering a release to one board type, add it to `HELD_RELEASES` in
+`scripts/generate.py`. The `latest` files then name the release before it.
+
 A normal sync stops at the newest release it already has, so an older release
 that failed to download, or was published after a newer one, is never retried.
 Run a full rebuild.

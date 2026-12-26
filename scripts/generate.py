@@ -359,6 +359,16 @@ def release_notes_to_html(text):
 BOARD_NOTES_LIMIT = 1000
 
 
+# Production releases that boards are not offered, as (product, release tag).
+# ``latest.json`` and ``latest-v2.json`` name the release before them; the
+# release lists still show them.
+HELD_RELEASES = {
+    # runs out of RAM part way through installing on a Pico W, which can leave
+    # a board that does not start again
+    ("sys11", "2.1.10"),
+}
+
+
 def notes_for_boards(html, release_page):
     """Return notes short enough for a board: the opening blocks and a link."""
     if len(html) <= BOARD_NOTES_LIMIT:
@@ -647,7 +657,9 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
                 print(f"✅ Wrote {path}")
 
             # Write the latest production release to a separate file (latest.json)
-            prod_releases = groups["prod"]
+            prod_releases = [
+                r for r in groups["prod"] if (product, r["tag"]) not in HELD_RELEASES
+            ]
             if prod_releases:
                 latest_release = max(prod_releases, key=lambda r: r["published_at"])
             else:
