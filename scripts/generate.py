@@ -353,6 +353,33 @@ def release_notes_to_html(text):
     )
 
 
+# Boards read latest.json into RAM whole, with the notes in it twice (plain and
+# inside ``signed``). System 11 boards have the least room, so the notes there
+# stay about this many characters; the release page has all of them.
+BOARD_NOTES_LIMIT = 1000
+
+
+def notes_for_boards(html, release_page):
+    """Return notes short enough for a board: the opening blocks and a link."""
+    if len(html) <= BOARD_NOTES_LIMIT:
+        return html
+
+    link = f'<p><a href="{release_page}">Read the full release notes</a></p>'
+    room = BOARD_NOTES_LIMIT - len(link)
+    kept = ""
+    # cut only between blocks, never inside a list or a quote, and not after an
+    # empty paragraph or a line that introduces what follows
+    for match in re.finditer(r"</(?:p|pre|ul|ol|blockquote)>\n", html):
+        block = html[: match.end()]
+        if len(block) > room:
+            break
+        if block.endswith((":</p>\n", "<p></p>\n")):
+            continue
+        if all(block.count(f"<{t}>") == block.count(f"</{t}>") for t in ("ul", "ol", "blockquote")):
+            kept = block
+    return kept + link
+
+
 # Environment variable holding the PEM private key that signs latest.json:
 # the same Warped Pinball key that signs vector's update files, so boards
 # check both with the one public key they already carry.
@@ -387,13 +414,14 @@ def sign_release(release_data, product, signing_key):
 def build_latest_release_data(owner, repo, release_entry):
     """Return a standardized latest.json payload for a single release."""
 
+    release_page = f"https://github.com/{owner}/{repo}/releases/tag/{release_entry['tag']}"
     return {
         "version": release_entry["version"],
         "url": release_entry["url"],
         "sha256": release_entry.get("sha256"),
         "signature": release_entry.get("signature"),
-        "release_page": f"https://github.com/{owner}/{repo}/releases/tag/{release_entry['tag']}",
-        "notes": release_entry["notes"],
+        "release_page": release_page,
+        "notes": notes_for_boards(release_entry["notes"], release_page),
         "published_at": release_entry["published_at"],
     }
 
