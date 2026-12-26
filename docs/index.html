@@ -499,8 +499,8 @@
       onlyV1(build) &&
         el("span", { class: "only", title: "This build has no v2 update file, so the link is its v1 update.json" }, "v1"),
       linkOf(entryOf(build)).startsWith("https:") &&
-        el("span", { class: "only", title: "This file is only on GitHub, over https. Most boards do not have the memory to download it." }, "https"),
-    ];
+        el("span", { class: "only", title: "This file is only on GitHub, over https. A board may not have the memory to download it." }, "https"),
+    ].filter(Boolean);
 
     function drawHeading(data) {
       $("board-name").textContent = boardName(state.board);
