@@ -1708,5 +1708,25 @@
     "notes": "",
     "published_at": "2026-12-26T04:36:31+00:00",
     "type": "beta"
+  },
+  {
+    "version": "2.1.8-beta2544",
+    "tag": "2.1.11-beta2544",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.11-beta2544/update_whitestar.json",
+    "sha256": "1ec788612ea7bbba8320008277cb4b7680ad283b7b7961b513ead82f5c2a695e",
+    "signature": "VvjMOC0WoXYO1HcgFxiA7ig48t2XETv0/muVIS+RY/vSxzQ6s+wdQU4LY3HDfSJaP3KgVzcWkzRB14tkzcpYFoZ7XvX00T+UpcZG5wNMrfjujAdQTrWCxzv3atw14z20GlDgQFkR+LHzwJp3IQNo1fdarzi/p0wgoYJvCKNX6ZRnVxfqwsVk0SIHIXPGhN3qZXrLK7sFbnJzykZG4LMh4wex8lpWV01RRuE42JpRHzzX77Gc3W9zEDJz4OZ/8xX5RbpJo7fhwNafsIniXamyEaT2XzrpWX7Jo0YN/db+sqU4PzgHpC74YJ5Sjv/EQh+1YZIwrzrcba9iAP8BScc59w==",
+    "notes": "",
+    "published_at": "2026-12-26T20:01:15+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.9-beta2550",
+    "tag": "2.1.12-beta2550",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.12-beta2550/update_whitestar.json",
+    "sha256": "4b97f77384e9eee9bd48f9dbf26217b4701218c3fa5d4053a2d5c76855b970a4",
+    "signature": "JZgVozxKfhQsVclTAQHHBJR2rdZdGisbTWIxYVHxe4mdlldieVT+JBN2ghXUmgCY9vKu94EUf3Dg6+DcOeVGIwZJDRRookkYT7nPp+Xp6IwGIzjEZENIwhQEvo7gTzxzILuiMCmmsUaf/Gjy2Wt+Rp/jLbE9L8Dsru33XljHmqmLheWc8mGtLlCly2a7mMpIqzwTi1dXeE/MrBYlvB8E8UnfAhKePMxopYFVvH8mOxdHtjTkzBNN4GAfOKbUSwAnncJSzi24SqvS+LlAX51IszAqjwH5HuqMTO0ecLqbqRjXezz8893t8GUsMfUu1+sJYw2e/vMDntkJ5AvqS4m+Kw==",
+    "notes": "",
+    "published_at": "2026-12-26T23:06:01+00:00",
+    "type": "beta"
   }
 ]

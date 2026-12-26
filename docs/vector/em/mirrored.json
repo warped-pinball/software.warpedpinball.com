@@ -1,9 +1,9 @@
 {
+  "https://github.com/warped-pinball/vector/releases/download/2.1.12-beta2550/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.12-beta2550/update.bin",
+  "https://github.com/warped-pinball/vector/releases/download/2.1.11-beta2544/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.11-beta2544/update.bin",
   "https://github.com/warped-pinball/vector/releases/download/2.1.10-beta2537/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.10-beta2537/update.bin",
   "https://github.com/warped-pinball/vector/releases/download/2.1.9-beta2533/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.9-beta2533/update.bin",
   "https://github.com/warped-pinball/vector/releases/download/2.1.8-beta2527/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.8-beta2527/update.bin",
-  "https://github.com/warped-pinball/vector/releases/download/2.1.7-beta2509/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.7-beta2509/update.bin",
-  "https://github.com/warped-pinball/vector/releases/download/2.1.7-beta2507/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.7-beta2507/update.bin",
-  "https://github.com/warped-pinball/vector/releases/download/2.1.10/update_em.json": "http://software.warpedpinball.com/vector/em/updates/2.1.10/update.json",
-  "https://github.com/warped-pinball/vector/releases/download/2.1.10/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.10/update.bin"
+  "https://github.com/warped-pinball/vector/releases/download/2.1.12/update_em.json": "http://software.warpedpinball.com/vector/em/updates/2.1.12/update.json",
+  "https://github.com/warped-pinball/vector/releases/download/2.1.12/update_em.bin": "http://software.warpedpinball.com/vector/em/updates/2.1.12/update.bin"
 }
