@@ -566,7 +566,8 @@ def test_a_release_without_a_compressed_update_is_in_no_twin_list(monkeypatch, t
     outputs = read_outputs(tmp_path)
     assert "v2" not in outputs["vector/sys11/all.json"][0]
     assert outputs["vector/sys11/all-v2.json"] == []
-    assert "vector/sys11/latest-v2.json" not in outputs
+    # boards that read it install the usual file too, so it is never missing
+    assert outputs["vector/sys11/latest-v2.json"] == outputs["vector/sys11/latest.json"]
 
 
 def test_a_damaged_compressed_update_is_not_mirrored(monkeypatch, tmp_path):
