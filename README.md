@@ -50,7 +50,8 @@ On that page:
 2. **Generate release notes.** Click the **Generate release notes** button at
    the top right of the description box, then edit what it produces to taste.
    These notes get pulled into this site and shown to board owners inside the
-   update UI, so write them for owners rather than for developers.
+   update UI, so write them for owners rather than for developers. Boards show
+   only about the first 1,000 characters, so put what matters most first.
 
 3. **Publish as the latest release.** Below the description box, leave
    **Set as the latest release** checked, and leave **Set as a pre-release**
@@ -217,6 +218,10 @@ reads one file or the other and never both.
 The `notes` of an entry are the release notes as HTML, without the
 `## Versions` section of the GitHub release. The versions are already the
 entry's `version` (what that board type reports) and `tag` (the release).
+The `latest` files are what a board loads into memory, so their notes are cut to
+about 1,000 characters plus a link to the full ones (`BOARD_NOTES_LIMIT` in
+`scripts/generate.py`). Long notes can leave a System 11 board without the
+memory to check for updates.
 
 The page at <https://software.warpedpinball.com> is `docs/index.html`, a single
 file with no dependencies that reads these same files. It lists releases with

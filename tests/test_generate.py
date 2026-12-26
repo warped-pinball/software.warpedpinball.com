@@ -296,6 +296,42 @@ def test_build_latest_release_data_uses_tag():
     assert result["version"] == entry["version"]
 
 
+def test_short_notes_reach_a_board_unchanged():
+    html = generate.release_notes_to_html("## Highlights\n\nA new web page.")
+    assert generate.notes_for_boards(html, "https://example.com/release") == html
+
+
+def test_long_notes_are_cut_between_blocks_and_link_to_the_rest():
+    md = "First.\n\n- one\n- two\n\n## Long list\n\n" + "\n".join(f"- change {i}" for i in range(200))
+    html = generate.release_notes_to_html(md)
+    assert generate.notes_for_boards(html, "https://example.com/release") == (
+        "<p>First.</p>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n"
+        '<p><a href="https://example.com/release">Read the full release notes</a></p>'
+    )
+
+
+def test_notes_are_not_cut_inside_a_spaced_out_list():
+    html = generate.release_notes_to_html("First.\n\n" + "\n\n".join(f"- change {i}" for i in range(200)))
+    assert generate.notes_for_boards(html, "https://example.com/release").startswith("<p>First.</p>\n<p><a ")
+
+
+def test_the_file_a_board_reads_stays_small_however_long_the_notes_are(monkeypatch, tmp_path):
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+    monkeypatch.setenv(generate.SIGNING_KEY_ENV, pem)
+    release = FakeRelease("1.0.0", 1)
+    release.body += "\n\n" + "\n\n".join(f"Change {i} is described here." for i in range(500))
+    run_generator(monkeypatch, tmp_path, [release])
+
+    folder = tmp_path / "vector" / "sys11"
+    for name in ("latest.json", "latest-v2.json"):
+        assert (folder / name).stat().st_size < 4500
+    assert "Change 499" in read_outputs(tmp_path)["vector/sys11/all.json"][0]["notes"]
+
+
 def test_build_file_entry():
     file_entry = generate.build_file_entry(
         "sys11",
