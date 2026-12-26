@@ -315,6 +315,11 @@ def test_notes_are_not_cut_inside_a_spaced_out_list():
     assert generate.notes_for_boards(html, "https://example.com/release").startswith("<p>First.</p>\n<p><a ")
 
 
+def test_notes_do_not_end_on_a_line_that_introduces_a_list():
+    html = generate.release_notes_to_html("First.\n\n## More\n\nNow also:\n\n" + "\n".join(f"- change {i}" for i in range(200)))
+    assert generate.notes_for_boards(html, "https://example.com/release").startswith("<p>First.</p>\n<p><a ")
+
+
 def test_the_file_a_board_reads_stays_small_however_long_the_notes_are(monkeypatch, tmp_path):
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import rsa

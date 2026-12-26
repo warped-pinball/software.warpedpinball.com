@@ -367,11 +367,14 @@ def notes_for_boards(html, release_page):
     link = f'<p><a href="{release_page}">Read the full release notes</a></p>'
     room = BOARD_NOTES_LIMIT - len(link)
     kept = ""
-    # cut only between blocks, and never inside a list or a quote
+    # cut only between blocks, never inside a list or a quote, and not after an
+    # empty paragraph or a line that introduces what follows
     for match in re.finditer(r"</(?:p|pre|ul|ol|blockquote)>\n", html):
         block = html[: match.end()]
         if len(block) > room:
             break
+        if block.endswith((":</p>\n", "<p></p>\n")):
+            continue
         if all(block.count(f"<{t}>") == block.count(f"</{t}>") for t in ("ul", "ol", "blockquote")):
             kept = block
     return kept + link
