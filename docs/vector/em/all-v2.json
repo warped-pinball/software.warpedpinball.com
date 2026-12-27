@@ -108,5 +108,35 @@
     "notes": "",
     "published_at": "2026-12-26T04:36:31+00:00",
     "type": "beta"
+  },
+  {
+    "version": "2.1.9-beta2544",
+    "tag": "2.1.11-beta2544",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.11-beta2544/update_em.bin",
+    "sha256": "ddb468307e5145d2327fe669294e389c3b67e44c53c1dacbb00a5560d033d7a0",
+    "signature": "qZg1gpl0YxY279YCUAPQLjhd+zGlYcpRuGHgg5T9swkU6tY5UmEDp7UaAVRWp895G7GVHlJ+32PGTHlwXkq9FH4/hi95z/WhNpgGvhtUcwVbpFhJFc3gzMP0KndVUF3u2RmG9HyH0NnnInUAbCpg+YvbHd0KQUtw3ujCyNj4AsXv/ykNwZb/cn2f3oEqAfgiKD2vPOw3/qO4ER+3ywVVr/tBM6aWTuQ7Zg3Xh/5kqG07V5q9OifnGMnxVtba6aJILW8vH3l8LquLKHcYIXZJ/o3RZk4A1hMgY0G3KeOht92ZhzVib1Z9lgcBMYGTsjinCaI0JgnxEVeeOZItLUWP3g==",
+    "notes": "",
+    "published_at": "2026-12-26T20:01:15+00:00",
+    "type": "beta"
+  },
+  {
+    "version": "2.1.10",
+    "tag": "2.1.12",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.12/update_em.bin",
+    "sha256": "ca59204b9e59ced5b8a67e508599272f88020896c7829b41ef14ae3b363dc6f4",
+    "signature": "w71734mfBKAHuYGu1zbhckC9+0ZECNBv6lNoAY2De+Nrue/d0CUV+QXjywh3A6Ecw26Bpf/qxeCXT13eyGYVKw2yopEkohNxGuU3eF6vez4uhmU73rRSXIDBF2uNMgrtr3PxbbLZU5Oo17SPoJltHCqdlieTfoJcY41pjNKKMFzKHgtlINbOlziL+z2tDMUFFY/73ApCnsdjjzsoo9GOx8QvY5TLib5k/j1/rQezkXOPJrAm9oiXq9Blx1oehTXrbA0Sh98mX70s8o/pHvmHcaBZ9if2oEnrnWwvH+wCPfdgfd/l436hrzBtm1mcixhft4cmElOaH58XsbgHTUKuYA==",
+    "notes": "",
+    "published_at": "2026-12-26T23:13:49+00:00",
+    "type": "production"
+  },
+  {
+    "version": "2.1.10-beta2550",
+    "tag": "2.1.12-beta2550",
+    "url": "https://github.com/warped-pinball/vector/releases/download/2.1.12-beta2550/update_em.bin",
+    "sha256": "5218e2a44110248fc357776aadc0cc6249c2c4d602df0535ac7d2dedb9b763a0",
+    "signature": "CYm6SBvkxxXFNyNlr/av8ZnYpxZMIlD/4+jkor9EST5+tz3JtyIEJKbn8BbjkkQXndzJYQOqcTg9mNd9iYlrvqzhLRVEI+B+lvcjWL1Cw1g5W45kZn5YFIl5Ok7BtvzlU/wnaAqPjlW8GrXnyDCeymsrqMXZFtUxpMBlI67oyCJAPOQTAJX9ZeT2YkmfSuk4r9OR8hEl/qIHi2XoAhtA2rbt3eFpld+cGPv3wqF+Oje8+zWioWasCTjaGumVyDmntQYdo2fEylsBCmZPcAUep5dAosXCeAcj71QXJdpCkcUz7UviT1KxhdG4g0AV4RX7qXMyA6FZMBSx+K1RIn2oAg==",
+    "notes": "",
+    "published_at": "2026-12-26T23:06:01+00:00",
+    "type": "beta"
   }
 ]
