@@ -212,7 +212,9 @@ named with `-v2`: `latest-v2.json`, `prod-v2.json`, `beta-v2.json`,
 lists only the releases that have a `.bin`, and its `url`, `sha256` and
 `signature` name the `.bin`. `latest-v2.json` is always there: when the latest
 release has no `.bin` it is the same as `latest.json`, because the boards that
-read it install either file. The original files are unchanged, so a board
+read it install either file. It is also the same for System 11
+(`USUAL_UPDATE_ONLY` in `scripts/generate.py`), because a Pico W on Vector
+2.1.10 has less memory to spare installing the `.bin`. The original files are unchanged, so a board
 reads one file or the other and never both.
 
 The `notes` of an entry are the release notes as HTML, without the

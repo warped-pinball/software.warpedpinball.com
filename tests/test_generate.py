@@ -538,6 +538,7 @@ def with_compressed_update(monkeypatch, by_url, tag):
 
 def test_latest_v2_json_names_the_mirrored_compressed_update(monkeypatch, tmp_path):
     """latest.json is untouched; latest-v2.json is the same record with the .bin in ``url``."""
+    monkeypatch.setattr(generate, "USUAL_UPDATE_ONLY", set())
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
 
@@ -567,6 +568,21 @@ def test_latest_v2_json_names_the_mirrored_compressed_update(monkeypatch, tmp_pa
     generate.main()
     assert fetched == []
     assert (folder / "update.bin").exists()
+
+
+def test_system_11_boards_are_pointed_at_the_usual_update_file(monkeypatch, tmp_path):
+    """The .bin is still mirrored and listed, but no System 11 board is sent to it."""
+    monkeypatch.delenv(generate.SIGNING_KEY_ENV, raising=False)
+    content = make_update_file({"update_file_format": "2.0"}, files=(b"\x78\x9c packed",))[0]
+    url = FakeAsset("1.0.0", "update.bin").browser_download_url
+    monkeypatch.setattr(FakeRelease, "get_assets", lambda self: [FakeAsset(self.tag_name), FakeAsset(self.tag_name, "update.bin")])
+    mirror_sync(monkeypatch, tmp_path, ["1.0.0"], extra={url: content})
+
+    outputs = read_outputs(tmp_path)
+    assert outputs["vector/sys11/latest-v2.json"] == outputs["vector/sys11/latest.json"]
+    assert outputs["vector/sys11/latest-v2.json"]["url"].endswith("/updates/1.0.0/update.json")
+    assert (tmp_path / "vector" / "sys11" / "updates" / "1.0.0" / "update.bin").exists()
+    assert outputs["vector/sys11/all-v2.json"][0]["url"] == url
 
 
 def test_every_list_has_a_twin_for_the_compressed_update(monkeypatch, tmp_path):

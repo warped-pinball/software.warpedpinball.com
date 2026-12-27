@@ -94,6 +94,12 @@ def update_file_matches(content, sha256):
 # check nothing extra. A later format gets its own set of files the same way.
 # In memory a release carries its compressed update as ``v2``.
 
+# Products whose latest-v2.json names the usual update.json all the same.
+# System 11 boards can be a Pico W, and one on Vector 2.1.10 has less RAM to
+# spare while it installs a .bin: only update.json carries the script that frees
+# RAM first. Once few boards are left on 2.1.10, sys11 can come out.
+USUAL_UPDATE_ONLY = {"sys11"}
+
 
 def as_v2(release_entry):
     """Return the release as the ``-v2`` files list it: the same fields, naming the compressed update."""
@@ -688,7 +694,7 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
                     or v2
                 )
             v2_data = latest_release_data
-            if v2:
+            if v2 and product not in USUAL_UPDATE_ONLY:
                 v2_data = {
                     **build_latest_release_data(owner, repo, latest_release),
                     **v2,
