@@ -311,22 +311,33 @@
       return response.json();
     }
 
+    // The latest release's update files are also on this site over plain HTTP,
+    // which is the link to hand to a board: it cannot download from GitHub.
+    const hosted = new Map();
+    const linkOf = (entry) => hosted.get(entry) || entry.url;
+
     const tagOfLatest = (latest) => (latest && latest.release_page ? latest.release_page.split("/tag/").pop() : null);
 
     function loadBoard(board) {
       if (!cache[board]) {
         cache[board] = (async () => {
           const base = `./vector/${board}/`;
-          const [all, compressed, latest] = await Promise.all([
+          const [all, compressed, latest, latestSmaller] = await Promise.all([
             getJson(base + "all.json"),
             getJson(base + "all-v2.json").catch(() => []),
             getJson(base + "latest.json").catch(() => null),
+            getJson(base + "latest-v2.json").catch(() => null),
           ]);
           const smaller = new Map(compressed.map((entry) => [entry.tag, entry]));
           const latestTag = tagOfLatest(latest);
           // Dev builds (one per pull request) stay in the files but are not listed here.
           const builds = all.filter((raw) => raw.type !== "dev")
             .map((raw) => describe(raw, smaller.get(raw.tag), latestTag));
+          const release = builds.find((build) => build.isLatest);
+          if (release) {
+            hosted.set(release.raw, latest.url);
+            if (release.smaller && latestSmaller) hosted.set(release.smaller, latestSmaller.url);
+          }
           builds.sort((a, b) => b.time - a.time);
           return { builds, groups: group(builds) };
         })();
@@ -497,9 +508,9 @@
       if (!release) return $("latest").replaceChildren();
       $("latest").replaceChildren(
         sym("latest"), el("b", { title: "Newest release: what latest.json points at" }, release.tag), day(release.time),
-        release.boardVersion && boardChip(release),
-        copyButton(entryOf(release).url, `Copy the update link for ${release.tag} (${fileOf(release)})`),
-        v1Tag(release));
+        release.boardVersion ? boardChip(release) : "",
+        copyButton(linkOf(entryOf(release)), `Copy the update link for ${release.tag} (${fileOf(release)})`),
+        v1Tag(release) || "");
     }
 
     function boardChip(build) {
@@ -550,7 +561,7 @@
         el("span", { class: "date" }, day(build.time)),
         el("span", { class: "acts" },
           v1Tag(build),
-          copyButton(entryOf(build).url, `Copy the update link (${fileOf(build)})`),
+          copyButton(linkOf(entryOf(build)), `Copy the update link (${fileOf(build)})`),
           el("button", { type: "button", class: "ib", title: "View as JSON", "aria-label": "View as JSON", "aria-expanded": "false", "data-what": "json",
             onclick: (event) => show("json", event.currentTarget) }, "{}"),
           el("button", { type: "button", class: "ib", title: "Release notes and files", "aria-label": "Release notes and files", "aria-expanded": "false", "data-what": "notes",
@@ -575,7 +586,7 @@
         el("a", { href: entry.url }, entry.url.split("/").pop()),
         el("span", { class: "hash", title: "sha256 " + entry.sha256 }, entry.sha256 ? "sha256 " + entry.sha256.slice(0, 12) + "…" : ""),
         el("span", { class: "acts" },
-          copyButton(entry.url, "Copy link"),
+          copyButton(linkOf(entry), "Copy link"),
           entry.sha256 && copyButton(entry.sha256, "Copy sha256", "copy"),
           el("a", { class: "ib", href: entry.url, title: "Download", "aria-label": "Download" }, icon("down")))];
       return [
