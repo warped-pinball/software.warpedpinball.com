@@ -88,8 +88,7 @@ def update_file_matches(content, sha256):
 #   naming the .bin;
 # * latest.json names the usual update.json and latest-v2.json the .bin, again
 #   in the same shape (or update.json too, when the latest release has no .bin);
-# * the latest release's .bin is mirrored beside update.json, and so are the
-#   .bin files of the newest beta builds.
+# * the latest release's .bin is mirrored beside update.json.
 #
 # The usual files do not change at all, so boards that read them download and
 # check nothing extra. A later format gets its own set of files the same way.
@@ -166,9 +165,9 @@ def mirror_update_file(out_dir, product, release_entry):
 
     The copy lives at ``vector/<product>/updates/<tag>/update.json``. The tag
     is in the path so a cached copy of an older release can never be served
-    under the new one's URL. Returns ``None``, leaving nothing behind, when the
-    file cannot be fetched or does not match the checksum recorded for the
-    release.
+    under the new one's URL. Only one release is kept per product. Returns
+    ``None``, leaving nothing behind, when the file cannot be fetched or does
+    not match the checksum recorded for the release.
     """
 
     sha256 = release_entry.get("sha256")
@@ -202,8 +201,8 @@ def mirror_update_file(out_dir, product, release_entry):
     if compressed is not None:
         files["update.bin"] = compressed
 
-    if os.path.exists(os.path.dirname(path)):
-        shutil.rmtree(os.path.dirname(path))
+    if os.path.exists(updates_dir):
+        shutil.rmtree(updates_dir)
     os.makedirs(os.path.dirname(path))
     # bytes in, bytes out: the checksum covers the file exactly as released
     for name, data in files.items():
@@ -211,54 +210,6 @@ def mirror_update_file(out_dir, product, release_entry):
             f.write(data)
     print(f"✅ Mirrored {' and '.join(files)} to {os.path.dirname(path)}")
     return f"{SITE_HTTP_URL}/vector/{product}/updates/{tag}/update.json"
-
-
-# How many of each product's newest beta builds are copied onto this site
-MIRRORED_BETAS = 5
-
-
-def mirror_beta_updates(out_dir, product, betas):
-    """Copy the compressed update of the newest beta builds onto this site.
-
-    GitHub only serves over HTTPS, so a beta's link has to lead here for a
-    board to be able to install it. Returns ``{GitHub URL: HTTP URL}`` for the
-    builds that are here.
-    """
-
-    mirrored = {}
-    newest = sorted(
-        (beta for beta in betas if "v2" in beta),
-        key=lambda beta: beta["published_at"],
-        reverse=True,
-    )
-    for beta in newest[:MIRRORED_BETAS]:
-        tag, v2 = beta["tag"], beta["v2"]
-        here = mirrored_compressed_update(out_dir, product, tag)
-        if here is None or here["sha256"] != v2["sha256"]:
-            folder = os.path.join(out_dir, "vector", product, "updates", tag)
-            content = mirror_compressed_update(folder, beta)
-            if content is None or not update_file_matches(content, v2["sha256"]):
-                print(f"⚠️ Could not mirror {product} {tag}", file=sys.stderr)
-                continue
-            os.makedirs(folder, exist_ok=True)
-            with open(os.path.join(folder, "update.bin"), "wb") as f:
-                f.write(content)
-            here = mirrored_compressed_update(out_dir, product, tag)
-            print(f"✅ Mirrored {product} {tag}")
-        mirrored[v2["url"]] = here["url"]
-    return mirrored
-
-
-def remove_old_mirrors(out_dir, product, mirrored_urls):
-    """Delete the mirrored update files of every release not in ``mirrored_urls``."""
-
-    updates_dir = os.path.join(out_dir, "vector", product, "updates")
-    if not os.path.exists(updates_dir):
-        return
-    keep = {tag_from_asset_url(url) for url in mirrored_urls}
-    for tag in os.listdir(updates_dir):
-        if tag not in keep:
-            shutil.rmtree(os.path.join(updates_dir, tag))
 
 
 def fetch_update_file(url):
@@ -747,21 +698,6 @@ def write_outputs(state, out_dir, owner, repo, signing_key=None):
             with open(v2_path, "w") as f:
                 json.dump(v2_data, f, indent=2)
             print(f"✅ Wrote {v2_path} for {product}")
-
-            # Which GitHub links have an HTTP copy on this site. The page
-            # copies the HTTP one, since a board cannot download over HTTPS.
-            # https://software.warpedpinball.com/vector/<product>/mirrored.json
-            mirrored = mirror_beta_updates(out_dir, product, groups["beta"])
-            if mirrored_url:
-                mirrored[latest_release["url"]] = mirrored_url
-                if v2 and v2["url"].startswith(SITE_HTTP_URL):
-                    github_url = latest_release["url"][: -len(".json")] + ".bin"
-                    mirrored[github_url] = v2["url"]
-            remove_old_mirrors(out_dir, product, mirrored.values())
-            mirrored_path = os.path.join(out_folder, "mirrored.json")
-            with open(mirrored_path, "w") as f:
-                json.dump(mirrored, f, indent=2)
-            print(f"✅ Wrote {mirrored_path}")
 
     # write mini database of all update files
     if state["file_db"]:

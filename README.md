@@ -246,15 +246,8 @@ That URL is plain HTTP on purpose, and "Enforce HTTPS" must stay off in the
 repository's Pages settings. A Pico W does not have the memory for a TLS
 handshake once Vector is running, so it cannot download the file from GitHub.
 The board checks the file's sha256 and signature before applying it, so the
-transport does not need to be trusted. Only the latest release's file is kept,
-along with `update.bin` for the five newest beta builds of each product
-(`MIRRORED_BETAS` in `scripts/generate.py`).
+transport does not need to be trusted. Only the latest release's file is kept.
 If the copy cannot be made, `latest.json` keeps the GitHub URL.
-
-`vector/<product>/mirrored.json` maps the GitHub URL of each of those files to
-its HTTP copy. The page uses it so that every link it copies is the HTTP one
-where there is one; a build that is only on GitHub is marked `https`. The
-release lists keep the GitHub URLs.
 
 Every release entry, `latest.json` and `builds.json` carry `sha256` and
 `signature`, copied from the last line of the update file itself

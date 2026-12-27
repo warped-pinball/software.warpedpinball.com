@@ -311,7 +311,10 @@
       return response.json();
     }
 
-    const httpLinks = {}; // GitHub link: the same file on this site, over plain HTTP
+    // The latest release's update files are also on this site over plain HTTP,
+    // which is the link to hand to a board: it cannot download from GitHub.
+    const hosted = new Map();
+    const linkOf = (entry) => hosted.get(entry) || entry.url;
 
     const tagOfLatest = (latest) => (latest && latest.release_page ? latest.release_page.split("/tag/").pop() : null);
 
@@ -319,18 +322,22 @@
       if (!cache[board]) {
         cache[board] = (async () => {
           const base = `./vector/${board}/`;
-          const [all, compressed, latest, mirrored] = await Promise.all([
+          const [all, compressed, latest, latestSmaller] = await Promise.all([
             getJson(base + "all.json"),
             getJson(base + "all-v2.json").catch(() => []),
             getJson(base + "latest.json").catch(() => null),
-            getJson(base + "mirrored.json").catch(() => ({})),
+            getJson(base + "latest-v2.json").catch(() => null),
           ]);
-          Object.assign(httpLinks, mirrored);
           const smaller = new Map(compressed.map((entry) => [entry.tag, entry]));
           const latestTag = tagOfLatest(latest);
           // Dev builds (one per pull request) stay in the files but are not listed here.
           const builds = all.filter((raw) => raw.type !== "dev")
             .map((raw) => describe(raw, smaller.get(raw.tag), latestTag));
+          const release = builds.find((build) => build.isLatest);
+          if (release) {
+            hosted.set(release.raw, latest.url);
+            if (release.smaller && latestSmaller) hosted.set(release.smaller, latestSmaller.url);
+          }
           builds.sort((a, b) => b.time - a.time);
           return { builds, groups: group(builds) };
         })();
@@ -492,15 +499,8 @@
     const entryOf = (build) => (state.format === "v2" && build.smaller ? build.smaller : build.raw);
     const onlyV1 = (build) => state.format === "v2" && !build.smaller;
     const fileOf = (build) => entryOf(build).url.split("/").pop();
-    // The link to hand to a board. Boards cannot download over HTTPS, which is
-    // all GitHub serves, so it is the plain HTTP copy on this site if there is one.
-    const linkOf = (entry) => httpLinks[entry.url] || entry.url;
-    const linkTags = (build) => [
-      onlyV1(build) &&
-        el("span", { class: "only", title: "This build has no v2 update file, so the link is its v1 update.json" }, "v1"),
-      linkOf(entryOf(build)).startsWith("https:") &&
-        el("span", { class: "only", title: "This file is only on GitHub, over https. A board may not have the memory to download it." }, "https"),
-    ].filter(Boolean);
+    const v1Tag = (build) => onlyV1(build) &&
+      el("span", { class: "only", title: "This build has no v2 update file, so the link is its v1 update.json" }, "v1");
 
     function drawHeading(data) {
       $("board-name").textContent = boardName(state.board);
@@ -508,9 +508,9 @@
       if (!release) return $("latest").replaceChildren();
       $("latest").replaceChildren(
         sym("latest"), el("b", { title: "Newest release: what latest.json points at" }, release.tag), day(release.time),
-        release.boardVersion && boardChip(release),
+        release.boardVersion ? boardChip(release) : "",
         copyButton(linkOf(entryOf(release)), `Copy the update link for ${release.tag} (${fileOf(release)})`),
-        ...linkTags(release));
+        v1Tag(release) || "");
     }
 
     function boardChip(build) {
@@ -560,7 +560,7 @@
         el("span", { class: "cnt" }, counts),
         el("span", { class: "date" }, day(build.time)),
         el("span", { class: "acts" },
-          ...linkTags(build),
+          v1Tag(build),
           copyButton(linkOf(entryOf(build)), `Copy the update link (${fileOf(build)})`),
           el("button", { type: "button", class: "ib", title: "View as JSON", "aria-label": "View as JSON", "aria-expanded": "false", "data-what": "json",
             onclick: (event) => show("json", event.currentTarget) }, "{}"),
